@@ -23,7 +23,7 @@
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
         "name": "Ootbi Honeypot: Network Scan of Decoy",
         "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Network Scan of Decoy\n\nThe honeypot counts every inbound TCP SYN to the decoy IP, including ordinary connections and retransmissions. Event 7030 is raised after 20 such packets from one source within 10 seconds. `objectfirst_ootbi.event.honeypot.port_count` is the number of distinct ports. A value of 1 means repeated connections to a single port, not a port scan. Under sustained activity the event repeats every few seconds.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip` and check whether it is an authorized scanner or monitoring system.\n- Use `port_count` to distinguish a broad scan (many ports) from repeated connections to one service.\n- Review other honeypot alerts for the same source. A scan followed by 7031, 7032, 7040 or 7041 indicates targeted interest in the backup server.\n- Search network data for scans from the same source against other hosts in the same time range.\n\n### False positive analysis\n\n- Exclude authorized scanners and monitoring systems by source address.\n\n### Response and remediation\n\n- If the scan is not authorized, investigate the source host for compromise and consider isolating it.\n- Check for follow-up activity against the real Veeam servers and Ootbi nodes.\n",
@@ -85,7 +85,7 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 2,
         "alert_suppression": {
             "group_by": [
                 "source.ip"
@@ -97,6 +97,6 @@
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "8f95ec26-9cdd-5c49-ae3e-b5dbd2957cb8_1",
+    "id": "8f95ec26-9cdd-5c49-ae3e-b5dbd2957cb8_2",
     "type": "security-rule"
 }

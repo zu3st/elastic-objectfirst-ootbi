@@ -25,7 +25,7 @@
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
         "name": "Ootbi S3 Request with Invalid Credentials",
         "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Request with Invalid Credentials\n\nThe appliance sends at most three of these events per access key per hour (6600, 6602 and 6603 share one counter). The third carries the \"silenced\" suffix, parsed into `objectfirst_ootbi.event.throttle.*`, and further failures in that hour are not reported. A single alert can therefore stand for many failed requests. `source.ip` is the S3 client.\n\n### Possible investigation steps\n\n- Identify the client behind `source.ip`. Veeam backup proxies and gateway servers are the expected S3 clients.\n- Check whether `objectfirst_ootbi.event.s3.access_key_id` is a current key, a recently deleted key (2010, 6607) or an unknown key.\n- For 6602, check whether the key belongs to a legitimate client. A wrong secret for a valid key from an unexpected client indicates guessing of the secret.\n- Review S3 access denied events (6601) from the same client.\n\n### False positive analysis\n\n- Backup infrastructure that was not updated after a key rotation. Fix the configuration instead of adding an exception.\n\n### Response and remediation\n\n- If the client is not part of the backup infrastructure, block it and investigate it. Restrict S3 access to the backup proxies at the network level.\n- Rotate the access key if its secret may be exposed.\n",
@@ -107,7 +107,7 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 2,
         "alert_suppression": {
             "group_by": [
                 "objectfirst_ootbi.event.s3.access_key_id",
@@ -120,6 +120,6 @@
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "5032eee4-5bee-5729-8635-f54ba9f0ec4f_1",
+    "id": "5032eee4-5bee-5729-8635-f54ba9f0ec4f_2",
     "type": "security-rule"
 }

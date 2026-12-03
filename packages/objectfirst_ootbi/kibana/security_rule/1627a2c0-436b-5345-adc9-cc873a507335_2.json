@@ -21,7 +21,7 @@
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
         "name": "Ootbi Console Failed Logins for Multiple Users from One Source",
         "note": "## Triage and analysis\n\n### Investigating Ootbi Console Failed Logins for Multiple Users from One Source\n\nThe user names in 2334 are the values typed at the login form, unvalidated. The source IP is the client address seen by the Ootbi web server. Failed logins against the Metrics Store and Data Balancer login endpoints (`event.provider`) are included.\n\n### Possible investigation steps\n\n- List the failed logins (2334) from the `source.ip` of the alert and the user names tried.\n- Identify the host behind the source IP.\n- Check whether a successful login (2332) followed for one of the tried user names.\n\n### False positive analysis\n\n- Add an exception for shared administrator jump hosts only if the volume is understood.\n\n### Response and remediation\n\n- Block the source, restrict management access with the Ootbi allow-list and reset the password of any account that logged in successfully afterwards.\n",
@@ -99,7 +99,7 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "threshold",
-        "version": 1,
+        "version": 2,
         "threshold": {
             "field": [
                 "source.ip"
@@ -119,6 +119,6 @@
             }
         }
     },
-    "id": "1627a2c0-436b-5345-adc9-cc873a507335_1",
+    "id": "1627a2c0-436b-5345-adc9-cc873a507335_2",
     "type": "security-rule"
 }

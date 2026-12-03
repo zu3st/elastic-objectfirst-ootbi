@@ -1,9 +1,7 @@
 format_version: 3.6.0
 name: objectfirst_ootbi
 title: Object First Ootbi
-version: 0.1.1
-source:
-  license: Elastic-2.0
+version: 0.1.2
 description: Collect syslog events, including honeypot detections, from Object First Ootbi backup storage appliances with Elastic Agent.
 type: integration
 categories:
@@ -15,6 +13,11 @@ conditions:
     subscription: platinum
     capabilities:
       - security
+icons:
+  - src: /img/objectfirst_ootbi-logo.svg
+    title: Object First logo
+    size: 32x32
+    type: image/svg+xml
 screenshots:
   - src: /img/objectfirst_ootbi-overview.png
     title: Overview dashboard

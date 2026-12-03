@@ -25,7 +25,7 @@
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
         "name": "Ootbi Honeypot: Veeam Credential Extraction Attempt",
         "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Veeam Credential Extraction Attempt\n\nThe Ootbi honeypot exposes a decoy Veeam configuration database (SQL Server on 1433 in the default configuration, or PostgreSQL on 5432). Event 7040 is raised immediately for every query against the `credentials` table. Repeats from the same IP are suppressed by the appliance for about 15 seconds. `source.ip`/`source.port` identify the client connection, and `destination.*` the decoy service.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip`, its owner and its role. Check DHCP, VPN and asset inventory data for that address at `@timestamp`.\n- Review all other honeypot alerts for the same `source.ip` (port scans 7030, data received 7031, Veeam console connections 7032, authentication attempts 7041) to reconstruct the sequence of activity.\n- Search endpoint, authentication and network data for the source host around the alert time. Look for tooling commonly used to dump Veeam credentials, such as scripts that query the `credentials` table, and for lateral movement towards the real Veeam servers.\n- Check whether the real Veeam Backup & Replication servers were accessed from the same source, and whether their stored credentials were used elsewhere afterwards.\n\n### False positive analysis\n\n- Penetration tests and red team exercises are the only expected source. Confirm with the security team before closing the alert.\n\n### Response and remediation\n\n- Treat the source host as compromised. Isolate it and start the incident response process.\n- Rotate all credentials stored in the real Veeam configuration database, and the service accounts used by Veeam.\n- Verify that immutability is enabled on the Ootbi buckets and that recent restore points are intact.\n- Review Ootbi and Veeam audit events for configuration changes, deleted backups, deleted buckets or new access keys.\n",
@@ -103,7 +103,7 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 2,
         "alert_suppression": {
             "group_by": [
                 "source.ip"
@@ -115,6 +115,6 @@
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "842e9d18-2c45-5fe9-ad02-f5cd9fd7805d_1",
+    "id": "842e9d18-2c45-5fe9-ad02-f5cd9fd7805d_2",
     "type": "security-rule"
 }

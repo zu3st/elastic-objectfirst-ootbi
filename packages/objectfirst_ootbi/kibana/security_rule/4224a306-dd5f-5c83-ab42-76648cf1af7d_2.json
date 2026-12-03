@@ -3,10 +3,10 @@
         "author": [
             "Object First Ootbi integration"
         ],
-        "description": "Detects a restart (2443) or shutdown (2444) of an Object First Ootbi node initiated by a console user. Shutting down backup storage makes backups unavailable during an attack.",
+        "description": "Detects the creation of a new Object First Ootbi management console user (event 2350). New accounts can be used for persistence on the backup storage.",
         "enabled": false,
         "false_positives": [
-            "Maintenance and updates. The update manager also restarts nodes after an update."
+            "Onboarding of new backup administrators."
         ],
         "from": "now-6m",
         "index": [
@@ -16,17 +16,17 @@
         "investigation_fields": {
             "field_names": [
                 "user.name",
-                "objectfirst_ootbi.event.affected_node",
+                "user.target.name",
                 "observer.name",
                 "message"
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
-        "name": "Ootbi Node Shutdown or Restart Initiated by a User",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi Node Shutdown or Restart Initiated by a User\n\n`user.name` is the initiating user, taken from the message. Restarts after updates are also logged with 2443.\n\n### Possible investigation steps\n\n- Confirm the maintenance with the backup team.\n- Check how many nodes were affected and whether they came back (2442 node rebooted).\n\n### False positive analysis\n\n- Planned maintenance is benign.\n\n### Response and remediation\n\n- If the action was not planned, investigate the account and bring the nodes back online.\n",
-        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2443\" or \"2444\")",
+        "name": "Ootbi Management User Created",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Management User Created\n\n`user.name` is the console user who created the account, and `user.target.name` the new account. The event does not contain the role of the new user.\n\n### Possible investigation steps\n\n- Confirm with the backup team that the account is expected.\n- Review the activity of the new account.\n\n### False positive analysis\n\n- Accounts created through a documented onboarding process are benign.\n\n### Response and remediation\n\n- Delete unexpected accounts and investigate the account that created them.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"2350\"",
         "references": [],
         "related_integrations": [
             {
@@ -48,7 +48,7 @@
         ],
         "risk_score": 21,
         "risk_score_mapping": [],
-        "rule_id": "86b9eaff-c2f5-5142-a490-e9127147a16d",
+        "rule_id": "4224a306-dd5f-5c83-ab42-76648cf1af7d",
         "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
         "severity": "low",
         "severity_mapping": [],
@@ -56,30 +56,30 @@
             "Data Source: Object First Ootbi",
             "Domain: Storage",
             "Use Case: Threat Detection",
-            "Tactic: Impact",
+            "Tactic: Persistence",
             "Resources: Investigation Guide"
         ],
         "threat": [
             {
                 "framework": "MITRE ATT&CK",
                 "tactic": {
-                    "id": "TA0040",
-                    "name": "Impact",
-                    "reference": "https://attack.mitre.org/tactics/TA0040/"
+                    "id": "TA0003",
+                    "name": "Persistence",
+                    "reference": "https://attack.mitre.org/tactics/TA0003/"
                 },
                 "technique": [
                     {
-                        "id": "T1529",
-                        "name": "System Shutdown/Reboot",
-                        "reference": "https://attack.mitre.org/techniques/T1529/"
+                        "id": "T1136",
+                        "name": "Create Account",
+                        "reference": "https://attack.mitre.org/techniques/T1136/"
                     }
                 ]
             }
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1
+        "version": 2
     },
-    "id": "86b9eaff-c2f5-5142-a490-e9127147a16d_1",
+    "id": "4224a306-dd5f-5c83-ab42-76648cf1af7d_2",
     "type": "security-rule"
 }

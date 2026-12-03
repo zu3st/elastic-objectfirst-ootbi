@@ -3,10 +3,10 @@
         "author": [
             "Object First Ootbi integration"
         ],
-        "description": "Detects a change of the syslog forwarding settings of an Object First Ootbi cluster (event 2472). Disabling forwarding, removing a target or excluding event IDs or severities blinds the SIEM to further activity on the backup storage.",
+        "description": "Detects a restart (2443) or shutdown (2444) of an Object First Ootbi node initiated by a console user. Shutting down backup storage makes backups unavailable during an attack.",
         "enabled": false,
         "false_positives": [
-            "Planned changes of the syslog targets or filters."
+            "Maintenance and updates. The update manager also restarts nodes after an update."
         ],
         "from": "now-6m",
         "index": [
@@ -16,17 +16,17 @@
         "investigation_fields": {
             "field_names": [
                 "user.name",
-                "objectfirst_ootbi.event.data.settings",
+                "objectfirst_ootbi.event.affected_node",
                 "observer.name",
                 "message"
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
-        "name": "Ootbi Syslog Forwarding Settings Changed",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi Syslog Forwarding Settings Changed\n\nThe new settings are in `objectfirst_ootbi.event.data.settings`: `enabled`, `syslogServers`, `eventSeverities` and `excludedEvents`. An empty severity list forwards all severities. This event may be the last one received from the cluster if forwarding was disabled.\n\n### Possible investigation steps\n\n- Review the new settings. Look for `enabled:false`, removed targets, reduced severities and new `excludedEvents` ranges.\n- Confirm the change with the backup team and verify `user.name`.\n- Check whether events from all nodes still arrive after the change.\n\n### False positive analysis\n\n- Planned changes are benign.\n\n### Response and remediation\n\n- If the change was not authorized, restore the settings, reset the credentials of the account and review its activity.\n",
-        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"2472\"",
+        "name": "Ootbi Node Shutdown or Restart Initiated by a User",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Node Shutdown or Restart Initiated by a User\n\n`user.name` is the initiating user, taken from the message. Restarts after updates are also logged with 2443.\n\n### Possible investigation steps\n\n- Confirm the maintenance with the backup team.\n- Check how many nodes were affected and whether they came back (2442 node rebooted).\n\n### False positive analysis\n\n- Planned maintenance is benign.\n\n### Response and remediation\n\n- If the action was not planned, investigate the account and bring the nodes back online.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2443\" or \"2444\")",
         "references": [],
         "related_integrations": [
             {
@@ -46,47 +46,40 @@
                 "ecs": true
             }
         ],
-        "risk_score": 47,
+        "risk_score": 21,
         "risk_score_mapping": [],
-        "rule_id": "b261bcb8-bd85-50db-9e5e-72271471ed36",
+        "rule_id": "86b9eaff-c2f5-5142-a490-e9127147a16d",
         "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
-        "severity": "medium",
+        "severity": "low",
         "severity_mapping": [],
         "tags": [
             "Data Source: Object First Ootbi",
             "Domain: Storage",
             "Use Case: Threat Detection",
-            "Tactic: Defense Evasion",
+            "Tactic: Impact",
             "Resources: Investigation Guide"
         ],
         "threat": [
             {
                 "framework": "MITRE ATT&CK",
                 "tactic": {
-                    "id": "TA0005",
-                    "name": "Defense Evasion",
-                    "reference": "https://attack.mitre.org/tactics/TA0005/"
+                    "id": "TA0040",
+                    "name": "Impact",
+                    "reference": "https://attack.mitre.org/tactics/TA0040/"
                 },
                 "technique": [
                     {
-                        "id": "T1562",
-                        "name": "Impair Defenses",
-                        "reference": "https://attack.mitre.org/techniques/T1562/",
-                        "subtechnique": [
-                            {
-                                "id": "T1562.006",
-                                "name": "Indicator Blocking",
-                                "reference": "https://attack.mitre.org/techniques/T1562/006/"
-                            }
-                        ]
+                        "id": "T1529",
+                        "name": "System Shutdown/Reboot",
+                        "reference": "https://attack.mitre.org/techniques/T1529/"
                     }
                 ]
             }
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1
+        "version": 2
     },
-    "id": "b261bcb8-bd85-50db-9e5e-72271471ed36_1",
+    "id": "86b9eaff-c2f5-5142-a490-e9127147a16d_2",
     "type": "security-rule"
 }

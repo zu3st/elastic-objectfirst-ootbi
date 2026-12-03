@@ -1,4 +1,12 @@
 # newer versions go on top
+- version: "0.1.2"
+  changes:
+    - description: Release the integration under the MIT License.
+      type: enhancement
+      link: https://github.com/zu3st/elastic-objectfirst-ootbi/issues/3
+    - description: Add the Object First icon.
+      type: enhancement
+      link: https://github.com/zu3st/elastic-objectfirst-ootbi/issues/3
 - version: "0.1.1"
   changes:
     - description: Read text that a login form or an S3 client controls so that it cannot shift the extracted client IP, user, access key or action, and recognise the S3 rate-limit suffix only in S3 authorization errors.

@@ -24,7 +24,7 @@
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
         "name": "Ootbi Honeypot: Authentication Attempt Against Decoy Service",
         "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Authentication Attempt Against Decoy Service\n\nThe honeypot raises 7041 when a decoy service sees an authentication attempt. The protocols involved are listed in `objectfirst_ootbi.event.honeypot.protocols`. The attempted user names and passwords are recorded inside the honeypot VM only. They are not forwarded, so the alert does not show which credentials were tried.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip` and determine whether it is an authorized scanner.\n- Review other honeypot alerts for the same `source.ip`, and authentication events from that host against real servers.\n- If the source is an internal workstation or server, check it for signs of compromise, such as new processes, remote access tools or credential theft tools.\n\n### False positive analysis\n\n- Exclude authorized vulnerability scanners by source address. Prefer narrow exceptions over disabling the rule.\n\n### Response and remediation\n\n- If the source is not authorized, isolate it and investigate it as a potential compromise.\n- Reset credentials that may have been exposed on the source host.\n- Block the source at the network level while the investigation is ongoing.\n",
@@ -102,7 +102,7 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 2,
         "alert_suppression": {
             "group_by": [
                 "source.ip"
@@ -114,6 +114,6 @@
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "290417f5-cff0-565d-b8ad-d658f8fe1666_1",
+    "id": "290417f5-cff0-565d-b8ad-d658f8fe1666_2",
     "type": "security-rule"
 }

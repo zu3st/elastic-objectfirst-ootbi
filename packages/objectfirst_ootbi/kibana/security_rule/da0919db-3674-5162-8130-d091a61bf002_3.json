@@ -3,10 +3,10 @@
         "author": [
             "Object First Ootbi integration"
         ],
-        "description": "Detects a source that opens several connections to decoy services of the Object First Ootbi honeypot and sends data or closes them (event 7031). This indicates service fingerprinting or interaction with the decoy beyond a simple port scan.",
+        "description": "Detects the creation or deletion of an S3 access key on Object First Ootbi storage. New keys can give an attacker persistent access to the backup data, and deleted keys can disrupt backups.",
         "enabled": false,
         "false_positives": [
-            "Vulnerability scanners that probe service banners. Add exceptions for their source addresses."
+            "Setup of new backup repositories and planned key rotation."
         ],
         "from": "now-6m",
         "index": [
@@ -15,18 +15,18 @@
         "interval": "5m",
         "investigation_fields": {
             "field_names": [
-                "source.ip",
-                "objectfirst_ootbi.event.honeypot.protocols",
+                "user.name",
+                "objectfirst_ootbi.event.s3.access_key_id",
                 "observer.name",
                 "message"
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
-        "name": "Ootbi Honeypot: Data Sent to Decoy Services",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Data Sent to Decoy Services\n\nEvent 7031 is raised after five records from one source within 10 seconds. A record is a TCP decoy connection that sends data or closes cleanly, or a NetBIOS datagram. The protocols involved are listed in `objectfirst_ootbi.event.honeypot.protocols`, for example `sqlserver` and `veeam`.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip` and check whether it is an authorized scanner.\n- Review the protocols. Interaction with `veeam` or the configuration database points to interest in the backup infrastructure.\n- Review other honeypot alerts for the same source.\n\n### False positive analysis\n\n- Exclude authorized scanners by source address.\n\n### Response and remediation\n\n- If the activity is not authorized, investigate the source host for compromise and watch for follow-up activity against the real backup servers.\n",
-        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"7031\"",
+        "name": "Ootbi S3 Access Key Created or Deleted",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Access Key Created or Deleted\n\n2040 and 2010 are raised by the management console and contain the console user in `user.name`. 6605 and 6607 are raised by the S3 service a few seconds later. Alerts are suppressed per access key for 10 minutes, so one change gives one alert. A key that is created and deleted within 10 minutes also gives one alert; check the suppressed events.\n\n### Possible investigation steps\n\n- Confirm with the backup team that the key change was planned.\n- For new keys, check which clients use the key afterwards (S3 events with the same `objectfirst_ootbi.event.s3.access_key_id`).\n\n### False positive analysis\n\n- Planned changes are benign.\n\n### Response and remediation\n\n- Delete unexpected keys and investigate the console account that created them.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2010\" or \"2040\" or \"6605\" or \"6607\")",
         "references": [],
         "related_integrations": [
             {
@@ -46,56 +46,62 @@
                 "ecs": true
             },
             {
-                "name": "source.ip",
-                "type": "ip",
-                "ecs": true
+                "name": "objectfirst_ootbi.event.s3.access_key_id",
+                "type": "keyword",
+                "ecs": false
             }
         ],
-        "risk_score": 47,
+        "risk_score": 21,
         "risk_score_mapping": [],
-        "rule_id": "dafd5432-e3f2-5cb5-8920-b2be69e7a40d",
+        "rule_id": "da0919db-3674-5162-8130-d091a61bf002",
         "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
-        "severity": "medium",
+        "severity": "low",
         "severity_mapping": [],
         "tags": [
             "Data Source: Object First Ootbi",
             "Domain: Storage",
             "Use Case: Threat Detection",
-            "Use Case: Deception",
-            "Tactic: Discovery",
+            "Tactic: Persistence",
             "Resources: Investigation Guide"
         ],
         "threat": [
             {
                 "framework": "MITRE ATT&CK",
                 "tactic": {
-                    "id": "TA0007",
-                    "name": "Discovery",
-                    "reference": "https://attack.mitre.org/tactics/TA0007/"
+                    "id": "TA0003",
+                    "name": "Persistence",
+                    "reference": "https://attack.mitre.org/tactics/TA0003/"
                 },
                 "technique": [
                     {
-                        "id": "T1046",
-                        "name": "Network Service Discovery",
-                        "reference": "https://attack.mitre.org/techniques/T1046/"
+                        "id": "T1098",
+                        "name": "Account Manipulation",
+                        "reference": "https://attack.mitre.org/techniques/T1098/",
+                        "subtechnique": [
+                            {
+                                "id": "T1098.001",
+                                "name": "Additional Cloud Credentials",
+                                "reference": "https://attack.mitre.org/techniques/T1098/001/"
+                            }
+                        ]
                     }
                 ]
             }
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 3,
         "alert_suppression": {
             "group_by": [
-                "source.ip"
+                "objectfirst_ootbi.event.s3.access_key_id"
             ],
             "duration": {
-                "value": 30,
+                "value": 10,
                 "unit": "m"
             },
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "dafd5432-e3f2-5cb5-8920-b2be69e7a40d_1",
+    "id": "da0919db-3674-5162-8130-d091a61bf002_3",
     "type": "security-rule"
 }

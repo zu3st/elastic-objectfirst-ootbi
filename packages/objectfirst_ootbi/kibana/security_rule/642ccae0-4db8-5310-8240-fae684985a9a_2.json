@@ -3,10 +3,10 @@
         "author": [
             "Object First Ootbi integration"
         ],
-        "description": "Detects a change (2410) or reset (2412) of the management IP allow-list of an Object First Ootbi cluster. A reset opens the management console to all addresses.",
+        "description": "Detects that SSH access was enabled on an Object First Ootbi node (2100) or on the whole cluster (2130). SSH gives shell access to the backup storage appliance and is normally only enabled for support cases.",
         "enabled": false,
         "false_positives": [
-            "Planned changes of the management network."
+            "Support cases with Object First support."
         ],
         "from": "now-6m",
         "index": [
@@ -16,17 +16,17 @@
         "investigation_fields": {
             "field_names": [
                 "user.name",
-                "objectfirst_ootbi.event.data.settings",
+                "objectfirst_ootbi.event.affected_node",
                 "observer.name",
                 "message"
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
-        "name": "Ootbi Management Allow-list Changed or Reset",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi Management Allow-list Changed or Reset\n\n2410 contains the new allow-list in `objectfirst_ootbi.event.data.settings`. The reset (2412) does not require re-authentication.\n\n### Possible investigation steps\n\n- Review the new allow-list and confirm the change with the backup team.\n- For a reset, check who had console or local access at that time.\n\n### False positive analysis\n\n- Planned changes are benign.\n\n### Response and remediation\n\n- If the change was not authorized, restore the allow-list and investigate the account.\n",
-        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2410\" or \"2412\")",
+        "name": "Ootbi SSH Access Enabled",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi SSH Access Enabled\n\n`user.name` is the console user who enabled SSH. For 2100, `objectfirst_ootbi.event.affected_node` is the node.\n\n### Possible investigation steps\n\n- Confirm with the backup team that a support case requires SSH.\n- Check whether SSH was disabled again after the support case.\n\n### False positive analysis\n\n- Support cases are benign. Make sure SSH is disabled afterwards.\n\n### Response and remediation\n\n- If the change was not authorized, disable SSH, reset the credentials of the account and investigate the nodes for unauthorized access.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2100\" or \"2130\") and objectfirst_ootbi.event.data.settings.enableSsh:true",
         "references": [],
         "related_integrations": [
             {
@@ -44,11 +44,16 @@
                 "name": "event.dataset",
                 "type": "keyword",
                 "ecs": true
+            },
+            {
+                "name": "objectfirst_ootbi.event.data.settings",
+                "type": "flattened",
+                "ecs": false
             }
         ],
         "risk_score": 47,
         "risk_score_mapping": [],
-        "rule_id": "1a85a48b-1298-56a3-900e-7c09cd819960",
+        "rule_id": "642ccae0-4db8-5310-8240-fae684985a9a",
         "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
         "severity": "medium",
         "severity_mapping": [],
@@ -56,27 +61,43 @@
             "Data Source: Object First Ootbi",
             "Domain: Storage",
             "Use Case: Threat Detection",
-            "Tactic: Defense Evasion",
+            "Tactic: Persistence",
+            "Tactic: Lateral Movement",
             "Resources: Investigation Guide"
         ],
         "threat": [
             {
                 "framework": "MITRE ATT&CK",
                 "tactic": {
-                    "id": "TA0005",
-                    "name": "Defense Evasion",
-                    "reference": "https://attack.mitre.org/tactics/TA0005/"
+                    "id": "TA0003",
+                    "name": "Persistence",
+                    "reference": "https://attack.mitre.org/tactics/TA0003/"
                 },
                 "technique": [
                     {
-                        "id": "T1562",
-                        "name": "Impair Defenses",
-                        "reference": "https://attack.mitre.org/techniques/T1562/",
+                        "id": "T1133",
+                        "name": "External Remote Services",
+                        "reference": "https://attack.mitre.org/techniques/T1133/"
+                    }
+                ]
+            },
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0008",
+                    "name": "Lateral Movement",
+                    "reference": "https://attack.mitre.org/tactics/TA0008/"
+                },
+                "technique": [
+                    {
+                        "id": "T1021",
+                        "name": "Remote Services",
+                        "reference": "https://attack.mitre.org/techniques/T1021/",
                         "subtechnique": [
                             {
-                                "id": "T1562.004",
-                                "name": "Disable or Modify System Firewall",
-                                "reference": "https://attack.mitre.org/techniques/T1562/004/"
+                                "id": "T1021.004",
+                                "name": "SSH",
+                                "reference": "https://attack.mitre.org/techniques/T1021/004/"
                             }
                         ]
                     }
@@ -85,8 +106,8 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1
+        "version": 2
     },
-    "id": "1a85a48b-1298-56a3-900e-7c09cd819960_1",
+    "id": "642ccae0-4db8-5310-8240-fae684985a9a_2",
     "type": "security-rule"
 }

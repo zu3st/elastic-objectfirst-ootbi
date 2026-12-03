@@ -3,10 +3,10 @@
         "author": [
             "Object First Ootbi integration"
         ],
-        "description": "Detects that an Object First Ootbi node temporarily blocked a source IP (event 2330) or locked a console account (event 2331) after too many failed login attempts. This indicates password guessing against the backup storage management console.",
+        "description": "Detects a failed re-authentication for a sensitive operation in the Object First Ootbi console. Examples are creating or deleting users, shutting down nodes, disabling MFA, enabling SSH, changing the allow-list, creating or deleting S3 access keys, and changing out-of-band management. A failure can mean that someone uses a hijacked console session without knowing the credentials.",
         "enabled": false,
         "false_positives": [
-            "Users who forgot their password, or scripts that use outdated credentials."
+            "An administrator who mistyped the password or one-time code."
         ],
         "from": "now-6m",
         "index": [
@@ -15,18 +15,19 @@
         "interval": "5m",
         "investigation_fields": {
             "field_names": [
-                "source.ip",
                 "user.name",
+                "user.target.name",
+                "objectfirst_ootbi.event.operation",
                 "observer.name",
                 "message"
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
-        "name": "Ootbi Console Account or Source IP Locked Out",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi Console Account or Source IP Locked Out\n\nThe block is applied to the whole cluster for a limited time. 2330 contains the blocked IP in `source.ip`, 2331 the locked account in `user.name`. Failed logins (2334) contain both the attempted user name and the client IP.\n\n### Possible investigation steps\n\n- Review failed logins (2334) before the lockout to identify the source IPs and the user names that were tried.\n- Identify the host behind the source IP and check whether it is an administrator workstation.\n- Check whether a successful login (2332) followed from the same source after the lock expired.\n\n### False positive analysis\n\n- A single lockout of a known administrator, confirmed by the user, is benign.\n\n### Response and remediation\n\n- If the attempts are not explained, block the source at the network level, restrict management access with the Ootbi allow-list and reset the password of targeted accounts.\n",
-        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2330\" or \"2331\")",
+        "name": "Ootbi Failed Re-authentication for a Sensitive Operation",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Failed Re-authentication for a Sensitive Operation\n\nSensitive operations require the console user to re-enter the password and one-time code. The event is also raised when the account or source IP is already locked out. The client IP is not part of the event. `user.name` is the user of the console session. Failed attempts to disable or stop the honeypot are covered by a separate rule.\n\n### Possible investigation steps\n\n- Ask the user whether they tried the operation at that time (see `objectfirst_ootbi.event.name` and the message).\n- Review console logins and failed logins for the user around the alert time.\n- Check whether the operation succeeded afterwards, for example user created (2350), access key created (2040) or SSH enabled (2100, 2130).\n\n### False positive analysis\n\n- A single failure followed by a successful, planned change confirmed by the user is benign.\n\n### Response and remediation\n\n- If the user did not make the attempt, terminate the user's sessions, reset the password and MFA, and review all changes made in the session.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2336\" or \"2337\" or \"2338\" or \"2339\" or \"2343\" or \"2344\" or \"2345\" or \"2346\" or \"2347\" or \"2348\" or \"2355\" or \"2446\" or \"2447\" or \"2448\" or \"2453\")",
         "references": [],
         "related_integrations": [
             {
@@ -46,11 +47,6 @@
                 "ecs": true
             },
             {
-                "name": "source.ip",
-                "type": "ip",
-                "ecs": true
-            },
-            {
                 "name": "user.name",
                 "type": "keyword",
                 "ecs": true
@@ -58,7 +54,7 @@
         ],
         "risk_score": 47,
         "risk_score_mapping": [],
-        "rule_id": "f5e859a1-2105-5a96-8f2f-5d6de44e6970",
+        "rule_id": "b542ffd8-de9e-5f27-9075-94692c26a92d",
         "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
         "severity": "medium",
         "severity_mapping": [],
@@ -66,10 +62,33 @@
             "Data Source: Object First Ootbi",
             "Domain: Storage",
             "Use Case: Threat Detection",
+            "Tactic: Defense Evasion",
             "Tactic: Credential Access",
             "Resources: Investigation Guide"
         ],
         "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0005",
+                    "name": "Defense Evasion",
+                    "reference": "https://attack.mitre.org/tactics/TA0005/"
+                },
+                "technique": [
+                    {
+                        "id": "T1550",
+                        "name": "Use Alternate Authentication Material",
+                        "reference": "https://attack.mitre.org/techniques/T1550/",
+                        "subtechnique": [
+                            {
+                                "id": "T1550.004",
+                                "name": "Web Session Cookie",
+                                "reference": "https://attack.mitre.org/techniques/T1550/004/"
+                            }
+                        ]
+                    }
+                ]
+            },
             {
                 "framework": "MITRE ATT&CK",
                 "tactic": {
@@ -88,19 +107,18 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 2,
         "alert_suppression": {
             "group_by": [
-                "source.ip",
                 "user.name"
             ],
             "duration": {
-                "value": 30,
+                "value": 15,
                 "unit": "m"
             },
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "f5e859a1-2105-5a96-8f2f-5d6de44e6970_1",
+    "id": "b542ffd8-de9e-5f27-9075-94692c26a92d_2",
     "type": "security-rule"
 }

@@ -29,7 +29,7 @@ packages/objectfirst_ootbi/
 ├── _dev/                    build configuration and the source of the package README
 ├── data_stream/event/       agent input templates, ingest pipeline, fields and pipeline tests
 ├── docs/README.md           generated package documentation
-├── img/                     screenshots
+├── img/                     icon and screenshots
 ├── kibana/                  dashboards, saved searches and detection rules
 ├── changelog.yml
 └── manifest.yml
@@ -67,7 +67,7 @@ Download `objectfirst_ootbi-<version>.zip` and `SHA256SUMS` from the [latest rel
 
 ```bash
 sha256sum -c SHA256SUMS
-gh attestation verify objectfirst_ootbi-0.1.1.zip --repo zu3st/elastic-objectfirst-ootbi
+gh attestation verify objectfirst_ootbi-0.1.2.zip --repo zu3st/elastic-objectfirst-ootbi
 ```
 
 Upload the package to Kibana with the Fleet API:
@@ -75,7 +75,13 @@ Upload the package to Kibana with the Fleet API:
 ```bash
 curl -u elastic -X POST "https://<kibana>/api/fleet/epm/packages" \
   -H "kbn-xsrf: true" -H "Content-Type: application/zip" \
-  --data-binary @objectfirst_ootbi-0.1.1.zip
+  --data-binary @objectfirst_ootbi-0.1.2.zip
 ```
 
 Then add the integration to an agent policy (**Management > Integrations > Object First Ootbi**) and install the detection rules from **Security > Rules > Detection rules > Add Elastic rules**. For a local `elastic-package` stack, `elastic-package install` in the package directory does the same.
+
+## License
+
+The integration is released under the [MIT License](LICENSE).
+
+The Object First name, the Ootbi name and the Object First logo, including the package icon `packages/objectfirst_ootbi/img/objectfirst_ootbi-logo.svg`, are trademarks of their respective owner and are not covered by the MIT License. They are used only to identify the product that this integration supports. This project is not affiliated with, sponsored or endorsed by Object First. Elastic, Kibana and Veeam are trademarks of their respective owners. All other trademarks are the property of their respective owners.

@@ -21,7 +21,7 @@
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
         "name": "Ootbi Console MFA Challenge Failed",
         "note": "## Triage and analysis\n\n### Investigating Ootbi Console MFA Challenge Failed\n\nEvent 2335 does not contain the client IP address. Correlate with failed logins (2334) and lockouts (2330, 2331) on the same node to find the source.\n\n### Possible investigation steps\n\n- Ask the user whether they tried to log in at that time.\n- Review failed logins (2334) for the same `user.name` and their `source.ip` around the alert time.\n- Check for repeated MFA failures and lockouts of the account (2331).\n\n### False positive analysis\n\n- A single failure followed by a successful login (2332), confirmed by the user, is benign.\n\n### Response and remediation\n\n- If the user did not try to log in, reset the account password and review where else the password may have been reused.\n",
@@ -98,7 +98,7 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 2,
         "alert_suppression": {
             "group_by": [
                 "user.name"
@@ -110,6 +110,6 @@
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "4f25f76d-74e9-589c-99ce-297fbededf74_1",
+    "id": "4f25f76d-74e9-589c-99ce-297fbededf74_2",
     "type": "security-rule"
 }

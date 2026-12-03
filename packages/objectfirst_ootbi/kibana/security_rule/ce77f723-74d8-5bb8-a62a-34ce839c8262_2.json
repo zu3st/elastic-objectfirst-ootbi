@@ -22,7 +22,7 @@
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
         "name": "Ootbi Honeypot Failed or Stopped Unexpectedly",
         "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot Failed or Stopped Unexpectedly\n\n7002 is raised when the honeypot cannot be enabled, 7006 when the decoy VM or its services are unhealthy, and 7007 when the honeypot service fails. A failed service is restarted by systemd, so repeated events indicate a flapping honeypot.\n\n### Possible investigation steps\n\n- Review the error details and check whether an update or maintenance was running on the node (`observer.name`).\n- Check whether the honeypot recovered (7001 service started) and how often the failure repeats.\n- Look for configuration changes before the failure (2452) and console activity by unexpected users.\n\n### False positive analysis\n\n- Failures during updates or maintenance windows are expected.\n\n### Response and remediation\n\n- Restore the honeypot and involve Object First support if it keeps failing. Treat repeated failures without a technical cause as possible tampering.\n",
@@ -90,7 +90,7 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1,
+        "version": 2,
         "alert_suppression": {
             "group_by": [
                 "observer.name"
@@ -102,6 +102,6 @@
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "ce77f723-74d8-5bb8-a62a-34ce839c8262_1",
+    "id": "ce77f723-74d8-5bb8-a62a-34ce839c8262_2",
     "type": "security-rule"
 }

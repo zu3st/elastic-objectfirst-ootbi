@@ -3,10 +3,10 @@
         "author": [
             "Object First Ootbi integration"
         ],
-        "description": "Detects that the Object First Ootbi honeypot was disabled in the management console (event 2452 with the new state `disabled`). An attacker with access to the backup storage console can disable the decoy before moving on to the real backup infrastructure.",
+        "description": "Detects a failed attempt to disable or stop the Object First Ootbi honeypot (events 2349 and 2354). These operations require the console user to re-enter the password and one-time code. A failure can mean that someone uses a hijacked console session without knowing the credentials.",
         "enabled": false,
         "false_positives": [
-            "Planned maintenance or decommissioning of the honeypot by the backup team. Confirm with a change ticket."
+            "An administrator who mistyped the password or one-time code while making a planned change."
         ],
         "from": "now-6m",
         "index": [
@@ -17,16 +17,15 @@
             "field_names": [
                 "user.name",
                 "observer.name",
-                "objectfirst_ootbi.event.data.settings",
                 "message"
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
-        "name": "Ootbi Honeypot Disabled",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot Disabled\n\nEvent 2452 carries the new honeypot settings in `objectfirst_ootbi.event.data.settings`. Disabling the honeypot requires re-entering the password and one-time code; failed attempts raise 2349. `user.name` is the console user who made the change.\n\n### Possible investigation steps\n\n- Confirm with the backup team whether the change was planned, and verify that `user.name` belongs to an administrator who was working at that time.\n- Review console logins (2332) and failed logins (2334, 2335) for the same user before the change, and the source of those logins.\n- Look for other configuration changes by the same user around the same time, such as syslog settings (2472), the allow-list (2410, 2412), SSH (2100, 2130), access keys and buckets.\n\n### False positive analysis\n\n- Planned changes. Do not add a permanent exception, because the rule is expected to fire rarely.\n\n### Response and remediation\n\n- If the change was not authorized, re-enable the honeypot, reset the credentials and MFA of the user account, and investigate the account's activity.\n",
-        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"2452\" and objectfirst_ootbi.event.data.settings.state:\"disabled\"",
+        "name": "Ootbi Failed Re-authentication to Disable or Stop the Honeypot",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Failed Re-authentication to Disable or Stop the Honeypot\n\nThe event is also raised when the account or source IP is already locked out. The client IP is not part of the event. `user.name` is the user of the console session.\n\n### Possible investigation steps\n\n- Ask the user whether they tried to disable or stop the honeypot at that time.\n- Review console logins for the user and failed logins or lockouts (2330, 2331, 2334) around the same time.\n- Check whether a successful change followed (2452).\n\n### False positive analysis\n\n- A single failure followed by a successful planned change, confirmed by the user, is benign.\n\n### Response and remediation\n\n- If the user did not make the attempt, terminate the user's sessions, reset the password and MFA, and investigate how the session was obtained.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2349\" or \"2354\")",
         "references": [],
         "related_integrations": [
             {
@@ -46,14 +45,14 @@
                 "ecs": true
             },
             {
-                "name": "objectfirst_ootbi.event.data.settings",
-                "type": "flattened",
-                "ecs": false
+                "name": "user.name",
+                "type": "keyword",
+                "ecs": true
             }
         ],
         "risk_score": 73,
         "risk_score_mapping": [],
-        "rule_id": "e6864078-e894-5c5e-bfd8-88e19f76dfa2",
+        "rule_id": "c880a8be-73cc-5bd1-9563-f5ee80acdbe5",
         "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
         "severity": "high",
         "severity_mapping": [],
@@ -62,6 +61,7 @@
             "Domain: Storage",
             "Use Case: Threat Detection",
             "Tactic: Defense Evasion",
+            "Tactic: Credential Access",
             "Resources: Investigation Guide"
         ],
         "threat": [
@@ -86,12 +86,37 @@
                         ]
                     }
                 ]
+            },
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0006",
+                    "name": "Credential Access",
+                    "reference": "https://attack.mitre.org/tactics/TA0006/"
+                },
+                "technique": [
+                    {
+                        "id": "T1110",
+                        "name": "Brute Force",
+                        "reference": "https://attack.mitre.org/techniques/T1110/"
+                    }
+                ]
             }
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1
+        "version": 2,
+        "alert_suppression": {
+            "group_by": [
+                "user.name"
+            ],
+            "duration": {
+                "value": 15,
+                "unit": "m"
+            },
+            "missing_fields_strategy": "suppress"
+        }
     },
-    "id": "e6864078-e894-5c5e-bfd8-88e19f76dfa2_1",
+    "id": "c880a8be-73cc-5bd1-9563-f5ee80acdbe5_2",
     "type": "security-rule"
 }

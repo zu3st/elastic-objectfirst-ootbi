@@ -3,10 +3,10 @@
         "author": [
             "Object First Ootbi integration"
         ],
-        "description": "Detects the creation or deletion of an S3 access key on Object First Ootbi storage. New keys can give an attacker persistent access to the backup data, and deleted keys can disrupt backups.",
+        "description": "Detects that an Object First Ootbi node temporarily blocked a source IP (event 2330) or locked a console account (event 2331) after too many failed login attempts. This indicates password guessing against the backup storage management console.",
         "enabled": false,
         "false_positives": [
-            "Setup of new backup repositories and planned key rotation."
+            "Users who forgot their password, or scripts that use outdated credentials."
         ],
         "from": "now-6m",
         "index": [
@@ -15,18 +15,18 @@
         "interval": "5m",
         "investigation_fields": {
             "field_names": [
+                "source.ip",
                 "user.name",
-                "objectfirst_ootbi.event.s3.access_key_id",
                 "observer.name",
                 "message"
             ]
         },
         "language": "kuery",
-        "license": "Elastic License v2",
+        "license": "MIT",
         "max_signals": 100,
-        "name": "Ootbi S3 Access Key Created or Deleted",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Access Key Created or Deleted\n\n2040 and 2010 are raised by the management console and contain the console user in `user.name`. 6605 and 6607 are raised by the S3 service a few seconds later. Alerts are suppressed per access key for 10 minutes, so one change gives one alert. A key that is created and deleted within 10 minutes also gives one alert; check the suppressed events.\n\n### Possible investigation steps\n\n- Confirm with the backup team that the key change was planned.\n- For new keys, check which clients use the key afterwards (S3 events with the same `objectfirst_ootbi.event.s3.access_key_id`).\n\n### False positive analysis\n\n- Planned changes are benign.\n\n### Response and remediation\n\n- Delete unexpected keys and investigate the console account that created them.\n",
-        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2010\" or \"2040\" or \"6605\" or \"6607\")",
+        "name": "Ootbi Console Account or Source IP Locked Out",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Console Account or Source IP Locked Out\n\nThe block is applied to the whole cluster for a limited time. 2330 contains the blocked IP in `source.ip`, 2331 the locked account in `user.name`. Failed logins (2334) contain both the attempted user name and the client IP.\n\n### Possible investigation steps\n\n- Review failed logins (2334) before the lockout to identify the source IPs and the user names that were tried.\n- Identify the host behind the source IP and check whether it is an administrator workstation.\n- Check whether a successful login (2332) followed from the same source after the lock expired.\n\n### False positive analysis\n\n- A single lockout of a known administrator, confirmed by the user, is benign.\n\n### Response and remediation\n\n- If the attempts are not explained, block the source at the network level, restrict management access with the Ootbi allow-list and reset the password of targeted accounts.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2330\" or \"2331\")",
         "references": [],
         "related_integrations": [
             {
@@ -46,44 +46,42 @@
                 "ecs": true
             },
             {
-                "name": "objectfirst_ootbi.event.s3.access_key_id",
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            },
+            {
+                "name": "user.name",
                 "type": "keyword",
-                "ecs": false
+                "ecs": true
             }
         ],
-        "risk_score": 21,
+        "risk_score": 47,
         "risk_score_mapping": [],
-        "rule_id": "da0919db-3674-5162-8130-d091a61bf002",
+        "rule_id": "f5e859a1-2105-5a96-8f2f-5d6de44e6970",
         "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
-        "severity": "low",
+        "severity": "medium",
         "severity_mapping": [],
         "tags": [
             "Data Source: Object First Ootbi",
             "Domain: Storage",
             "Use Case: Threat Detection",
-            "Tactic: Persistence",
+            "Tactic: Credential Access",
             "Resources: Investigation Guide"
         ],
         "threat": [
             {
                 "framework": "MITRE ATT&CK",
                 "tactic": {
-                    "id": "TA0003",
-                    "name": "Persistence",
-                    "reference": "https://attack.mitre.org/tactics/TA0003/"
+                    "id": "TA0006",
+                    "name": "Credential Access",
+                    "reference": "https://attack.mitre.org/tactics/TA0006/"
                 },
                 "technique": [
                     {
-                        "id": "T1098",
-                        "name": "Account Manipulation",
-                        "reference": "https://attack.mitre.org/techniques/T1098/",
-                        "subtechnique": [
-                            {
-                                "id": "T1098.001",
-                                "name": "Additional Cloud Credentials",
-                                "reference": "https://attack.mitre.org/techniques/T1098/001/"
-                            }
-                        ]
+                        "id": "T1110",
+                        "name": "Brute Force",
+                        "reference": "https://attack.mitre.org/techniques/T1110/"
                     }
                 ]
             }
@@ -93,15 +91,16 @@
         "version": 2,
         "alert_suppression": {
             "group_by": [
-                "objectfirst_ootbi.event.s3.access_key_id"
+                "source.ip",
+                "user.name"
             ],
             "duration": {
-                "value": 10,
+                "value": 30,
                 "unit": "m"
             },
             "missing_fields_strategy": "suppress"
         }
     },
-    "id": "da0919db-3674-5162-8130-d091a61bf002_2",
+    "id": "f5e859a1-2105-5a96-8f2f-5d6de44e6970_2",
     "type": "security-rule"
 }

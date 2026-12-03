@@ -1,0 +1,119 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects a denied S3 request on an Object First Ootbi node that tried to delete data or to change object lock, retention, versioning, lifecycle or bucket policy settings (event 6601). Attackers try to delete or unlock backups before they encrypt production systems. Ootbi stores the backups immutably, so such requests are denied, but the attempt itself is a strong ransomware indicator.",
+        "enabled": false,
+        "false_positives": [
+            "Veeam retention processing that tries to delete restore points that are still locked, for example after a retention or immutability period was changed. This shows up as recurring denials from the backup servers at job times."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "objectfirst_ootbi.event.s3.access_key_id",
+                "objectfirst_ootbi.event.s3.action",
+                "objectfirst_ootbi.event.s3.bucket",
+                "objectfirst_ootbi.event.s3.object_key",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "MIT",
+        "max_signals": 100,
+        "name": "Ootbi S3 Destructive Action Denied",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Destructive Action Denied\n\n6601 is logged with severity Information, so do not filter it by severity. The S3 action names follow the AWS S3 naming. The rule matches deletes and changes to the protection of the data. The appliance sends at most three 6601 events per access key per hour; the third carries the \"silenced\" suffix.\n\n### Possible investigation steps\n\n- Identify the client behind `source.ip` and the owner of `objectfirst_ootbi.event.s3.access_key_id`.\n- Compare the time with the backup job schedule and the retention settings of the Veeam repository that uses the bucket.\n- Look for other destructive activity, such as deleted buckets (2290, 6205), new access keys (2040, 6605) and configuration changes on the Ootbi cluster, and for signs of compromise of the Veeam server.\n\n### False positive analysis\n\n- Recurring denials from the backup servers at job times after a retention change are benign. Fix the retention configuration.\n\n### Response and remediation\n\n- If the request was not made by Veeam retention processing, treat the backup infrastructure as compromised. Rotate the access key, isolate the client and verify the restore points.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"6601\" and objectfirst_ootbi.event.s3.action:(s3\\:Delete* or s3\\:PutObjectRetention or s3\\:PutObjectLegalHold or s3\\:BypassGovernanceRetention or s3\\:PutBucketObjectLockConfiguration or s3\\:PutBucketVersioning or s3\\:PutBucketPolicy or s3\\:PutLifecycleConfiguration or s3\\:PutBucketLifecycle*)",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "objectfirst_ootbi.event.s3.access_key_id",
+                "type": "keyword",
+                "ecs": false
+            },
+            {
+                "name": "objectfirst_ootbi.event.s3.action",
+                "type": "keyword",
+                "ecs": false
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            }
+        ],
+        "risk_score": 73,
+        "risk_score_mapping": [],
+        "rule_id": "52b1a869-bab6-57b0-b38f-d4f48243ead7",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "high",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Tactic: Impact",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0040",
+                    "name": "Impact",
+                    "reference": "https://attack.mitre.org/tactics/TA0040/"
+                },
+                "technique": [
+                    {
+                        "id": "T1485",
+                        "name": "Data Destruction",
+                        "reference": "https://attack.mitre.org/techniques/T1485/"
+                    },
+                    {
+                        "id": "T1490",
+                        "name": "Inhibit System Recovery",
+                        "reference": "https://attack.mitre.org/techniques/T1490/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 2,
+        "alert_suppression": {
+            "group_by": [
+                "objectfirst_ootbi.event.s3.access_key_id",
+                "source.ip"
+            ],
+            "duration": {
+                "value": 1,
+                "unit": "h"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "52b1a869-bab6-57b0-b38f-d4f48243ead7_2",
+    "type": "security-rule"
+}
