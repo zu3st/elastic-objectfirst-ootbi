@@ -56,7 +56,7 @@ processors:
           "2061": {"name": "UpdateClusterNameFailure", "action": "update-cluster-name-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
           "2062": {"name": "UpdateNodeNameSuccess", "action": "update-node-name-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
           "2063": {"name": "UpdateNodeNameFailure", "action": "update-node-name-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
-          "2064": {"name": "HostnameNotMatch", "action": "hostname-not-match", "kind": "event", "category": ["configuration"], "type": ["change"]}
+          "2064": {"name": "HostnameNotMatch", "action": "hostname-not-match", "kind": "event", "category": ["host"], "type": ["info"]}
           "2070": {"name": "UpdateClusterNetworkSettingsSuccess", "action": "update-cluster-network-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
           "2071": {"name": "UpdateClusterNetworkSettingsFailure", "action": "update-cluster-network-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
           "2080": {"name": "UpdateClusterDateTimeSettingsSuccess", "action": "update-cluster-date-time-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
@@ -411,7 +411,7 @@ processors:
           "2200": {"l": ["Certificate import on cluster \"", "\" has been successful."], "f": ["objectfirst_ootbi.event.cluster.id"]}
           "2201": {"l": ["Certificate import on cluster \"", "\" failed. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.cluster.id", "objectfirst_ootbi.event.error_details"]}
           "2210": {"l": ["Failed to update imported certificate on partner node. Node name: \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
-          "2211": {"l": ["Failed update CA and HTTPS certificates on partner node. Node name: \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2211": {"l": ["Failed update CA and HTTPS certificates on partner node. Node name: \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"], "nu": ["user.name", "objectfirst_ootbi.event.affected_node"]}
           "2230": {"l": ["Self-signed https certificate for cluster \"", "\" has been generated successfully."], "f": ["objectfirst_ootbi.event.cluster.id"]}
           "2231": {"l": ["Failed to generate self-signed https certificate for cluster \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.cluster.id", "objectfirst_ootbi.event.error_details"]}
           "2232": {"l": ["CA and HTTPS certificates for cluster \"", "\" has been generated successfully."], "f": ["objectfirst_ootbi.event.cluster.id"]}
@@ -432,7 +432,7 @@ processors:
           "2331": {"l": ["User '", "' has been temporarily blocked due too many login attempts."], "f": ["user.name"]}
           "2332": {"l": ["User '", "' has successfully logged in."], "f": ["user.name"]}
           "2333": {"l": ["User '", "' has logged out."], "f": ["user.name"]}
-          "2334": {"l": ["Failed login attempt for user '", "' from IP address ", "."], "f": ["user.name", "source.address"]}
+          "2334": {"l": ["Failed login attempt for user '", "' from IP address ", "."], "f": ["user.name", "source.address"], "g": 0}
           "2335": {"l": ["User '", "' has not passed MFA challenge."], "f": ["user.name"]}
           "2340": {"l": ["The password for the user \"", "\" was successfully reset."], "f": ["user.target.name"]}
           "2341": {"l": ["Unable to reset the password for the user \"", "\" on node \"", "\". Error details: \"", "\"."], "f": ["user.target.name", "objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
@@ -553,10 +553,10 @@ processors:
           "6203": {"l": ["Bucket '", "' created"], "f": ["objectfirst_ootbi.event.s3.bucket"]}
           "6204": {"l": ["Removing '", "' bucket failed ", ""], "f": ["objectfirst_ootbi.event.s3.bucket", "objectfirst_ootbi.event.error_details"]}
           "6205": {"l": ["Bucket '", "' removed"], "f": ["objectfirst_ootbi.event.s3.bucket"]}
-          "6600": {"l": ["Authorization error - invalid access key '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
-          "6601": {"l": ["Access denied. Key: '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
-          "6602": {"l": ["Authorization error - signature does not match (possibly invalid secret key for '", "'). Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
-          "6603": {"l": ["Authorization error - request time is too skewed '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
+          "6600": {"l": ["Authorization error - invalid access key '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"], "g": 0, "v": {"0": "key", "1": "action", "2": "ip"}}
+          "6601": {"l": ["Access denied. Key: '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"], "g": 0, "v": {"0": "key", "1": "action", "2": "ip"}}
+          "6602": {"l": ["Authorization error - signature does not match (possibly invalid secret key for '", "'). Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"], "g": 0, "v": {"0": "key", "1": "action", "2": "ip"}}
+          "6603": {"l": ["Authorization error - request time is too skewed '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"], "g": 0, "v": {"0": "key", "1": "action", "2": "ip"}}
           "6604": {"l": ["Creating '", "' access key failed ", ""], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.error_details"]}
           "6605": {"l": ["Access key '", "' created"], "f": ["objectfirst_ootbi.event.s3.access_key_id"]}
           "6606": {"l": ["Removing '", "' access key failed ", ""], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.error_details"]}
@@ -585,63 +585,110 @@ processors:
           if (ctx.tags == null) { ctx.tags = new ArrayList(); }
           if (!ctx.tags.contains(tag)) { ctx.tags.add(tag); }
         }
+        boolean allowed(String v, String cls) {
+          if (v.isEmpty()) { return false; }
+          for (int i = 0; i < v.length(); i++) {
+            char c = v.charAt(i);
+            boolean ok = Character.isLetterOrDigit(c);
+            if (cls == 'key') { ok = ok || c == (char)'-' || c == (char)'_'; }
+            else if (cls == 'action') { ok = ok || c == (char)':' || c == (char)'*'; }
+            else if (cls == 'ip') { ok = (c >= (char)'0' && c <= (char)'9') || (c >= (char)'a' && c <= (char)'f') || (c >= (char)'A' && c <= (char)'F') || c == (char)'.' || c == (char)':' || c == (char)'[' || c == (char)']' || c == (char)'%'; }
+            if (!ok) { return false; }
+          }
+          return true;
+        }
+        boolean isErrorField(def f) { return f instanceof String && f.endsWith('error_details'); }
+
         String msg = ctx.message;
         String code = ctx.event?.code;
         if (msg == null || code == null) { return; }
 
-        // S3 IAM events (66xx) are rate limited; the Nth event carries a suffix.
+        // S3 authorization errors (6600-6603) are rate limited; the event that starts the silence period ends
+        // with this suffix and a duration such as "5min" or "300s".
         String marker = ' Too many identical events, event will be silenced for ';
-        int mi = msg.lastIndexOf(marker);
+        int mi = code.length() == 4 && code.startsWith('660') && code.charAt(3) >= (char)'0' && code.charAt(3) <= (char)'3' ? msg.lastIndexOf(marker) : -1;
         if (mi >= 0) {
           String d = msg.substring(mi + marker.length()).trim();
           if (d.endsWith('.')) { d = d.substring(0, d.length() - 1); }
-          msg = msg.substring(0, mi);
-          Map th = new HashMap();
-          th.silenced_for = d;
-          try {
-            if (d.endsWith('min')) { th.silenced_seconds = Long.parseLong(d.substring(0, d.length() - 3).trim()) * 60; }
-            else if (d.endsWith('s')) { th.silenced_seconds = Long.parseLong(d.substring(0, d.length() - 1).trim()); }
-          } catch (NumberFormatException ex) {}
-          setPath(ctx, 'objectfirst_ootbi.event.throttle', th);
+          String unit = d.endsWith('min') ? 'min' : (d.endsWith('s') ? 's' : '');
+          String num = unit.isEmpty() ? '' : d.substring(0, d.length() - unit.length()).trim();
+          boolean digits = !num.isEmpty() && num.length() < 10;
+          for (int i = 0; digits && i < num.length(); i++) { digits = Character.isDigit(num.charAt(i)); }
+          if (digits) {
+            msg = msg.substring(0, mi);
+            long sec = Long.parseLong(num) * (unit == 'min' ? 60 : 1);
+            setPath(ctx, 'objectfirst_ootbi.event.throttle', ['silenced_for': d, 'silenced_seconds': sec]);
+          }
         }
 
         def t = params.templates[code];
         if (t == null) { return; }
         List lit = t.l;
-        List f = t.f;
+        List f = (t.nu != null && ctx.user?.name == null) ? t.nu : t.f;
+        int n = f.size();
+        int g = t.g == null ? -1 : (int) t.g;
         String first = lit[0];
         if (!msg.startsWith(first)) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
         int pos = first.length();
-        int n = f.size();
-        List vals = new ArrayList();
-        for (int i = 0; i < n; i++) {
+        String[] vals = new String[n];
+        // Left to right up to the greedy placeholder (all placeholders when there is none).
+        int stop = g >= 0 ? g : n;
+        for (int i = 0; i < stop; i++) {
           String next = lit[i + 1];
           int end;
           if (i == n - 1) {
             if (!msg.endsWith(next) || msg.length() - next.length() < pos) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
             end = msg.length() - next.length();
-          } else if (next.isEmpty()) {
-            // Adjacent placeholders ("{module}{error}", "{addr}{error}"): the first one is either a bracket
-            // block ([Module ...]) or a token that ends at the next '[' / whitespace.
-            if (pos < msg.length() && msg.charAt(pos) == (char)'[') {
-              end = msg.indexOf(']', pos);
-              end = end < 0 ? msg.length() : end + 1;
-            } else {
-              end = pos;
-              while (end < msg.length() && msg.charAt(end) != (char)'[' && !Character.isWhitespace(msg.charAt(end))) { end++; }
-            }
           } else {
-            end = msg.indexOf(next, pos);
-            if (end < 0) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+            // "{value}{error}" and "{value}'{error}": the error is the trailing S3 status block.
+            int st = i == n - 2 && isErrorField(f[n - 1]) ? msg.lastIndexOf(next + '[Status ') : -1;
+            if (st >= pos) {
+              end = st;
+            } else if (next.isEmpty()) {
+              // Adjacent placeholders ("{module}{error}"): the first one is a [Module ...] / [Object ...] block
+              // or a token that ends at whitespace or at the next "[" block.
+              if (msg.startsWith('[Module ', pos) || msg.startsWith('[Object ', pos)) {
+                end = msg.indexOf(']', pos);
+                end = end < 0 ? msg.length() : end + 1;
+              } else {
+                end = pos;
+                while (end < msg.length() && !Character.isWhitespace(msg.charAt(end))
+                       && !(end > pos && msg.charAt(end) == (char)'[' && end + 1 < msg.length() && Character.isUpperCase(msg.charAt(end + 1)))) { end++; }
+              }
+            } else {
+              end = msg.indexOf(next, pos);
+              if (end < 0) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+            }
           }
-          vals.add(msg.substring(pos, end));
+          vals[i] = msg.substring(pos, end);
           pos = end + next.length();
         }
+        if (g >= 0) {
+          // Right to left down to the greedy placeholder, which gets the rest.
+          String last = lit[n];
+          if (!msg.endsWith(last)) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+          int rend = msg.length() - last.length();
+          for (int i = n - 1; i > g; i--) {
+            String before = lit[i];
+            int s0 = rend - before.length() < 0 ? -1 : msg.lastIndexOf(before, rend - before.length());
+            if (s0 < pos) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+            vals[i] = msg.substring(s0 + before.length(), rend);
+            rend = s0;
+          }
+          if (rend < pos) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+          vals[g] = msg.substring(pos, rend);
+        }
+        if (t.v != null) {
+          for (def e : t.v.entrySet()) {
+            String v = vals[Integer.parseInt(e.getKey())];
+            if (v == null || !allowed(v.trim(), e.getValue())) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+          }
+        }
         for (int i = 0; i < n; i++) {
-          String field = f[i];
+          def field = f[i];
           if (field == null) { continue; }
           String v = vals[i].trim();
-          if (field.endsWith('error_details')) {
+          if (isErrorField(field)) {
             while (v.length() > 0 && ' -:;,'.indexOf(v.substring(0, 1)) >= 0) { v = v.substring(1); }
           }
           if (v.isEmpty() || v == 'null') { continue; }

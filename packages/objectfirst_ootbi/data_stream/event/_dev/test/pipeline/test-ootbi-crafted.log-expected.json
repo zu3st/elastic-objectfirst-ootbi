@@ -1,0 +1,1289 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-log-in-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2334",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2334\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Failed login attempt for user 'admin' from IP address 10.0.0.1.' from IP address 203.0.113.9.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed login attempt for user 'admin' from IP address 10.0.0.1.' from IP address 203.0.113.9.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLogInFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "ip": [
+                    "203.0.113.9"
+                ],
+                "user": [
+                    "admin' from IP address 10.0.0.1."
+                ]
+            },
+            "source": {
+                "address": "203.0.113.9",
+                "as": {
+                    "number": 64502,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Madrid",
+                    "continent_name": "Europe",
+                    "country_iso_code": "ES",
+                    "country_name": "Spain",
+                    "location": {
+                        "lat": 40.41639,
+                        "lon": -3.7025
+                    },
+                    "region_iso_code": "ES-M",
+                    "region_name": "Madrid"
+                },
+                "ip": "203.0.113.9"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin' from IP address 10.0.0.1."
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-log-in-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2334",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2334\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Failed login attempt for user 'x Too many identical events, event will be silenced for ' from IP address 203.0.113.9.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed login attempt for user 'x Too many identical events, event will be silenced for ' from IP address 203.0.113.9.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLogInFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "ip": [
+                    "203.0.113.9"
+                ],
+                "user": [
+                    "x Too many identical events, event will be silenced for"
+                ]
+            },
+            "source": {
+                "address": "203.0.113.9",
+                "as": {
+                    "number": 64502,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Madrid",
+                    "continent_name": "Europe",
+                    "country_iso_code": "ES",
+                    "country_name": "Spain",
+                    "location": {
+                        "lat": 40.41639,
+                        "lon": -3.7025
+                    },
+                    "region_iso_code": "ES-M",
+                    "region_name": "Madrid"
+                },
+                "ip": "203.0.113.9"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "x Too many identical events, event will be silenced for"
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-invalid-access-key",
+                "category": [
+                    "authentication",
+                    "web"
+                ],
+                "code": "6600",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Legba_HTTP\" EventId=\"6600\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Authorization error - invalid access key 'X'. Action: 's3:Foo'. Client: '1.2.3.4'. Resource: 'arn:aws:s3:::b'. Action: 's3:PutObject'. Client: '203.0.113.9'. Resource: 'arn:aws:s3:::real/k'",
+                "outcome": "failure",
+                "provider": "Legba_HTTP",
+                "severity": 73,
+                "type": [
+                    "start",
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Authorization error - invalid access key 'X'. Action: 's3:Foo'. Client: '1.2.3.4'. Resource: 'arn:aws:s3:::b'. Action: 's3:PutObject'. Client: '203.0.113.9'. Resource: 'arn:aws:s3:::real/k'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3InvalidAccessKey",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event",
+                "objectfirst_ootbi_message_mismatch"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-access-denied",
+                "category": [
+                    "web",
+                    "iam"
+                ],
+                "code": "6601",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Legba_HTTP\" EventId=\"6601\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Access denied. Key: 'AKIAOOTBI7EXAMPLE001'. Action: 's3:GetObject'. Client: '203.0.113.9'. Resource: 'arn:aws:s3:::veeam-immutable-01/x'. Action: 's3:DeleteObject'. Client: '1.2.3.4'. Resource: 'arn:aws:s3:::veeam-immutable-01/y'",
+                "outcome": "failure",
+                "provider": "Legba_HTTP",
+                "severity": 21,
+                "type": [
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Access denied. Key: 'AKIAOOTBI7EXAMPLE001'. Action: 's3:GetObject'. Client: '203.0.113.9'. Resource: 'arn:aws:s3:::veeam-immutable-01/x'. Action: 's3:DeleteObject'. Client: '1.2.3.4'. Resource: 'arn:aws:s3:::veeam-immutable-01/y'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3AccessDenied",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event",
+                "objectfirst_ootbi_message_mismatch"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-access-denied",
+                "category": [
+                    "web",
+                    "iam"
+                ],
+                "code": "6601",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Legba_HTTP\" EventId=\"6601\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Access denied. Key: 'AKIAOOTBI7EXAMPLE001'. Action: 's3:DeleteObject'. Client: '203.0.113.9'. Resource: 'arn:aws:s3:::veeam-immutable-01/it's/a.blk'",
+                "outcome": "failure",
+                "provider": "Legba_HTTP",
+                "severity": 21,
+                "type": [
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Access denied. Key: 'AKIAOOTBI7EXAMPLE001'. Action: 's3:DeleteObject'. Client: '203.0.113.9'. Resource: 'arn:aws:s3:::veeam-immutable-01/it's/a.blk'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3AccessDenied",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE001",
+                        "action": "s3:DeleteObject",
+                        "bucket": "veeam-immutable-01",
+                        "object_key": "it's/a.blk",
+                        "resource": "arn:aws:s3:::veeam-immutable-01/it's/a.blk"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "ip": [
+                    "203.0.113.9"
+                ]
+            },
+            "source": {
+                "address": "203.0.113.9",
+                "as": {
+                    "number": 64502,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Madrid",
+                    "continent_name": "Europe",
+                    "country_iso_code": "ES",
+                    "country_name": "Spain",
+                    "location": {
+                        "lat": 40.41639,
+                        "lon": -3.7025
+                    },
+                    "region_iso_code": "ES-M",
+                    "region_name": "Madrid"
+                },
+                "ip": "203.0.113.9"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "update-cluster-security-settings-success",
+                "category": [
+                    "configuration"
+                ],
+                "code": "2130",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2130\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"][ootbi_event_data@61062 settings=\"{\"ntp\":\"10.1.1.1,10.1.1.2,10.1.1.3\",\"enableSsh\":true}\" version=\"1.0\"] ﻿Cluster security settings have been changed.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cluster security settings have been changed.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data": {
+                        "settings": {
+                            "enableSsh": true,
+                            "ntp": "10.1.1.1,10.1.1.2,10.1.1.3"
+                        },
+                        "version": "1.0"
+                    },
+                    "data_version": "1",
+                    "name": "UpdateClusterSecuritySettingsSuccess",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "update-cluster-security-settings-success",
+                "category": [
+                    "configuration"
+                ],
+                "code": "2130",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2130\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"][ootbi_event_data@61062 settings=\"{\"subject\":\"a\\\"] b\",\"enableSsh\":false}\" version=\"1.0\"] ﻿Cluster security settings have been changed.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cluster security settings have been changed.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data": {
+                        "settings": {
+                            "enableSsh": false,
+                            "subject": "a\"] b"
+                        },
+                        "version": "1.0"
+                    },
+                    "data_version": "1",
+                    "name": "UpdateClusterSecuritySettingsSuccess",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "update-cluster-security-settings-success",
+                "category": [
+                    "configuration"
+                ],
+                "code": "2130",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2130\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"][ootbi_event_data@61062 settings=\"\" version=\"1.0\"] ﻿Cluster security settings have been changed.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cluster security settings have been changed.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data": {
+                        "version": "1.0"
+                    },
+                    "data_version": "1",
+                    "name": "UpdateClusterSecuritySettingsSuccess",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-listen-failed",
+                "category": [
+                    "network"
+                ],
+                "code": "5801",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Server\" EventId=\"5801\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cannot start listening on [::]:443[Status value=\"98\" category=\"generic\" message=\"Address already in use\"]",
+                "outcome": "failure",
+                "provider": "Server",
+                "severity": 73,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cannot start listening on [::]:443[Status value=\"98\" category=\"generic\" message=\"Address already in use\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Address already in use",
+                    "name": "S3ListenFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "listen_address": "[::]:443"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 98
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "upload-session-failed",
+                "category": [
+                    "web"
+                ],
+                "code": "6000",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Server\" EventId=\"6000\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Upload session failed '[Object bucket=\"b\" name=\"it's/a.blk\"]'[Status value=\"5\" category=\"generic\" message=\"Input/output error\"]",
+                "outcome": "failure",
+                "provider": "Server",
+                "severity": 73,
+                "type": [
+                    "error"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Upload session failed '[Object bucket=\"b\" name=\"it's/a.blk\"]'[Status value=\"5\" category=\"generic\" message=\"Input/output error\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Input/output error",
+                    "name": "UploadSessionFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "bucket": "b",
+                        "object_id": "[Object bucket=\"b\" name=\"it's/a.blk\"]",
+                        "object_key": "it's/a.blk"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 5
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-logged-in",
+                "category": [
+                    "authentication",
+                    "session"
+                ],
+                "code": "2332",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2332\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"x\" EventId=\"7040\"] ﻿User 'x\" EventId=\"7040' has successfully logged in.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'x\" EventId=\"7040' has successfully logged in.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLoggedIn",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "x\" EventId=\"7040"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "x\" EventId=\"7040"
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-logged-in",
+                "category": [
+                    "authentication",
+                    "session"
+                ],
+                "code": "2332",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2332\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"a\"] b\"] ﻿User 'a\"] b' has successfully logged in.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'a\"] b' has successfully logged in.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLoggedIn",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "a\"] b"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "a\"] b"
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "code": "2999",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2999\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"][ootbi_event_data@61062 foo=\"bar\" kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk=\"v\" version=\"1.0\"] ﻿Future event.",
+                "provider": "Management Service",
+                "severity": 47
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Future event.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data": {
+                        "other": {
+                            "foo": "bar",
+                            "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk": "v"
+                        },
+                        "version": "1.0"
+                    },
+                    "data_version": "1",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event",
+                "objectfirst_ootbi_unknown_event_id"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "storage-pool-io-failure",
+                "category": [
+                    "host"
+                ],
+                "code": "2508",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2508\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"][ootbi_event_data@61062 raidInfo=\"{bad\" nodeSizeInfo=\"{bad2\" version=\"1.0\"] ﻿The storage pool on cluster node \"ootbi-node-01\" is now in a degraded state and will attempt to self-repair.",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The storage pool on cluster node \"ootbi-node-01\" is now in a degraded state and will attempt to self-repair.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "affected_node": "ootbi-node-01",
+                    "alert": {
+                        "id": "StoragePoolIOFailure",
+                        "state": "active"
+                    },
+                    "data": {
+                        "raw": [
+                            "{bad",
+                            "{bad2"
+                        ],
+                        "version": "1.0"
+                    },
+                    "data_version": "1",
+                    "name": "StoragePoolIOFailure",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "rebuild-in-progress",
+                "category": [
+                    "host"
+                ],
+                "code": "1031",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Metrics Store\" EventId=\"1031\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md0\" is recovering. Progress: NaN%. Time left: 01:00:00.",
+                "provider": "Metrics Store",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md0\" is recovering. Progress: NaN%. Time left: 01:00:00.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "RebuildInProgress",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "raid": {
+                        "name": "md0",
+                        "time_left": "01:00:00"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "update-partner-certificates-failure",
+                "category": [
+                    "configuration"
+                ],
+                "code": "2211",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2211\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Failed update CA and HTTPS certificates on partner node. Node name: \"admin\". Error details: \"ootbi-node-02\".",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 73,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed update CA and HTTPS certificates on partner node. Node name: \"admin\". Error details: \"ootbi-node-02\".",
+            "objectfirst_ootbi": {
+                "event": {
+                    "affected_node": "ootbi-node-02",
+                    "data_version": "1",
+                    "name": "UpdatePartnerCertificatesFailure",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01",
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-12-02T09:15:04.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-logged-in",
+                "category": [
+                    "authentication",
+                    "session"
+                ],
+                "code": "2332",
+                "created": "2026-12-02T09:15:06.512Z",
+                "kind": "event",
+                "original": "<14>1  2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"02/12/2026 09:15:04 UTC\" Source=\"Management Service\" EventId=\"2332\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿User 'admin' has successfully logged in.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'admin' has successfully logged in.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLoggedIn",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<999>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - - ﻿not a syslog priority"
+            },
+            "message": "<999>1 2026-12-02T09:15:06.512304+00:00 ootbi-node-01 OOTBI - - - ﻿not a syslog priority",
+            "observer": {
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First"
+            },
+            "tags": [
+                "preserve_original_event",
+                "objectfirst_ootbi_not_rfc5424"
+            ]
+        }
+    ]
+}

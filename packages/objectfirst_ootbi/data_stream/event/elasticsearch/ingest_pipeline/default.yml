@@ -40,10 +40,11 @@ processors:
         boolean isParamStart(String s, int idx) {
           int j = idx;
           int n = s.length();
-          while (j < n && j - idx <= 32 && isNameChar(s.charAt(j))) { j++; }
+          while (j < n && j - idx <= 64 && isNameChar(s.charAt(j))) { j++; }
           return j > idx && j + 1 < n && s.charAt(j) == (char)'=' && s.charAt(j + 1) == (char)'"';
         }
         String token(String s, int[] p) {
+          while (p[0] < s.length() && s.charAt(p[0]) == (char)' ') { p[0]++; }
           int st = p[0];
           int e = s.indexOf(' ', st);
           if (e < 0) { p[0] = s.length(); return s.substring(st); }
@@ -72,6 +73,12 @@ processors:
           return;
         }
         int pri = Integer.parseInt(s.substring(i + 1, gt));
+        if (pri > 191) {
+          ctx._temp = ['msg': s.trim()];
+          if (ctx.tags == null) { ctx.tags = new ArrayList(); }
+          ctx.tags.add('objectfirst_ootbi_not_rfc5424');
+          return;
+        }
         int[] p = new int[] {gt + 1};
         Map h = new HashMap();
         h.priority = pri;
@@ -83,7 +90,10 @@ processors:
         h.msgid = token(s, p);
 
         // STRUCTURED-DATA: NILVALUE or one or more [SD-ID *(SP PARAM="VALUE")].
-        // A value ends at '"' followed by ']' (+ '[', SP or end of frame) or by SP + PARAM-NAME="
+        // A value ends at '"' followed by ']' (+ '[', SP or end of frame) or by SP + PARAM-NAME=".
+        // A '"' escaped with a backslash (RFC 5424, or JSON inside a value) does not end the value, unless
+        // the value has no other end. Username, the last ootbi_event parameter, ends only where the
+        // element ends. The first occurrence of a parameter name wins.
         Map sd = new HashMap();
         int k = p[0];
         if (k < n && s.charAt(k) == (char)'-') {
@@ -104,19 +114,33 @@ processors:
               if (eq < 0) { break; }
               String name = s.substring(k, eq);
               int vs = eq + 2;
-              int q = vs;
               int ve = -1;
-              while (q < n) {
-                q = s.indexOf('"', q);
-                if (q < 0) { break; }
-                if (q + 1 >= n) { ve = q; break; }
-                char nx = s.charAt(q + 1);
-                if (nx == (char)']' && (q + 2 >= n || s.charAt(q + 2) == (char)' ' || s.charAt(q + 2) == (char)'[')) { ve = q; break; }
-                if (nx == (char)' ' && isParamStart(s, q + 2)) { ve = q; break; }
-                q++;
+              if (sdId == 'ootbi_event@61062' && name == 'Username') {
+                int q = vs;
+                while (q < n && ve < 0) {
+                  q = s.indexOf('"]', q);
+                  if (q < 0) { break; }
+                  if (q + 2 >= n || s.startsWith('[ootbi_event_data@61062 ', q + 2) || s.startsWith(' ' + (char)0xFEFF, q + 2)) { ve = q; }
+                  q++;
+                }
+              }
+              for (int pass = 0; pass < 2 && ve < 0; pass++) {
+                int q = vs;
+                while (q < n) {
+                  q = s.indexOf('"', q);
+                  if (q < 0) { break; }
+                  int bs = 0;
+                  while (q - 1 - bs >= vs && s.charAt(q - 1 - bs) == (char)92) { bs++; }
+                  if (pass == 0 && bs % 2 == 1) { q++; continue; }
+                  if (q + 1 >= n) { ve = q; break; }
+                  char nx = s.charAt(q + 1);
+                  if (nx == (char)']' && (q + 2 >= n || s.charAt(q + 2) == (char)' ' || s.charAt(q + 2) == (char)'[')) { ve = q; break; }
+                  if (nx == (char)' ' && isParamStart(s, q + 2)) { ve = q; break; }
+                  q++;
+                }
               }
               if (ve < 0) { break; }
-              sdp.put(name, s.substring(vs, ve));
+              if (!sdp.containsKey(name)) { sdp.put(name, s.substring(vs, ve)); }
               k = ve + 1;
             }
             sd.put(sdId, sdp);
@@ -291,33 +315,36 @@ processors:
       field: _temp.data.settings
       target_field: _temp.settings_raw
       ignore_missing: true
-  - set:
-      tag: set_settings_fixed
-      field: _temp.settings_fixed
-      copy_from: _temp.settings_raw
-      if: ctx._temp?.settings_raw != null
-  - gsub:
-      tag: gsub_settings_bare_ip
-      description: Some events (for example 2070) serialise IP addresses as unquoted JSON values.
-      field: _temp.settings_fixed
-      pattern: '(?<=[:\[,])(\d{1,3}(?:\.\d{1,3}){3})(?=[,}\]])'
-      replacement: '"$1"'
-      ignore_missing: true
   - json:
       tag: json_settings
-      field: _temp.settings_fixed
+      field: _temp.settings_raw
       target_field: objectfirst_ootbi.event.data.settings
-      if: ctx._temp?.settings_fixed != null && ctx._temp.settings_fixed.startsWith('{')
+      if: ctx._temp?.settings_raw instanceof String && ctx._temp.settings_raw.startsWith('{')
       on_failure:
         - set:
-            tag: set_settings_raw_on_failure
-            field: objectfirst_ootbi.event.data.settings_raw
+            tag: set_settings_fixed
+            field: _temp.settings_fixed
             copy_from: _temp.settings_raw
+        - gsub:
+            tag: gsub_settings_bare_ip
+            description: Some events (for example 2070) serialise IP addresses as unquoted JSON values.
+            field: _temp.settings_fixed
+            pattern: '(?<=[:\[,])(\d{1,3}(?:\.\d{1,3}){3})(?=[,}\]])'
+            replacement: '"$1"'
+        - json:
+            tag: json_settings_fixed
+            field: _temp.settings_fixed
+            target_field: objectfirst_ootbi.event.data.settings
+            on_failure:
+              - set:
+                  tag: set_settings_raw_on_failure
+                  field: objectfirst_ootbi.event.data.settings_raw
+                  copy_from: _temp.settings_raw
   - set:
       tag: set_settings_raw_non_object
       field: objectfirst_ootbi.event.data.settings_raw
       copy_from: _temp.settings_raw
-      if: ctx._temp?.settings_raw != null && ctx.objectfirst_ootbi?.event?.data?.settings == null
+      if: ctx._temp?.settings_raw != null && ctx._temp.settings_raw != '' && ctx.objectfirst_ootbi?.event?.data?.settings == null
       override: false
   - json:
       tag: json_raid_info
@@ -325,33 +352,33 @@ processors:
       target_field: objectfirst_ootbi.event.data.raid_info
       if: ctx._temp?.data?.raidInfo != null
       on_failure:
-        - rename:
-            tag: rename_json_raid_info_on_failure
-            field: _temp.data.raidInfo
-            target_field: objectfirst_ootbi.event.data.raw
-            ignore_missing: true
+        - append:
+            tag: append_json_raid_info_on_failure
+            field: objectfirst_ootbi.event.data.raw
+            value: '{{{_temp.data.raidInfo}}}'
+
   - json:
       tag: json_node_size_info
       field: _temp.data.nodeSizeInfo
       target_field: objectfirst_ootbi.event.data.node_size_info
       if: ctx._temp?.data?.nodeSizeInfo != null
       on_failure:
-        - rename:
-            tag: rename_json_node_size_info_on_failure
-            field: _temp.data.nodeSizeInfo
-            target_field: objectfirst_ootbi.event.data.raw
-            ignore_missing: true
+        - append:
+            tag: append_json_node_size_info_on_failure
+            field: objectfirst_ootbi.event.data.raw
+            value: '{{{_temp.data.nodeSizeInfo}}}'
+
   - json:
       tag: json_node_info
       field: _temp.data.nodeInfo
       target_field: objectfirst_ootbi.event.data.node_info
       if: ctx._temp?.data?.nodeInfo != null
       on_failure:
-        - rename:
-            tag: rename_json_node_info_on_failure
-            field: _temp.data.nodeInfo
-            target_field: objectfirst_ootbi.event.data.raw
-            ignore_missing: true
+        - append:
+            tag: append_json_node_info_on_failure
+            field: objectfirst_ootbi.event.data.raw
+            value: '{{{_temp.data.nodeInfo}}}'
+
   - convert:
       tag: convert_uptime_sec
       field: _temp.data.uptimeInSec
@@ -566,7 +593,7 @@ processors:
         ctx.network.protocol = ctx.objectfirst_ootbi.event.honeypot.protocols[0];
   - script:
       tag: script_convert_numeric_args
-      description: Convert numeric message arguments; keep the text when it is not numeric.
+      description: Convert numeric message arguments; drop values that are not plain numbers.
       lang: painless
       if: ctx.objectfirst_ootbi?.event != null
       params:
@@ -591,6 +618,13 @@ processors:
             String leaf = path[path.size() - 1];
             def v = m[leaf];
             if (!(v instanceof String)) { continue; }
+            String t = v.trim();
+            boolean plain = !t.isEmpty();
+            for (int c = 0; plain && c < t.length(); c++) {
+              char ch = t.charAt(c);
+              plain = Character.isDigit(ch) || (pass == 1 && (ch == (char)'.' || ch == (char)',')) || (c == 0 && ch == (char)'-');
+            }
+            if (!plain) { m.remove(leaf); continue; }
             try {
               if (pass == 0) {
                 m[leaf] = Long.parseLong(v.trim());
@@ -682,7 +716,7 @@ processors:
       tag: remove_event_original
       field: event.original
       ignore_missing: true
-      if: ctx.tags == null || !(ctx.tags.contains('preserve_original_event'))
+      if: ctx.error?.message == null && (ctx.tags == null || !(ctx.tags.contains('preserve_original_event')))
   - script:
       tag: script_drop_null_empty_values
       description: Drops null/empty values recursively (keeps flattened JSON payloads untouched).

@@ -1484,7 +1484,7 @@
             "event": {
                 "action": "hostname-not-match",
                 "category": [
-                    "configuration"
+                    "host"
                 ],
                 "code": "2064",
                 "created": "2026-11-30T13:29:40.939Z",
@@ -1493,7 +1493,7 @@
                 "provider": "Management Service",
                 "severity": 47,
                 "type": [
-                    "change"
+                    "info"
                 ]
             },
             "log": {
