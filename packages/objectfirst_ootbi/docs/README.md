@@ -15,7 +15,7 @@ The `event` data stream receives the RFC 5424 syslog messages that every Ootbi n
 
 ## Requirements
 
-Elastic Agent must be installed. For more details, check the Elastic Agent [installation instructions](docs-content://reference/fleet/install-elastic-agents.md).
+Elastic Agent must be installed. The integration requires a Platinum or Enterprise subscription, because the bundled detection rules use alert suppression. For more details, check the Elastic Agent [installation instructions](docs-content://reference/fleet/install-elastic-agents.md).
 
 The integration supports Ootbi 1.7.
 
@@ -55,6 +55,26 @@ Ootbi polls its event log every 5 seconds and forwards new events. Keep the foll
 - Honeypot detections (7030-7041) are `event.kind: alert` with `rule.*` and MITRE ATT&CK `threat.*` fields. The Elastic Security *External Alerts* rule turns them into detections. `event.severity` follows that rule's severity mapping (21 low, 47 medium, 73 high, 99 critical). Product health alerts stay `event.kind: event`.
 - The S3 rate-limit suffix `Too many identical events, event will be silenced for N` is parsed into `objectfirst_ootbi.event.throttle.*`.
 - S3 engine errors are rendered as `[Status value=".." category=".." message=".."]`. They are parsed into `objectfirst_ootbi.event.status.*` and `objectfirst_ootbi.event.error_details`. `[Module ..]` and `[Object ..]` blocks are parsed into `objectfirst_ootbi.event.s3.*`.
+
+## Detection rules
+
+The integration ships 23 Elastic Security detection rules. Each has an investigation guide, a MITRE ATT&CK mapping and highlighted investigation fields. After the integration is installed, they appear in **Security > Rules > Detection rules > Add Elastic rules** (search for the tag `Data Source: Object First Ootbi`). They are installed disabled.
+
+| Area | Rules |
+|---|---|
+| Honeypot | Veeam credential extraction attempt (critical), authentication attempt against a decoy service, Veeam console connections to the decoy, network scan of the decoy, data sent to decoy services, cumulative suspicious activity |
+| Honeypot tampering | Honeypot disabled, failed re-authentication to disable or stop the honeypot, honeypot failed or stopped unexpectedly |
+| Console access | MFA challenge failed, account or source IP locked out, failed logins for multiple users from one source (threshold), failed re-authentication for a sensitive operation, management account password reset, management user created |
+| S3 storage | Request with invalid credentials, destructive action denied (delete or object lock change on immutable storage), bucket deleted, access key created or deleted |
+| Configuration | Syslog forwarding settings changed, management allow-list changed or reset, SSH access enabled, node shutdown or restart initiated by a user |
+
+The rules use `event.ingested` as their timestamp. Ootbi forwards events by polling, and honeypot detections carry the start time of their aggregation window.
+
+Noisy rules use alert suppression (Platinum or higher). The honeypot rules group by `source.ip` for 30 minutes (15 minutes for credential extraction). The S3 rules group by access key and client for 1 hour. The console rules group by user or source for 15 to 30 minutes. Suppressed alerts show the number of suppressed events in the alert. Under sustained activity, the honeypot repeats a detection every few seconds, so suppression keeps one alert per attacker.
+
+### External Alerts rule
+
+Honeypot detections are written with `event.kind: alert`, so the Elastic **External Alerts** rule also picks them up. Its alerts carry the event message as their name, but only a generic description and investigation guide. If both are enabled, every honeypot detection creates two alerts. Use the dedicated rules and add an exception to External Alerts for `event.dataset: objectfirst_ootbi.event`.
 
 ## Logs reference
 

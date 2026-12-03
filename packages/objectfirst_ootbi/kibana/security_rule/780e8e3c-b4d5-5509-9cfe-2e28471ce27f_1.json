@@ -1,0 +1,90 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects the deletion of an S3 bucket on Object First Ootbi storage (2290 from the console, 6205 from the S3 service). A deleted bucket can mean a decommissioned backup repository or the destruction of backups.",
+        "enabled": false,
+        "false_positives": [
+            "Decommissioning of a backup repository by the backup team."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "user.name",
+                "objectfirst_ootbi.event.s3.bucket",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi S3 Bucket Deleted",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Bucket Deleted\n\n2290 is raised by the management console and contains the console user in `user.name`. 6205 is raised by the S3 service when the deletion is committed.\n\n### Possible investigation steps\n\n- Confirm with the backup team that the bucket was planned for deletion.\n- Review console activity of `user.name` and other destructive events around the same time.\n\n### False positive analysis\n\n- Planned decommissioning with a change ticket is benign.\n\n### Response and remediation\n\n- If the deletion was not planned, investigate the console account and the Veeam infrastructure for compromise, and check the remaining restore points.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2290\" or \"6205\")",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            }
+        ],
+        "risk_score": 47,
+        "risk_score_mapping": [],
+        "rule_id": "780e8e3c-b4d5-5509-9cfe-2e28471ce27f",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "medium",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Tactic: Impact",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0040",
+                    "name": "Impact",
+                    "reference": "https://attack.mitre.org/tactics/TA0040/"
+                },
+                "technique": [
+                    {
+                        "id": "T1485",
+                        "name": "Data Destruction",
+                        "reference": "https://attack.mitre.org/techniques/T1485/"
+                    },
+                    {
+                        "id": "T1490",
+                        "name": "Inhibit System Recovery",
+                        "reference": "https://attack.mitre.org/techniques/T1490/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1
+    },
+    "id": "780e8e3c-b4d5-5509-9cfe-2e28471ce27f_1",
+    "type": "security-rule"
+}

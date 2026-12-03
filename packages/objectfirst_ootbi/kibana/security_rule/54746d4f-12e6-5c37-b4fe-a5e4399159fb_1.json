@@ -1,0 +1,116 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects repeated Veeam Backup & Replication console connections to the Object First Ootbi honeypot (event 7032). The decoy imitates a Veeam server. Console connections to it come from attackers who search the network for the backup server, or from Veeam consoles that are pointed at the wrong address.",
+        "enabled": false,
+        "false_positives": [
+            "A Veeam console that is configured with the decoy address by mistake. Correct the console configuration instead of adding a permanent exception."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Honeypot: Veeam Console Connections to Decoy",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Veeam Console Connections to Decoy\n\nEvent 7032 is raised after at least five Veeam console records from one source within 10 seconds: connection attempts to port 9420 or data sent to port 9392.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip` and check whether a Veeam console is installed and who used it at the time.\n- Review other honeypot alerts for the same source, especially 7040 (credential extraction) and 7041 (authentication attempts).\n- Check the source host for remote access, scanning and credential theft tools.\n\n### False positive analysis\n\n- Misconfigured Veeam consoles generate this alert repeatedly from the same administrator workstation. Verify the console configuration with the backup team.\n\n### Response and remediation\n\n- If the connection was not made by an administrator, isolate the source host and investigate it as a compromise.\n- Review access to the real Veeam servers from the same source.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"7032\"",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            }
+        ],
+        "risk_score": 73,
+        "risk_score_mapping": [],
+        "rule_id": "54746d4f-12e6-5c37-b4fe-a5e4399159fb",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "high",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Use Case: Deception",
+            "Tactic: Discovery",
+            "Tactic: Lateral Movement",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0007",
+                    "name": "Discovery",
+                    "reference": "https://attack.mitre.org/tactics/TA0007/"
+                },
+                "technique": [
+                    {
+                        "id": "T1046",
+                        "name": "Network Service Discovery",
+                        "reference": "https://attack.mitre.org/techniques/T1046/"
+                    }
+                ]
+            },
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0008",
+                    "name": "Lateral Movement",
+                    "reference": "https://attack.mitre.org/tactics/TA0008/"
+                },
+                "technique": [
+                    {
+                        "id": "T1021",
+                        "name": "Remote Services",
+                        "reference": "https://attack.mitre.org/techniques/T1021/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1,
+        "alert_suppression": {
+            "group_by": [
+                "source.ip"
+            ],
+            "duration": {
+                "value": 30,
+                "unit": "m"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "54746d4f-12e6-5c37-b4fe-a5e4399159fb_1",
+    "type": "security-rule"
+}

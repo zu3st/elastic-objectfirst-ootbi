@@ -1,0 +1,85 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects that the password of an Object First Ootbi management account was reset (event 2340). A reset does not require the old password and can be used to take over an account.",
+        "enabled": false,
+        "false_positives": [
+            "Planned password resets by administrators."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "user.name",
+                "user.target.name",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Management Account Password Reset",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Management Account Password Reset\n\n`user.name` is the console user who performed the reset, and `user.target.name` the account whose password was reset.\n\n### Possible investigation steps\n\n- Confirm with the account owner and the acting user that the reset was planned.\n- Review logins of the target account after the reset (2332) and their source.\n\n### False positive analysis\n\n- Resets performed through a documented process are benign.\n\n### Response and remediation\n\n- If the reset was not authorized, reset the password again, review the acting account and the changes made with the target account.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"2340\"",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            }
+        ],
+        "risk_score": 47,
+        "risk_score_mapping": [],
+        "rule_id": "4dd5d523-65a6-593c-8aad-be1e3b4a3346",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "medium",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Tactic: Persistence",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0003",
+                    "name": "Persistence",
+                    "reference": "https://attack.mitre.org/tactics/TA0003/"
+                },
+                "technique": [
+                    {
+                        "id": "T1098",
+                        "name": "Account Manipulation",
+                        "reference": "https://attack.mitre.org/techniques/T1098/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1
+    },
+    "id": "4dd5d523-65a6-593c-8aad-be1e3b4a3346_1",
+    "type": "security-rule"
+}

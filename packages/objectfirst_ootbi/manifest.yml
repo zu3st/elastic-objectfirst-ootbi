@@ -11,6 +11,10 @@ categories:
 conditions:
   kibana:
     version: "^8.19.0 || ^9.1.0"
+  elastic:
+    subscription: platinum
+    capabilities:
+      - security
 policy_templates:
   - name: objectfirst_ootbi
     title: Object First Ootbi logs

@@ -1,0 +1,124 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects failed console logins on an Object First Ootbi node for at least three different user names from the same source IP address within 15 minutes (event 2334). This indicates password spraying or user name enumeration against the backup storage management console.",
+        "enabled": false,
+        "false_positives": [
+            "A shared jump host from which several administrators mistype their passwords."
+        ],
+        "from": "now-16m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "15m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "user.name",
+                "observer.name"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Console Failed Logins for Multiple Users from One Source",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Console Failed Logins for Multiple Users from One Source\n\nThe user names in 2334 are the values typed at the login form, unvalidated. The source IP is the client address seen by the Ootbi web server. Failed logins against the Metrics Store and Data Balancer login endpoints (`event.provider`) are included.\n\n### Possible investigation steps\n\n- List the failed logins (2334) from the `source.ip` of the alert and the user names tried.\n- Identify the host behind the source IP.\n- Check whether a successful login (2332) followed for one of the tried user names.\n\n### False positive analysis\n\n- Add an exception for shared administrator jump hosts only if the volume is understood.\n\n### Response and remediation\n\n- Block the source, restrict management access with the Ootbi allow-list and reset the password of any account that logged in successfully afterwards.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"2334\"",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            },
+            {
+                "name": "user.name",
+                "type": "keyword",
+                "ecs": true
+            }
+        ],
+        "risk_score": 47,
+        "risk_score_mapping": [],
+        "rule_id": "1627a2c0-436b-5345-adc9-cc873a507335",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "medium",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Tactic: Credential Access",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0006",
+                    "name": "Credential Access",
+                    "reference": "https://attack.mitre.org/tactics/TA0006/"
+                },
+                "technique": [
+                    {
+                        "id": "T1110",
+                        "name": "Brute Force",
+                        "reference": "https://attack.mitre.org/techniques/T1110/",
+                        "subtechnique": [
+                            {
+                                "id": "T1110.001",
+                                "name": "Password Guessing",
+                                "reference": "https://attack.mitre.org/techniques/T1110/001/"
+                            },
+                            {
+                                "id": "T1110.003",
+                                "name": "Password Spraying",
+                                "reference": "https://attack.mitre.org/techniques/T1110/003/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "threshold",
+        "version": 1,
+        "threshold": {
+            "field": [
+                "source.ip"
+            ],
+            "value": 3,
+            "cardinality": [
+                {
+                    "field": "user.name",
+                    "value": 3
+                }
+            ]
+        },
+        "alert_suppression": {
+            "duration": {
+                "value": 1,
+                "unit": "h"
+            }
+        }
+    },
+    "id": "1627a2c0-436b-5345-adc9-cc873a507335_1",
+    "type": "security-rule"
+}

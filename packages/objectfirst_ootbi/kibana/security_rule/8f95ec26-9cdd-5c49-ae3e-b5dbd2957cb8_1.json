@@ -1,0 +1,102 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects connection attempts from a single source to many decoy ports, or many attempts to one decoy port, on the Object First Ootbi honeypot (event 7030). Attackers scan the network to find backup infrastructure. The decoy has no legitimate clients.",
+        "enabled": false,
+        "false_positives": [
+            "Network discovery, inventory and vulnerability scanning tools. Add exceptions for their source addresses.",
+            "Monitoring systems configured to probe the decoy address."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "objectfirst_ootbi.event.honeypot.port_count",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Honeypot: Network Scan of Decoy",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Network Scan of Decoy\n\nThe honeypot counts every inbound TCP SYN to the decoy IP, including ordinary connections and retransmissions. Event 7030 is raised after 20 such packets from one source within 10 seconds. `objectfirst_ootbi.event.honeypot.port_count` is the number of distinct ports. A value of 1 means repeated connections to a single port, not a port scan. Under sustained activity the event repeats every few seconds.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip` and check whether it is an authorized scanner or monitoring system.\n- Use `port_count` to distinguish a broad scan (many ports) from repeated connections to one service.\n- Review other honeypot alerts for the same source. A scan followed by 7031, 7032, 7040 or 7041 indicates targeted interest in the backup server.\n- Search network data for scans from the same source against other hosts in the same time range.\n\n### False positive analysis\n\n- Exclude authorized scanners and monitoring systems by source address.\n\n### Response and remediation\n\n- If the scan is not authorized, investigate the source host for compromise and consider isolating it.\n- Check for follow-up activity against the real Veeam servers and Ootbi nodes.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"7030\"",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            }
+        ],
+        "risk_score": 47,
+        "risk_score_mapping": [],
+        "rule_id": "8f95ec26-9cdd-5c49-ae3e-b5dbd2957cb8",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "medium",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Use Case: Deception",
+            "Tactic: Discovery",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0007",
+                    "name": "Discovery",
+                    "reference": "https://attack.mitre.org/tactics/TA0007/"
+                },
+                "technique": [
+                    {
+                        "id": "T1046",
+                        "name": "Network Service Discovery",
+                        "reference": "https://attack.mitre.org/techniques/T1046/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1,
+        "alert_suppression": {
+            "group_by": [
+                "source.ip"
+            ],
+            "duration": {
+                "value": 30,
+                "unit": "m"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "8f95ec26-9cdd-5c49-ae3e-b5dbd2957cb8_1",
+    "type": "security-rule"
+}

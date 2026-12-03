@@ -1,0 +1,120 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects an attempt to read the `credentials` table of the Veeam configuration database on the Object First Ootbi honeypot (event 7040). Dumping saved credentials from the Veeam configuration database is a standard step of ransomware operators before they destroy backups. The decoy has no legitimate users, so a query against its credential table is a strong indicator of hands-on-keyboard activity.",
+        "enabled": false,
+        "false_positives": [
+            "Authorized penetration tests or red team exercises that target Veeam infrastructure. Coordinate with the testers and add an exception for their source addresses for the duration of the test."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "source.port",
+                "destination.ip",
+                "destination.port",
+                "objectfirst_ootbi.event.honeypot.detail",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Honeypot: Veeam Credential Extraction Attempt",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Veeam Credential Extraction Attempt\n\nThe Ootbi honeypot exposes a decoy Veeam configuration database (SQL Server on 1433 in the default configuration, or PostgreSQL on 5432). Event 7040 is raised immediately for every query against the `credentials` table. Repeats from the same IP are suppressed by the appliance for about 15 seconds. `source.ip`/`source.port` identify the client connection, and `destination.*` the decoy service.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip`, its owner and its role. Check DHCP, VPN and asset inventory data for that address at `@timestamp`.\n- Review all other honeypot alerts for the same `source.ip` (port scans 7030, data received 7031, Veeam console connections 7032, authentication attempts 7041) to reconstruct the sequence of activity.\n- Search endpoint, authentication and network data for the source host around the alert time. Look for tooling commonly used to dump Veeam credentials, such as scripts that query the `credentials` table, and for lateral movement towards the real Veeam servers.\n- Check whether the real Veeam Backup & Replication servers were accessed from the same source, and whether their stored credentials were used elsewhere afterwards.\n\n### False positive analysis\n\n- Penetration tests and red team exercises are the only expected source. Confirm with the security team before closing the alert.\n\n### Response and remediation\n\n- Treat the source host as compromised. Isolate it and start the incident response process.\n- Rotate all credentials stored in the real Veeam configuration database, and the service accounts used by Veeam.\n- Verify that immutability is enabled on the Ootbi buckets and that recent restore points are intact.\n- Review Ootbi and Veeam audit events for configuration changes, deleted backups, deleted buckets or new access keys.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"7040\"",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            }
+        ],
+        "risk_score": 99,
+        "risk_score_mapping": [],
+        "rule_id": "842e9d18-2c45-5fe9-ad02-f5cd9fd7805d",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "critical",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Use Case: Deception",
+            "Tactic: Credential Access",
+            "Tactic: Discovery",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0006",
+                    "name": "Credential Access",
+                    "reference": "https://attack.mitre.org/tactics/TA0006/"
+                },
+                "technique": [
+                    {
+                        "id": "T1555",
+                        "name": "Credentials from Password Stores",
+                        "reference": "https://attack.mitre.org/techniques/T1555/"
+                    }
+                ]
+            },
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0007",
+                    "name": "Discovery",
+                    "reference": "https://attack.mitre.org/tactics/TA0007/"
+                },
+                "technique": [
+                    {
+                        "id": "T1046",
+                        "name": "Network Service Discovery",
+                        "reference": "https://attack.mitre.org/techniques/T1046/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1,
+        "alert_suppression": {
+            "group_by": [
+                "source.ip"
+            ],
+            "duration": {
+                "value": 15,
+                "unit": "m"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "842e9d18-2c45-5fe9-ad02-f5cd9fd7805d_1",
+    "type": "security-rule"
+}

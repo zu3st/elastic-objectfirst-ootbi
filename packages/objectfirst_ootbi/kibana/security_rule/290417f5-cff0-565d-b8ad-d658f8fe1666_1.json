@@ -1,0 +1,119 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects authentication attempts against a decoy service of the Object First Ootbi honeypot (event 7041), for example SSH or the decoy database. Nobody should log in to the decoy, so authentication attempts indicate credential guessing or the testing of stolen credentials.",
+        "enabled": false,
+        "false_positives": [
+            "Vulnerability scanners and penetration tests that try default credentials. Add an exception for the scanner addresses.",
+            "Administrators who mistype the address of a real server. This is rare, because the decoy has its own IP address."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "objectfirst_ootbi.event.honeypot.protocols",
+                "network.protocol",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Honeypot: Authentication Attempt Against Decoy Service",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Authentication Attempt Against Decoy Service\n\nThe honeypot raises 7041 when a decoy service sees an authentication attempt. The protocols involved are listed in `objectfirst_ootbi.event.honeypot.protocols`. The attempted user names and passwords are recorded inside the honeypot VM only. They are not forwarded, so the alert does not show which credentials were tried.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip` and determine whether it is an authorized scanner.\n- Review other honeypot alerts for the same `source.ip`, and authentication events from that host against real servers.\n- If the source is an internal workstation or server, check it for signs of compromise, such as new processes, remote access tools or credential theft tools.\n\n### False positive analysis\n\n- Exclude authorized vulnerability scanners by source address. Prefer narrow exceptions over disabling the rule.\n\n### Response and remediation\n\n- If the source is not authorized, isolate it and investigate it as a potential compromise.\n- Reset credentials that may have been exposed on the source host.\n- Block the source at the network level while the investigation is ongoing.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"7041\"",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            }
+        ],
+        "risk_score": 73,
+        "risk_score_mapping": [],
+        "rule_id": "290417f5-cff0-565d-b8ad-d658f8fe1666",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "high",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Use Case: Deception",
+            "Tactic: Credential Access",
+            "Tactic: Lateral Movement",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0006",
+                    "name": "Credential Access",
+                    "reference": "https://attack.mitre.org/tactics/TA0006/"
+                },
+                "technique": [
+                    {
+                        "id": "T1110",
+                        "name": "Brute Force",
+                        "reference": "https://attack.mitre.org/techniques/T1110/"
+                    }
+                ]
+            },
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0008",
+                    "name": "Lateral Movement",
+                    "reference": "https://attack.mitre.org/tactics/TA0008/"
+                },
+                "technique": [
+                    {
+                        "id": "T1021",
+                        "name": "Remote Services",
+                        "reference": "https://attack.mitre.org/techniques/T1021/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1,
+        "alert_suppression": {
+            "group_by": [
+                "source.ip"
+            ],
+            "duration": {
+                "value": 30,
+                "unit": "m"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "290417f5-cff0-565d-b8ad-d658f8fe1666_1",
+    "type": "security-rule"
+}

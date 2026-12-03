@@ -1,0 +1,107 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects that the Object First Ootbi honeypot could not be enabled, stopped unexpectedly or failed (events 7002, 7006 and 7007). While the honeypot is not running, decoy-based detections are not available.",
+        "enabled": false,
+        "false_positives": [
+            "Environment problems, resource shortage or updates of the appliance."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "observer.name",
+                "objectfirst_ootbi.event.error_details",
+                "objectfirst_ootbi.event.reason",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Honeypot Failed or Stopped Unexpectedly",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot Failed or Stopped Unexpectedly\n\n7002 is raised when the honeypot cannot be enabled, 7006 when the decoy VM or its services are unhealthy, and 7007 when the honeypot service fails. A failed service is restarted by systemd, so repeated events indicate a flapping honeypot.\n\n### Possible investigation steps\n\n- Review the error details and check whether an update or maintenance was running on the node (`observer.name`).\n- Check whether the honeypot recovered (7001 service started) and how often the failure repeats.\n- Look for configuration changes before the failure (2452) and console activity by unexpected users.\n\n### False positive analysis\n\n- Failures during updates or maintenance windows are expected.\n\n### Response and remediation\n\n- Restore the honeypot and involve Object First support if it keeps failing. Treat repeated failures without a technical cause as possible tampering.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"7002\" or \"7006\" or \"7007\")",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "observer.name",
+                "type": "keyword",
+                "ecs": true
+            }
+        ],
+        "risk_score": 21,
+        "risk_score_mapping": [],
+        "rule_id": "ce77f723-74d8-5bb8-a62a-34ce839c8262",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "low",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Tactic: Defense Evasion",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0005",
+                    "name": "Defense Evasion",
+                    "reference": "https://attack.mitre.org/tactics/TA0005/"
+                },
+                "technique": [
+                    {
+                        "id": "T1562",
+                        "name": "Impair Defenses",
+                        "reference": "https://attack.mitre.org/techniques/T1562/",
+                        "subtechnique": [
+                            {
+                                "id": "T1562.001",
+                                "name": "Disable or Modify Tools",
+                                "reference": "https://attack.mitre.org/techniques/T1562/001/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1,
+        "alert_suppression": {
+            "group_by": [
+                "observer.name"
+            ],
+            "duration": {
+                "value": 1,
+                "unit": "h"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "ce77f723-74d8-5bb8-a62a-34ce839c8262_1",
+    "type": "security-rule"
+}

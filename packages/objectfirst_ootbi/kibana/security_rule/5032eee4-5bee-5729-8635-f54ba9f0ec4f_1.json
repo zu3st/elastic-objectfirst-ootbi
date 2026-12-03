@@ -1,0 +1,125 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects S3 requests to an Object First Ootbi node that were rejected because of an unknown access key (6600), a wrong signature, which usually means a wrong secret key (6602), or a request time that is too far off (6603). Unknown keys and wrong secrets indicate guessing or the use of stolen or outdated credentials against the backup storage.",
+        "enabled": false,
+        "false_positives": [
+            "Backup servers or proxies that still use a rotated or deleted access key.",
+            "Clients with a wrong system clock (6603)."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "objectfirst_ootbi.event.s3.access_key_id",
+                "objectfirst_ootbi.event.s3.action",
+                "objectfirst_ootbi.event.s3.bucket",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi S3 Request with Invalid Credentials",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Request with Invalid Credentials\n\nThe appliance sends at most three of these events per access key per hour (6600, 6602 and 6603 share one counter). The third carries the \"silenced\" suffix, parsed into `objectfirst_ootbi.event.throttle.*`, and further failures in that hour are not reported. A single alert can therefore stand for many failed requests. `source.ip` is the S3 client.\n\n### Possible investigation steps\n\n- Identify the client behind `source.ip`. Veeam backup proxies and gateway servers are the expected S3 clients.\n- Check whether `objectfirst_ootbi.event.s3.access_key_id` is a current key, a recently deleted key (2010, 6607) or an unknown key.\n- For 6602, check whether the key belongs to a legitimate client. A wrong secret for a valid key from an unexpected client indicates guessing of the secret.\n- Review S3 access denied events (6601) from the same client.\n\n### False positive analysis\n\n- Backup infrastructure that was not updated after a key rotation. Fix the configuration instead of adding an exception.\n\n### Response and remediation\n\n- If the client is not part of the backup infrastructure, block it and investigate it. Restrict S3 access to the backup proxies at the network level.\n- Rotate the access key if its secret may be exposed.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"6600\" or \"6602\" or \"6603\")",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "objectfirst_ootbi.event.s3.access_key_id",
+                "type": "keyword",
+                "ecs": false
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            }
+        ],
+        "risk_score": 47,
+        "risk_score_mapping": [],
+        "rule_id": "5032eee4-5bee-5729-8635-f54ba9f0ec4f",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "medium",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Tactic: Credential Access",
+            "Tactic: Initial Access",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0006",
+                    "name": "Credential Access",
+                    "reference": "https://attack.mitre.org/tactics/TA0006/"
+                },
+                "technique": [
+                    {
+                        "id": "T1110",
+                        "name": "Brute Force",
+                        "reference": "https://attack.mitre.org/techniques/T1110/"
+                    }
+                ]
+            },
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0001",
+                    "name": "Initial Access",
+                    "reference": "https://attack.mitre.org/tactics/TA0001/"
+                },
+                "technique": [
+                    {
+                        "id": "T1078",
+                        "name": "Valid Accounts",
+                        "reference": "https://attack.mitre.org/techniques/T1078/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1,
+        "alert_suppression": {
+            "group_by": [
+                "objectfirst_ootbi.event.s3.access_key_id",
+                "source.ip"
+            ],
+            "duration": {
+                "value": 1,
+                "unit": "h"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "5032eee4-5bee-5729-8635-f54ba9f0ec4f_1",
+    "type": "security-rule"
+}

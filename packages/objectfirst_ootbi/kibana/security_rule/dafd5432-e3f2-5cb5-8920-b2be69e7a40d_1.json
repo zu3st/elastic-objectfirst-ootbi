@@ -1,0 +1,101 @@
+{
+    "attributes": {
+        "author": [
+            "Object First Ootbi integration"
+        ],
+        "description": "Detects a source that opens several connections to decoy services of the Object First Ootbi honeypot and sends data or closes them (event 7031). This indicates service fingerprinting or interaction with the decoy beyond a simple port scan.",
+        "enabled": false,
+        "false_positives": [
+            "Vulnerability scanners that probe service banners. Add exceptions for their source addresses."
+        ],
+        "from": "now-6m",
+        "index": [
+            "logs-objectfirst_ootbi.event-*"
+        ],
+        "interval": "5m",
+        "investigation_fields": {
+            "field_names": [
+                "source.ip",
+                "objectfirst_ootbi.event.honeypot.protocols",
+                "observer.name",
+                "message"
+            ]
+        },
+        "language": "kuery",
+        "license": "Elastic License v2",
+        "max_signals": 100,
+        "name": "Ootbi Honeypot: Data Sent to Decoy Services",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi Honeypot: Data Sent to Decoy Services\n\nEvent 7031 is raised after five records from one source within 10 seconds. A record is a TCP decoy connection that sends data or closes cleanly, or a NetBIOS datagram. The protocols involved are listed in `objectfirst_ootbi.event.honeypot.protocols`, for example `sqlserver` and `veeam`.\n\n### Possible investigation steps\n\n- Identify the host behind `source.ip` and check whether it is an authorized scanner.\n- Review the protocols. Interaction with `veeam` or the configuration database points to interest in the backup infrastructure.\n- Review other honeypot alerts for the same source.\n\n### False positive analysis\n\n- Exclude authorized scanners by source address.\n\n### Response and remediation\n\n- If the activity is not authorized, investigate the source host for compromise and watch for follow-up activity against the real backup servers.\n",
+        "query": "event.dataset:objectfirst_ootbi.event and event.code:\"7031\"",
+        "references": [],
+        "related_integrations": [
+            {
+                "package": "objectfirst_ootbi",
+                "version": "^0.1.0"
+            }
+        ],
+        "required_fields": [
+            {
+                "name": "event.code",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "event.dataset",
+                "type": "keyword",
+                "ecs": true
+            },
+            {
+                "name": "source.ip",
+                "type": "ip",
+                "ecs": true
+            }
+        ],
+        "risk_score": 47,
+        "risk_score_mapping": [],
+        "rule_id": "dafd5432-e3f2-5cb5-8920-b2be69e7a40d",
+        "setup": "## Setup\n\nThis rule requires the Object First Ootbi integration (`objectfirst_ootbi`) and an Ootbi cluster that forwards its events to the Elastic Agent:\n\n1. Add the Object First Ootbi integration to an Elastic Agent policy (TCP/TLS or UDP input).\n2. In the Ootbi console, open **Settings > Notifications > Syslog** and add the Elastic Agent as a syslog server.\n3. Forward all severities. Several security events, such as S3 access denied (6601) and successful console logins, have severity *Information*.\n4. Do not exclude the event IDs this rule depends on in the Ootbi excluded-events list.\n\nThe rule uses `event.ingested` as its timestamp. Ootbi forwards its event log by polling, and honeypot detections are timestamped with the start of their aggregation window, so `@timestamp` can be older than the time the event reaches Elasticsearch.\n",
+        "severity": "medium",
+        "severity_mapping": [],
+        "tags": [
+            "Data Source: Object First Ootbi",
+            "Domain: Storage",
+            "Use Case: Threat Detection",
+            "Use Case: Deception",
+            "Tactic: Discovery",
+            "Resources: Investigation Guide"
+        ],
+        "threat": [
+            {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": "TA0007",
+                    "name": "Discovery",
+                    "reference": "https://attack.mitre.org/tactics/TA0007/"
+                },
+                "technique": [
+                    {
+                        "id": "T1046",
+                        "name": "Network Service Discovery",
+                        "reference": "https://attack.mitre.org/techniques/T1046/"
+                    }
+                ]
+            }
+        ],
+        "timestamp_override": "event.ingested",
+        "type": "query",
+        "version": 1,
+        "alert_suppression": {
+            "group_by": [
+                "source.ip"
+            ],
+            "duration": {
+                "value": 30,
+                "unit": "m"
+            },
+            "missing_fields_strategy": "suppress"
+        }
+    },
+    "id": "dafd5432-e3f2-5cb5-8920-b2be69e7a40d_1",
+    "type": "security-rule"
+}
