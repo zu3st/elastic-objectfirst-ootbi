@@ -1,0 +1,44 @@
+{
+    "attributes": {
+        "columns": [
+            "observer.name",
+            "user.name",
+            "objectfirst_ootbi.event.name",
+            "message"
+        ],
+        "description": "",
+        "grid": {},
+        "hideChart": true,
+        "isTextBasedQuery": false,
+        "kibanaSavedObjectMeta": {
+            "searchSourceJSON": {
+                "filter": [],
+                "indexRefName": "kibanaSavedObjectMeta.searchSourceJSON.index",
+                "query": {
+                    "language": "kuery",
+                    "query": "data_stream.dataset:\"objectfirst_ootbi.event\" and event.code:(\"2452\" or \"2349\" or \"2354\" or \"7001\" or \"7002\" or \"7004\" or \"7006\" or \"7007\")"
+                }
+            }
+        },
+        "sort": [
+            [
+                "@timestamp",
+                "desc"
+            ]
+        ],
+        "timeRestore": false,
+        "title": "Ootbi honeypot service and settings"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-03T00:00:00.000Z",
+    "id": "objectfirst_ootbi-21b8ff2c-5b38-50b6-9a70-7189db80597e",
+    "references": [
+        {
+            "id": "logs-*",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.5.0"
+}

@@ -56,6 +56,22 @@ Ootbi polls its event log every 5 seconds and forwards new events. Keep the foll
 - The S3 rate-limit suffix `Too many identical events, event will be silenced for N` is parsed into `objectfirst_ootbi.event.throttle.*`.
 - S3 engine errors are rendered as `[Status value=".." category=".." message=".."]`. They are parsed into `objectfirst_ootbi.event.status.*` and `objectfirst_ootbi.event.error_details`. `[Module ..]` and `[Object ..]` blocks are parsed into `objectfirst_ootbi.event.s3.*`.
 
+## Dashboards
+
+The integration installs five dashboards, linked to each other by a navigation bar. All of them filter on `data_stream.dataset: objectfirst_ootbi.event` and use the `logs-*` data view.
+
+| Dashboard | Content |
+|---|---|
+| **[Object First Ootbi] Overview** | Event volume by level and node, honeypot detections, failed logins, configuration changes, S3 authorization failures, health alerts, recent warnings and errors |
+| **[Object First Ootbi] Honeypot** | Detections over time and by type, attacker sources with detection types and last seen time, decoy protocols, honeypot disabled or stopped, detection and service event lists |
+| **[Object First Ootbi] Access and Configuration** | Console logins, failed logins by source and user, lockouts, MFA failures, failed re-authentication by operation, configuration changes by user |
+| **[Object First Ootbi] S3 Storage** | Invalid credentials and denied actions by access key and client, denied actions, affected buckets, rate-limited keys, bucket and access key changes |
+| **[Object First Ootbi] Health and Alerts** | Health alerts raised and reset over time, alerts by type and affected node, errors and critical events, RAID and service problems |
+
+![Overview dashboard](../img/objectfirst_ootbi-overview.png)
+
+![Honeypot dashboard](../img/objectfirst_ootbi-honeypot.png)
+
 ## Detection rules
 
 The integration ships 23 Elastic Security detection rules. Each has an investigation guide, a MITRE ATT&CK mapping and highlighted investigation fields. After the integration is installed, they appear in **Security > Rules > Detection rules > Add Elastic rules** (search for the tag `Data Source: Object First Ootbi`). They are installed disabled.
@@ -71,6 +87,8 @@ The integration ships 23 Elastic Security detection rules. Each has an investiga
 The rules use `event.ingested` as their timestamp. Ootbi forwards events by polling, and honeypot detections carry the start time of their aggregation window.
 
 Noisy rules use alert suppression (Platinum or higher). The honeypot rules group by `source.ip` for 30 minutes (15 minutes for credential extraction). The S3 rules group by access key and client for 1 hour. The console rules group by user or source for 15 to 30 minutes. Suppressed alerts show the number of suppressed events in the alert. Under sustained activity, the honeypot repeats a detection every few seconds, so suppression keeps one alert per attacker.
+
+![Honeypot alert with investigation guide](../img/objectfirst_ootbi-alert-guide.png)
 
 ### External Alerts rule
 

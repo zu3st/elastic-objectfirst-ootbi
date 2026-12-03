@@ -1,0 +1,1431 @@
+{
+    "attributes": {
+        "controlGroupInput": {
+            "chainingSystem": "HIERARCHICAL",
+            "controlStyle": "oneLine",
+            "ignoreParentSettingsJSON": {
+                "ignoreFilters": false,
+                "ignoreQuery": false,
+                "ignoreTimerange": false,
+                "ignoreValidations": false
+            },
+            "panelsJSON": {
+                "208fcd43-abfd-50ff-a98d-01c98917624f": {
+                    "explicitInput": {
+                        "dataViewId": "logs-*",
+                        "exclude": false,
+                        "existsSelected": false,
+                        "fieldName": "observer.name",
+                        "searchTechnique": "prefix",
+                        "selectedOptions": [],
+                        "sort": {
+                            "by": "_count",
+                            "direction": "desc"
+                        },
+                        "title": "Node"
+                    },
+                    "grow": true,
+                    "order": 1,
+                    "type": "optionsListControl",
+                    "width": "medium"
+                },
+                "3d8551f6-6bbf-5b1e-9159-b923d7a3988e": {
+                    "explicitInput": {
+                        "dataViewId": "logs-*",
+                        "exclude": false,
+                        "existsSelected": false,
+                        "fieldName": "user.name",
+                        "searchTechnique": "prefix",
+                        "selectedOptions": [],
+                        "sort": {
+                            "by": "_count",
+                            "direction": "desc"
+                        },
+                        "title": "User"
+                    },
+                    "grow": true,
+                    "order": 0,
+                    "type": "optionsListControl",
+                    "width": "medium"
+                }
+            },
+            "showApplySelections": false
+        },
+        "description": "Ootbi console logins, lockouts, failed re-authentication and configuration changes.",
+        "kibanaSavedObjectMeta": {
+            "searchSourceJSON": {
+                "filter": [
+                    {
+                        "$state": {
+                            "store": "appState"
+                        },
+                        "meta": {
+                            "alias": null,
+                            "disabled": false,
+                            "field": "data_stream.dataset",
+                            "indexRefName": "kibanaSavedObjectMeta.searchSourceJSON.filter[0].meta.index",
+                            "key": "data_stream.dataset",
+                            "negate": false,
+                            "params": {
+                                "query": "objectfirst_ootbi.event"
+                            },
+                            "type": "phrase"
+                        },
+                        "query": {
+                            "match_phrase": {
+                                "data_stream.dataset": "objectfirst_ootbi.event"
+                            }
+                        }
+                    }
+                ],
+                "query": {
+                    "language": "kuery",
+                    "query": ""
+                }
+            }
+        },
+        "optionsJSON": {
+            "hidePanelTitles": false,
+            "syncColors": false,
+            "syncCursor": true,
+            "syncTooltips": false,
+            "useMargins": true
+        },
+        "panelsJSON": [
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "layout": "horizontal",
+                        "links": [
+                            {
+                                "destinationRefName": "link_93945b48-bbe6-5526-b617-61ba538a8ef8_dashboard",
+                                "id": "93945b48-bbe6-5526-b617-61ba538a8ef8",
+                                "label": "Overview",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 0,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_c56d6eaf-7740-5fcb-b44a-2f2db01e7c9f_dashboard",
+                                "id": "c56d6eaf-7740-5fcb-b44a-2f2db01e7c9f",
+                                "label": "Honeypot",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 1,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_1ccc5b5e-d5ec-520b-9c63-41105670fa75_dashboard",
+                                "id": "1ccc5b5e-d5ec-520b-9c63-41105670fa75",
+                                "label": "Access and Configuration",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 2,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_fdbdde77-3931-5500-88c6-3a8926c81819_dashboard",
+                                "id": "fdbdde77-3931-5500-88c6-3a8926c81819",
+                                "label": "S3 Storage",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 3,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_343b8442-1e5a-51fc-b36a-37be0ff97f74_dashboard",
+                                "id": "343b8442-1e5a-51fc-b36a-37be0ff97f74",
+                                "label": "Health and Alerts",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 4,
+                                "type": "dashboardLink"
+                            }
+                        ]
+                    },
+                    "enhancements": {},
+                    "hidePanelTitles": true
+                },
+                "gridData": {
+                    "h": 3,
+                    "i": "66dc33b1-d632-51c7-abbd-c4ade50a6de8",
+                    "w": 48,
+                    "x": 0,
+                    "y": 0
+                },
+                "panelIndex": "66dc33b1-d632-51c7-abbd-c4ade50a6de8",
+                "type": "links"
+            },
+            {
+                "embeddableConfig": {
+                    "enhancements": {},
+                    "hidePanelTitles": true,
+                    "savedVis": {
+                        "data": {
+                            "aggs": [],
+                            "searchSource": {
+                                "filter": [],
+                                "query": {
+                                    "language": "kuery",
+                                    "query": ""
+                                }
+                            }
+                        },
+                        "description": "",
+                        "params": {
+                            "fontSize": 12,
+                            "markdown": "#### Object First Ootbi\n\n**Access and Configuration**\n\nConsole logins (2332-2335), lockouts (2330/2331), failed re-authentication for sensitive operations and configuration changes.\n\n`user.name` is the console user. For failed logins it is the user name typed at the login form. Configuration events carry the new settings in `objectfirst_ootbi.event.data.settings` (passwords are masked by the appliance).\n\n[Integration page](/app/integrations/detail/objectfirst_ootbi/overview) · [Detection rules](/app/security/rules?search=Ootbi)",
+                            "openLinksInNewTab": false
+                        },
+                        "title": "",
+                        "type": "markdown",
+                        "uiState": {}
+                    }
+                },
+                "gridData": {
+                    "h": 14,
+                    "i": "1cd701d2-78f8-5129-b321-8f0c29f37559",
+                    "w": 12,
+                    "x": 0,
+                    "y": 3
+                },
+                "panelIndex": "1cd701d2-78f8-5129-b321-8f0c29f37559",
+                "type": "visualization"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-9296bed2-9afa-5857-aebd-251692faefc8",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "9296bed2-9afa-5857-aebd-251692faefc8": {
+                                            "columnOrder": [
+                                                "368f95d3-f83b-5197-8d79-1bfaa334ee25"
+                                            ],
+                                            "columns": {
+                                                "368f95d3-f83b-5197-8d79-1bfaa334ee25": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Successful logins",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:\"2332\""
+                            },
+                            "visualization": {
+                                "layerId": "9296bed2-9afa-5857-aebd-251692faefc8",
+                                "layerType": "data",
+                                "metricAccessor": "368f95d3-f83b-5197-8d79-1bfaa334ee25",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Successful logins",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Successful logins"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "3689a0de-cbd6-5f97-bc75-2a0f93985de9",
+                    "w": 9,
+                    "x": 12,
+                    "y": 3
+                },
+                "panelIndex": "3689a0de-cbd6-5f97-bc75-2a0f93985de9",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-60000530-a860-5e4d-8a2c-ac58467ebd7f",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "60000530-a860-5e4d-8a2c-ac58467ebd7f": {
+                                            "columnOrder": [
+                                                "8c2dab0b-cbfb-5a50-88e4-d2dd40dcd2b6"
+                                            ],
+                                            "columns": {
+                                                "8c2dab0b-cbfb-5a50-88e4-d2dd40dcd2b6": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Failed logins",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:\"2334\""
+                            },
+                            "visualization": {
+                                "layerId": "60000530-a860-5e4d-8a2c-ac58467ebd7f",
+                                "layerType": "data",
+                                "metricAccessor": "8c2dab0b-cbfb-5a50-88e4-d2dd40dcd2b6",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Failed logins",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Failed logins"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "38048543-f8bc-5dad-981e-bc3208bfb3aa",
+                    "w": 9,
+                    "x": 21,
+                    "y": 3
+                },
+                "panelIndex": "38048543-f8bc-5dad-981e-bc3208bfb3aa",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-7fbe00ab-d8c2-56e6-a83e-2f28761d6ac7",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "7fbe00ab-d8c2-56e6-a83e-2f28761d6ac7": {
+                                            "columnOrder": [
+                                                "4c88f608-1ab9-5e47-9220-74d0a56d9812"
+                                            ],
+                                            "columns": {
+                                                "4c88f608-1ab9-5e47-9220-74d0a56d9812": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Lockouts",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:(\"2330\" or \"2331\")"
+                            },
+                            "visualization": {
+                                "layerId": "7fbe00ab-d8c2-56e6-a83e-2f28761d6ac7",
+                                "layerType": "data",
+                                "metricAccessor": "4c88f608-1ab9-5e47-9220-74d0a56d9812",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Lockouts",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Lockouts"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "6d9c5171-441e-5121-b475-dedc6d243cd1",
+                    "w": 9,
+                    "x": 30,
+                    "y": 3
+                },
+                "panelIndex": "6d9c5171-441e-5121-b475-dedc6d243cd1",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-b3785663-d3db-56e1-93d0-eb94c060d2e6",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "b3785663-d3db-56e1-93d0-eb94c060d2e6": {
+                                            "columnOrder": [
+                                                "9567f93b-d2f7-5922-8845-5a01fb405e3e"
+                                            ],
+                                            "columns": {
+                                                "9567f93b-d2f7-5922-8845-5a01fb405e3e": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "MFA failures",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:\"2335\""
+                            },
+                            "visualization": {
+                                "layerId": "b3785663-d3db-56e1-93d0-eb94c060d2e6",
+                                "layerType": "data",
+                                "metricAccessor": "9567f93b-d2f7-5922-8845-5a01fb405e3e",
+                                "showBar": false
+                            }
+                        },
+                        "title": "MFA failures",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "MFA failures"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "c2b37582-5881-5ee9-afb4-066986973fb5",
+                    "w": 9,
+                    "x": 39,
+                    "y": 3
+                },
+                "panelIndex": "c2b37582-5881-5ee9-afb4-066986973fb5",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-54231d01-ab07-5a6d-8290-7d2115a32436",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "54231d01-ab07-5a6d-8290-7d2115a32436": {
+                                            "columnOrder": [
+                                                "3ac59f5f-d8c6-5304-9c33-fa88e3e290c1"
+                                            ],
+                                            "columns": {
+                                                "3ac59f5f-d8c6-5304-9c33-fa88e3e290c1": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Failed re-authentication",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:(\"2336\" or \"2337\" or \"2338\" or \"2339\" or \"2343\" or \"2344\" or \"2345\" or \"2346\" or \"2347\" or \"2348\" or \"2349\" or \"2354\" or \"2355\" or \"2446\" or \"2447\" or \"2448\" or \"2453\")"
+                            },
+                            "visualization": {
+                                "layerId": "54231d01-ab07-5a6d-8290-7d2115a32436",
+                                "layerType": "data",
+                                "metricAccessor": "3ac59f5f-d8c6-5304-9c33-fa88e3e290c1",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Failed re-authentication",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Failed re-authentication"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "8e7429a6-4488-5acc-93f6-8f9fc3270f29",
+                    "w": 18,
+                    "x": 12,
+                    "y": 10
+                },
+                "panelIndex": "8e7429a6-4488-5acc-93f6-8f9fc3270f29",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-9da43015-50b3-5c61-ab82-1f1da205f90a",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "9da43015-50b3-5c61-ab82-1f1da205f90a": {
+                                            "columnOrder": [
+                                                "ce456cb6-18c0-5aed-9043-894cd5f2e8a8"
+                                            ],
+                                            "columns": {
+                                                "ce456cb6-18c0-5aed-9043-894cd5f2e8a8": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Configuration changes",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.category:configuration"
+                            },
+                            "visualization": {
+                                "layerId": "9da43015-50b3-5c61-ab82-1f1da205f90a",
+                                "layerType": "data",
+                                "metricAccessor": "ce456cb6-18c0-5aed-9043-894cd5f2e8a8",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Configuration changes",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Configuration changes"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "8d0e65ba-df46-5be0-b4d4-bc6a9b8d20f5",
+                    "w": 18,
+                    "x": 30,
+                    "y": 10
+                },
+                "panelIndex": "8d0e65ba-df46-5be0-b4d4-bc6a9b8d20f5",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-73d483ed-b6ae-53cf-b20c-bc92003944b1",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "73d483ed-b6ae-53cf-b20c-bc92003944b1": {
+                                            "columnOrder": [
+                                                "9b85229b-7030-596d-a07a-c07b489d9d22",
+                                                "926c4cde-43a9-5bef-a92c-900f7cd4d0d0",
+                                                "c3bd82a6-09a8-594e-9618-cb84e00fccdb"
+                                            ],
+                                            "columns": {
+                                                "926c4cde-43a9-5bef-a92c-900f7cd4d0d0": {
+                                                    "dataType": "date",
+                                                    "isBucketed": true,
+                                                    "label": "@timestamp",
+                                                    "operationType": "date_histogram",
+                                                    "params": {
+                                                        "dropPartials": false,
+                                                        "includeEmptyRows": true,
+                                                        "interval": "auto"
+                                                    },
+                                                    "sourceField": "@timestamp"
+                                                },
+                                                "9b85229b-7030-596d-a07a-c07b489d9d22": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "Outcome",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "c3bd82a6-09a8-594e-9618-cb84e00fccdb",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": true,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 3
+                                                    },
+                                                    "sourceField": "event.outcome"
+                                                },
+                                                "c3bd82a6-09a8-594e-9618-cb84e00fccdb": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Count",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.category:authentication and not event.code:(6600 or 6601 or 6602 or 6603)"
+                            },
+                            "visualization": {
+                                "axisTitlesVisibilitySettings": {
+                                    "x": false,
+                                    "yLeft": false,
+                                    "yRight": true
+                                },
+                                "layers": [
+                                    {
+                                        "accessors": [
+                                            "c3bd82a6-09a8-594e-9618-cb84e00fccdb"
+                                        ],
+                                        "colorMapping": {
+                                            "assignments": [
+                                                {
+                                                    "color": {
+                                                        "colorCode": "#54B399",
+                                                        "type": "colorCode"
+                                                    },
+                                                    "rule": {
+                                                        "type": "matchExactly",
+                                                        "values": [
+                                                            "success"
+                                                        ]
+                                                    },
+                                                    "touched": true
+                                                },
+                                                {
+                                                    "color": {
+                                                        "colorCode": "#E7664C",
+                                                        "type": "colorCode"
+                                                    },
+                                                    "rule": {
+                                                        "type": "matchExactly",
+                                                        "values": [
+                                                            "failure"
+                                                        ]
+                                                    },
+                                                    "touched": true
+                                                },
+                                                {
+                                                    "color": {
+                                                        "colorCode": "#AAAAAA",
+                                                        "type": "colorCode"
+                                                    },
+                                                    "rule": {
+                                                        "type": "matchExactly",
+                                                        "values": [
+                                                            "unknown"
+                                                        ]
+                                                    },
+                                                    "touched": true
+                                                }
+                                            ],
+                                            "colorMode": {
+                                                "type": "categorical"
+                                            },
+                                            "paletteId": "eui_amsterdam_color_blind",
+                                            "specialAssignments": [
+                                                {
+                                                    "color": {
+                                                        "type": "loop"
+                                                    },
+                                                    "rule": {
+                                                        "type": "other"
+                                                    },
+                                                    "touched": false
+                                                }
+                                            ]
+                                        },
+                                        "layerId": "73d483ed-b6ae-53cf-b20c-bc92003944b1",
+                                        "layerType": "data",
+                                        "seriesType": "bar_stacked",
+                                        "splitAccessor": "9b85229b-7030-596d-a07a-c07b489d9d22",
+                                        "xAccessor": "926c4cde-43a9-5bef-a92c-900f7cd4d0d0"
+                                    }
+                                ],
+                                "legend": {
+                                    "isVisible": true,
+                                    "legendSize": "large",
+                                    "position": "right",
+                                    "shouldTruncate": true
+                                },
+                                "preferredSeriesType": "bar_stacked",
+                                "valueLabels": "hide"
+                            }
+                        },
+                        "title": "Console authentication by outcome",
+                        "type": "lens",
+                        "visualizationType": "lnsXY"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Console authentication by outcome"
+                },
+                "gridData": {
+                    "h": 14,
+                    "i": "1832d354-c479-5004-849b-baf8451f8fea",
+                    "w": 32,
+                    "x": 0,
+                    "y": 17
+                },
+                "panelIndex": "1832d354-c479-5004-849b-baf8451f8fea",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-701f35ac-ead3-55c6-b45e-1d5889d6517f",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "701f35ac-ead3-55c6-b45e-1d5889d6517f": {
+                                            "columnOrder": [
+                                                "c86bd043-dd0c-5e34-971a-12f71a1e3d60",
+                                                "90a1ac21-7fb8-5112-85af-ba1aa75793e6",
+                                                "609f313b-c044-5286-8e5c-77dd9a2838d5"
+                                            ],
+                                            "columns": {
+                                                "609f313b-c044-5286-8e5c-77dd9a2838d5": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Events",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                },
+                                                "90a1ac21-7fb8-5112-85af-ba1aa75793e6": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "User",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "609f313b-c044-5286-8e5c-77dd9a2838d5",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 5
+                                                    },
+                                                    "sourceField": "user.name"
+                                                },
+                                                "c86bd043-dd0c-5e34-971a-12f71a1e3d60": {
+                                                    "customLabel": true,
+                                                    "dataType": "ip",
+                                                    "isBucketed": true,
+                                                    "label": "Source IP",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "609f313b-c044-5286-8e5c-77dd9a2838d5",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 10
+                                                    },
+                                                    "sourceField": "source.ip"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:\"2334\""
+                            },
+                            "visualization": {
+                                "columns": [
+                                    {
+                                        "columnId": "c86bd043-dd0c-5e34-971a-12f71a1e3d60",
+                                        "isMetric": false,
+                                        "isTransposed": false
+                                    },
+                                    {
+                                        "columnId": "90a1ac21-7fb8-5112-85af-ba1aa75793e6",
+                                        "isMetric": false,
+                                        "isTransposed": false
+                                    },
+                                    {
+                                        "columnId": "609f313b-c044-5286-8e5c-77dd9a2838d5",
+                                        "isMetric": true,
+                                        "isTransposed": false
+                                    }
+                                ],
+                                "layerId": "701f35ac-ead3-55c6-b45e-1d5889d6517f",
+                                "layerType": "data"
+                            }
+                        },
+                        "title": "Failed logins by source",
+                        "type": "lens",
+                        "visualizationType": "lnsDatatable"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Failed logins by source"
+                },
+                "gridData": {
+                    "h": 14,
+                    "i": "a38513f2-8876-5fc5-8227-7a7c061dbe53",
+                    "w": 16,
+                    "x": 32,
+                    "y": 17
+                },
+                "panelIndex": "a38513f2-8876-5fc5-8227-7a7c061dbe53",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-265ef00c-95e1-5c0a-be28-e4faa7db84b7",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "265ef00c-95e1-5c0a-be28-e4faa7db84b7": {
+                                            "columnOrder": [
+                                                "1fda2f50-7447-572d-aeb2-ff099ad01031",
+                                                "ea918be6-eb60-5ffc-b34c-f10dab28134f",
+                                                "5e125767-4d9c-5b26-8f4d-2b2f5d2a2fea"
+                                            ],
+                                            "columns": {
+                                                "1fda2f50-7447-572d-aeb2-ff099ad01031": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "User",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "5e125767-4d9c-5b26-8f4d-2b2f5d2a2fea",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 10
+                                                    },
+                                                    "sourceField": "user.name"
+                                                },
+                                                "5e125767-4d9c-5b26-8f4d-2b2f5d2a2fea": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Events",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                },
+                                                "ea918be6-eb60-5ffc-b34c-f10dab28134f": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "Change",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "5e125767-4d9c-5b26-8f4d-2b2f5d2a2fea",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 10
+                                                    },
+                                                    "sourceField": "objectfirst_ootbi.event.name"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.category:(configuration or iam) and user.name:*"
+                            },
+                            "visualization": {
+                                "columns": [
+                                    {
+                                        "columnId": "1fda2f50-7447-572d-aeb2-ff099ad01031",
+                                        "isMetric": false,
+                                        "isTransposed": false
+                                    },
+                                    {
+                                        "columnId": "ea918be6-eb60-5ffc-b34c-f10dab28134f",
+                                        "isMetric": false,
+                                        "isTransposed": false
+                                    },
+                                    {
+                                        "columnId": "5e125767-4d9c-5b26-8f4d-2b2f5d2a2fea",
+                                        "isMetric": true,
+                                        "isTransposed": false
+                                    }
+                                ],
+                                "layerId": "265ef00c-95e1-5c0a-be28-e4faa7db84b7",
+                                "layerType": "data"
+                            }
+                        },
+                        "title": "Changes by user",
+                        "type": "lens",
+                        "visualizationType": "lnsDatatable"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Changes by user"
+                },
+                "gridData": {
+                    "h": 16,
+                    "i": "93600432-e81a-5680-9836-cc09dd28894a",
+                    "w": 24,
+                    "x": 0,
+                    "y": 31
+                },
+                "panelIndex": "93600432-e81a-5680-9836-cc09dd28894a",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-1a69abe8-f2ea-5634-8c86-65b9a25c5d3d",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "1a69abe8-f2ea-5634-8c86-65b9a25c5d3d": {
+                                            "columnOrder": [
+                                                "aec00e64-f862-5b90-bfe2-e3af2ef2b42e",
+                                                "c48d2559-4106-5d6d-878a-55786ede890f"
+                                            ],
+                                            "columns": {
+                                                "aec00e64-f862-5b90-bfe2-e3af2ef2b42e": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "Operation",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "c48d2559-4106-5d6d-878a-55786ede890f",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 10
+                                                    },
+                                                    "sourceField": "objectfirst_ootbi.event.name"
+                                                },
+                                                "c48d2559-4106-5d6d-878a-55786ede890f": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Count",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:(\"2336\" or \"2337\" or \"2338\" or \"2339\" or \"2343\" or \"2344\" or \"2345\" or \"2346\" or \"2347\" or \"2348\" or \"2349\" or \"2354\" or \"2355\" or \"2446\" or \"2447\" or \"2448\" or \"2453\")"
+                            },
+                            "visualization": {
+                                "axisTitlesVisibilitySettings": {
+                                    "x": false,
+                                    "yLeft": false,
+                                    "yRight": true
+                                },
+                                "layers": [
+                                    {
+                                        "accessors": [
+                                            "c48d2559-4106-5d6d-878a-55786ede890f"
+                                        ],
+                                        "layerId": "1a69abe8-f2ea-5634-8c86-65b9a25c5d3d",
+                                        "layerType": "data",
+                                        "seriesType": "bar_horizontal",
+                                        "xAccessor": "aec00e64-f862-5b90-bfe2-e3af2ef2b42e"
+                                    }
+                                ],
+                                "legend": {
+                                    "isVisible": false,
+                                    "position": "right"
+                                },
+                                "preferredSeriesType": "bar_horizontal",
+                                "valueLabels": "show"
+                            }
+                        },
+                        "title": "Failed re-authentication by operation",
+                        "type": "lens",
+                        "visualizationType": "lnsXY"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Failed re-authentication by operation"
+                },
+                "gridData": {
+                    "h": 16,
+                    "i": "23b3988d-dcf3-58d8-a2f2-fe92e0ec3cf7",
+                    "w": 24,
+                    "x": 24,
+                    "y": 31
+                },
+                "panelIndex": "23b3988d-dcf3-58d8-a2f2-fe92e0ec3cf7",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "enhancements": {}
+                },
+                "gridData": {
+                    "h": 16,
+                    "i": "a40eda6d-142c-5c57-9280-8079500fa9ee",
+                    "w": 48,
+                    "x": 0,
+                    "y": 47
+                },
+                "panelIndex": "a40eda6d-142c-5c57-9280-8079500fa9ee",
+                "panelRefName": "panel_a40eda6d-142c-5c57-9280-8079500fa9ee",
+                "type": "search"
+            },
+            {
+                "embeddableConfig": {
+                    "enhancements": {}
+                },
+                "gridData": {
+                    "h": 16,
+                    "i": "ad7945aa-88cb-5d9b-9f6f-aaccbca7037b",
+                    "w": 48,
+                    "x": 0,
+                    "y": 63
+                },
+                "panelIndex": "ad7945aa-88cb-5d9b-9f6f-aaccbca7037b",
+                "panelRefName": "panel_ad7945aa-88cb-5d9b-9f6f-aaccbca7037b",
+                "type": "search"
+            }
+        ],
+        "timeRestore": false,
+        "title": "[Object First Ootbi] Access and Configuration",
+        "version": 3
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-03T00:00:00.000Z",
+    "id": "objectfirst_ootbi-9fbc617a-b60d-5add-b0b3-87a154e66392",
+    "references": [
+        {
+            "id": "logs-*",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.filter[0].meta.index",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "controlGroup_3d8551f6-6bbf-5b1e-9159-b923d7a3988e:optionsListDataView",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "controlGroup_208fcd43-abfd-50ff-a98d-01c98917624f:optionsListDataView",
+            "type": "index-pattern"
+        },
+        {
+            "id": "objectfirst_ootbi-e7517df6-e2ed-516f-bd2a-3ffcc858eaa1",
+            "name": "66dc33b1-d632-51c7-abbd-c4ade50a6de8:link_93945b48-bbe6-5526-b617-61ba538a8ef8_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-33511876-d650-577a-bbd7-96fe30f6ca07",
+            "name": "66dc33b1-d632-51c7-abbd-c4ade50a6de8:link_c56d6eaf-7740-5fcb-b44a-2f2db01e7c9f_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-9fbc617a-b60d-5add-b0b3-87a154e66392",
+            "name": "66dc33b1-d632-51c7-abbd-c4ade50a6de8:link_1ccc5b5e-d5ec-520b-9c63-41105670fa75_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-4300f6fe-a482-53b7-8d6d-0f64458fcb61",
+            "name": "66dc33b1-d632-51c7-abbd-c4ade50a6de8:link_fdbdde77-3931-5500-88c6-3a8926c81819_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-ca4749be-6bff-5718-a121-61787ea4e648",
+            "name": "66dc33b1-d632-51c7-abbd-c4ade50a6de8:link_343b8442-1e5a-51fc-b36a-37be0ff97f74_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "logs-*",
+            "name": "3689a0de-cbd6-5f97-bc75-2a0f93985de9:indexpattern-datasource-layer-9296bed2-9afa-5857-aebd-251692faefc8",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "38048543-f8bc-5dad-981e-bc3208bfb3aa:indexpattern-datasource-layer-60000530-a860-5e4d-8a2c-ac58467ebd7f",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "6d9c5171-441e-5121-b475-dedc6d243cd1:indexpattern-datasource-layer-7fbe00ab-d8c2-56e6-a83e-2f28761d6ac7",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "c2b37582-5881-5ee9-afb4-066986973fb5:indexpattern-datasource-layer-b3785663-d3db-56e1-93d0-eb94c060d2e6",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "8e7429a6-4488-5acc-93f6-8f9fc3270f29:indexpattern-datasource-layer-54231d01-ab07-5a6d-8290-7d2115a32436",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "8d0e65ba-df46-5be0-b4d4-bc6a9b8d20f5:indexpattern-datasource-layer-9da43015-50b3-5c61-ab82-1f1da205f90a",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "1832d354-c479-5004-849b-baf8451f8fea:indexpattern-datasource-layer-73d483ed-b6ae-53cf-b20c-bc92003944b1",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "a38513f2-8876-5fc5-8227-7a7c061dbe53:indexpattern-datasource-layer-701f35ac-ead3-55c6-b45e-1d5889d6517f",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "93600432-e81a-5680-9836-cc09dd28894a:indexpattern-datasource-layer-265ef00c-95e1-5c0a-be28-e4faa7db84b7",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "23b3988d-dcf3-58d8-a2f2-fe92e0ec3cf7:indexpattern-datasource-layer-1a69abe8-f2ea-5634-8c86-65b9a25c5d3d",
+            "type": "index-pattern"
+        },
+        {
+            "id": "objectfirst_ootbi-1035fff3-f327-505f-883d-50f3f0532bfa",
+            "name": "a40eda6d-142c-5c57-9280-8079500fa9ee:panel_a40eda6d-142c-5c57-9280-8079500fa9ee",
+            "type": "search"
+        },
+        {
+            "id": "objectfirst_ootbi-3ae8ef69-40eb-591b-a002-33f4f55745fd",
+            "name": "ad7945aa-88cb-5d9b-9f6f-aaccbca7037b:panel_ad7945aa-88cb-5d9b-9f6f-aaccbca7037b",
+            "type": "search"
+        }
+    ],
+    "type": "dashboard",
+    "typeMigrationVersion": "10.3.0"
+}

@@ -1,0 +1,1393 @@
+{
+    "attributes": {
+        "controlGroupInput": {
+            "chainingSystem": "HIERARCHICAL",
+            "controlStyle": "oneLine",
+            "ignoreParentSettingsJSON": {
+                "ignoreFilters": false,
+                "ignoreQuery": false,
+                "ignoreTimerange": false,
+                "ignoreValidations": false
+            },
+            "panelsJSON": {
+                "0484f9d4-58ed-5818-bb57-3398ac81916a": {
+                    "explicitInput": {
+                        "dataViewId": "logs-*",
+                        "exclude": false,
+                        "existsSelected": false,
+                        "fieldName": "observer.name",
+                        "searchTechnique": "prefix",
+                        "selectedOptions": [],
+                        "sort": {
+                            "by": "_count",
+                            "direction": "desc"
+                        },
+                        "title": "Node"
+                    },
+                    "grow": true,
+                    "order": 0,
+                    "type": "optionsListControl",
+                    "width": "medium"
+                },
+                "87e5a21c-fc1f-5638-aee4-df43f6dbe030": {
+                    "explicitInput": {
+                        "dataViewId": "logs-*",
+                        "exclude": false,
+                        "existsSelected": false,
+                        "fieldName": "objectfirst_ootbi.event.alert.id",
+                        "searchTechnique": "prefix",
+                        "selectedOptions": [],
+                        "sort": {
+                            "by": "_count",
+                            "direction": "desc"
+                        },
+                        "title": "Alert"
+                    },
+                    "grow": true,
+                    "order": 1,
+                    "type": "optionsListControl",
+                    "width": "medium"
+                }
+            },
+            "showApplySelections": false
+        },
+        "description": "Ootbi health alerts (activation and reset), errors, node availability, RAID and service problems.",
+        "kibanaSavedObjectMeta": {
+            "searchSourceJSON": {
+                "filter": [
+                    {
+                        "$state": {
+                            "store": "appState"
+                        },
+                        "meta": {
+                            "alias": null,
+                            "disabled": false,
+                            "field": "data_stream.dataset",
+                            "indexRefName": "kibanaSavedObjectMeta.searchSourceJSON.filter[0].meta.index",
+                            "key": "data_stream.dataset",
+                            "negate": false,
+                            "params": {
+                                "query": "objectfirst_ootbi.event"
+                            },
+                            "type": "phrase"
+                        },
+                        "query": {
+                            "match_phrase": {
+                                "data_stream.dataset": "objectfirst_ootbi.event"
+                            }
+                        }
+                    }
+                ],
+                "query": {
+                    "language": "kuery",
+                    "query": ""
+                }
+            }
+        },
+        "optionsJSON": {
+            "hidePanelTitles": false,
+            "syncColors": false,
+            "syncCursor": true,
+            "syncTooltips": false,
+            "useMargins": true
+        },
+        "panelsJSON": [
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "layout": "horizontal",
+                        "links": [
+                            {
+                                "destinationRefName": "link_054c6389-caa2-520b-b6e7-6e1efdf72c33_dashboard",
+                                "id": "054c6389-caa2-520b-b6e7-6e1efdf72c33",
+                                "label": "Overview",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 0,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_7fadcc9b-25b2-589d-ae91-425459efc77a_dashboard",
+                                "id": "7fadcc9b-25b2-589d-ae91-425459efc77a",
+                                "label": "Honeypot",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 1,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_c33f8f52-5199-5655-9193-351bbcaaafe0_dashboard",
+                                "id": "c33f8f52-5199-5655-9193-351bbcaaafe0",
+                                "label": "Access and Configuration",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 2,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_e0e2b180-d4bc-5ae3-9318-157483a1e404_dashboard",
+                                "id": "e0e2b180-d4bc-5ae3-9318-157483a1e404",
+                                "label": "S3 Storage",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 3,
+                                "type": "dashboardLink"
+                            },
+                            {
+                                "destinationRefName": "link_94b64f10-d05b-5ae3-9519-d6838376a520_dashboard",
+                                "id": "94b64f10-d05b-5ae3-9519-d6838376a520",
+                                "label": "Health and Alerts",
+                                "options": {
+                                    "openInNewTab": false,
+                                    "useCurrentDateRange": true,
+                                    "useCurrentFilters": false
+                                },
+                                "order": 4,
+                                "type": "dashboardLink"
+                            }
+                        ]
+                    },
+                    "enhancements": {},
+                    "hidePanelTitles": true
+                },
+                "gridData": {
+                    "h": 3,
+                    "i": "ca450a61-9496-51da-a601-21ae0afdb07a",
+                    "w": 48,
+                    "x": 0,
+                    "y": 0
+                },
+                "panelIndex": "ca450a61-9496-51da-a601-21ae0afdb07a",
+                "type": "links"
+            },
+            {
+                "embeddableConfig": {
+                    "enhancements": {},
+                    "hidePanelTitles": true,
+                    "savedVis": {
+                        "data": {
+                            "aggs": [],
+                            "searchSource": {
+                                "filter": [],
+                                "query": {
+                                    "language": "kuery",
+                                    "query": ""
+                                }
+                            }
+                        },
+                        "description": "",
+                        "params": {
+                            "fontSize": 12,
+                            "markdown": "#### Object First Ootbi\n\n**Health and Alerts**\n\nHealth alerts are raised (25xx) and reset (26xx) with the same `objectfirst_ootbi.event.alert.id`. `objectfirst_ootbi.event.affected_node` is the node named in the alert; partner-node alerts arrive once from every surviving node.\n\nThese are product health events (`event.kind: event`), not security detections. Honeypot detections and S3 authorization failures are left out of this dashboard.\n\n[Integration page](/app/integrations/detail/objectfirst_ootbi/overview) · [Detection rules](/app/security/rules?search=Ootbi)",
+                            "openLinksInNewTab": false
+                        },
+                        "title": "",
+                        "type": "markdown",
+                        "uiState": {}
+                    }
+                },
+                "gridData": {
+                    "h": 14,
+                    "i": "efdd929c-87e7-54d5-a367-b60009cce96d",
+                    "w": 12,
+                    "x": 0,
+                    "y": 3
+                },
+                "panelIndex": "efdd929c-87e7-54d5-a367-b60009cce96d",
+                "type": "visualization"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-95d3e1a5-dad8-531a-8f16-da1ab59e0568",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "95d3e1a5-dad8-531a-8f16-da1ab59e0568": {
+                                            "columnOrder": [
+                                                "17472861-5220-585e-82ef-ee4e16b5889b"
+                                            ],
+                                            "columns": {
+                                                "17472861-5220-585e-82ef-ee4e16b5889b": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Alerts raised",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "objectfirst_ootbi.event.alert.state:active"
+                            },
+                            "visualization": {
+                                "layerId": "95d3e1a5-dad8-531a-8f16-da1ab59e0568",
+                                "layerType": "data",
+                                "metricAccessor": "17472861-5220-585e-82ef-ee4e16b5889b",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Alerts raised",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Alerts raised"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "51f1aee0-5451-5534-85ac-2be6364bb8d9",
+                    "w": 9,
+                    "x": 12,
+                    "y": 3
+                },
+                "panelIndex": "51f1aee0-5451-5534-85ac-2be6364bb8d9",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-76a9e381-d814-5ce3-9608-03dfcb2fb665",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "76a9e381-d814-5ce3-9608-03dfcb2fb665": {
+                                            "columnOrder": [
+                                                "8f28a084-33ae-5525-901e-7038d94423c3"
+                                            ],
+                                            "columns": {
+                                                "8f28a084-33ae-5525-901e-7038d94423c3": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Alerts reset",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "objectfirst_ootbi.event.alert.state:reset"
+                            },
+                            "visualization": {
+                                "layerId": "76a9e381-d814-5ce3-9608-03dfcb2fb665",
+                                "layerType": "data",
+                                "metricAccessor": "8f28a084-33ae-5525-901e-7038d94423c3",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Alerts reset",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Alerts reset"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "c4e58c6d-1abb-51fc-b073-af0a490c0bad",
+                    "w": 9,
+                    "x": 21,
+                    "y": 3
+                },
+                "panelIndex": "c4e58c6d-1abb-51fc-b073-af0a490c0bad",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-24528657-517b-5918-b822-22a5103f076a",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "24528657-517b-5918-b822-22a5103f076a": {
+                                            "columnOrder": [
+                                                "d2ea4c69-17e8-5193-a60b-4a0e22c7ee92"
+                                            ],
+                                            "columns": {
+                                                "d2ea4c69-17e8-5193-a60b-4a0e22c7ee92": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Critical events",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "log.level:critical and not event.kind:alert and not event.code:(6600 or 6601 or 6602 or 6603)"
+                            },
+                            "visualization": {
+                                "layerId": "24528657-517b-5918-b822-22a5103f076a",
+                                "layerType": "data",
+                                "metricAccessor": "d2ea4c69-17e8-5193-a60b-4a0e22c7ee92",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Critical events",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Critical events"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "06d08811-27d2-5a97-bec7-c3cac122a3d2",
+                    "w": 9,
+                    "x": 30,
+                    "y": 3
+                },
+                "panelIndex": "06d08811-27d2-5a97-bec7-c3cac122a3d2",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-f0ff54d1-1bf2-5a2f-b40d-79c5d39bc665",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "f0ff54d1-1bf2-5a2f-b40d-79c5d39bc665": {
+                                            "columnOrder": [
+                                                "725b59f8-bdf8-529e-bf36-5c72bf5e17f9"
+                                            ],
+                                            "columns": {
+                                                "725b59f8-bdf8-529e-bf36-5c72bf5e17f9": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Node offline events",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:\"2501\""
+                            },
+                            "visualization": {
+                                "layerId": "f0ff54d1-1bf2-5a2f-b40d-79c5d39bc665",
+                                "layerType": "data",
+                                "metricAccessor": "725b59f8-bdf8-529e-bf36-5c72bf5e17f9",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Node offline events",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Node offline events"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "e6c168ea-0535-567d-923d-4d474006d68d",
+                    "w": 9,
+                    "x": 39,
+                    "y": 3
+                },
+                "panelIndex": "e6c168ea-0535-567d-923d-4d474006d68d",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-8ade1851-3123-569b-a751-26a915dbad87",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "8ade1851-3123-569b-a751-26a915dbad87": {
+                                            "columnOrder": [
+                                                "828c37e3-2608-5dac-9e06-32da435af547"
+                                            ],
+                                            "columns": {
+                                                "828c37e3-2608-5dac-9e06-32da435af547": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Errors",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "log.level:error and not event.kind:alert and not event.code:(6600 or 6601 or 6602 or 6603)"
+                            },
+                            "visualization": {
+                                "layerId": "8ade1851-3123-569b-a751-26a915dbad87",
+                                "layerType": "data",
+                                "metricAccessor": "828c37e3-2608-5dac-9e06-32da435af547",
+                                "showBar": false
+                            }
+                        },
+                        "title": "Errors",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Errors"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "0bd68711-1e98-5f48-b08c-3b34e15dca12",
+                    "w": 18,
+                    "x": 12,
+                    "y": 10
+                },
+                "panelIndex": "0bd68711-1e98-5f48-b08c-3b34e15dca12",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-fdebcce8-e56e-593c-b4bc-07e60cc75574",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "fdebcce8-e56e-593c-b4bc-07e60cc75574": {
+                                            "columnOrder": [
+                                                "f4b801bf-08bb-50f0-940f-c5ff118b0ac3"
+                                            ],
+                                            "columns": {
+                                                "f4b801bf-08bb-50f0-940f-c5ff118b0ac3": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "RAID and service problems",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "event.code:(\"1011\" or \"1012\" or \"1013\" or \"1030\" or \"1033\" or \"1035\" or \"1039\" or \"1041\" or \"1042\" or \"1044\" or \"1047\")"
+                            },
+                            "visualization": {
+                                "layerId": "fdebcce8-e56e-593c-b4bc-07e60cc75574",
+                                "layerType": "data",
+                                "metricAccessor": "f4b801bf-08bb-50f0-940f-c5ff118b0ac3",
+                                "showBar": false
+                            }
+                        },
+                        "title": "RAID and service problems",
+                        "type": "lens",
+                        "visualizationType": "lnsMetric"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "hidePanelTitles": true,
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "RAID and service problems"
+                },
+                "gridData": {
+                    "h": 7,
+                    "i": "b785bc69-0f90-5ca6-af1c-aa82e2c613c0",
+                    "w": 18,
+                    "x": 30,
+                    "y": 10
+                },
+                "panelIndex": "b785bc69-0f90-5ca6-af1c-aa82e2c613c0",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-68715ddb-b1f7-5c2f-8a87-f98ef48a924b",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "68715ddb-b1f7-5c2f-8a87-f98ef48a924b": {
+                                            "columnOrder": [
+                                                "2c045c32-b0b0-58e9-bd6f-aacfc445ae0f",
+                                                "ada85160-7bdd-5d38-a354-048cf9114978",
+                                                "34ac9fb9-522d-5cdb-a33a-537cd891c7f9"
+                                            ],
+                                            "columns": {
+                                                "2c045c32-b0b0-58e9-bd6f-aacfc445ae0f": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "State",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "34ac9fb9-522d-5cdb-a33a-537cd891c7f9",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": true,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 2
+                                                    },
+                                                    "sourceField": "objectfirst_ootbi.event.alert.state"
+                                                },
+                                                "34ac9fb9-522d-5cdb-a33a-537cd891c7f9": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Count",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                },
+                                                "ada85160-7bdd-5d38-a354-048cf9114978": {
+                                                    "dataType": "date",
+                                                    "isBucketed": true,
+                                                    "label": "@timestamp",
+                                                    "operationType": "date_histogram",
+                                                    "params": {
+                                                        "dropPartials": false,
+                                                        "includeEmptyRows": true,
+                                                        "interval": "auto"
+                                                    },
+                                                    "sourceField": "@timestamp"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "objectfirst_ootbi.event.alert.id:*"
+                            },
+                            "visualization": {
+                                "axisTitlesVisibilitySettings": {
+                                    "x": false,
+                                    "yLeft": false,
+                                    "yRight": true
+                                },
+                                "layers": [
+                                    {
+                                        "accessors": [
+                                            "34ac9fb9-522d-5cdb-a33a-537cd891c7f9"
+                                        ],
+                                        "colorMapping": {
+                                            "assignments": [
+                                                {
+                                                    "color": {
+                                                        "colorCode": "#E7664C",
+                                                        "type": "colorCode"
+                                                    },
+                                                    "rule": {
+                                                        "type": "matchExactly",
+                                                        "values": [
+                                                            "active"
+                                                        ]
+                                                    },
+                                                    "touched": true
+                                                },
+                                                {
+                                                    "color": {
+                                                        "colorCode": "#54B399",
+                                                        "type": "colorCode"
+                                                    },
+                                                    "rule": {
+                                                        "type": "matchExactly",
+                                                        "values": [
+                                                            "reset"
+                                                        ]
+                                                    },
+                                                    "touched": true
+                                                }
+                                            ],
+                                            "colorMode": {
+                                                "type": "categorical"
+                                            },
+                                            "paletteId": "eui_amsterdam_color_blind",
+                                            "specialAssignments": [
+                                                {
+                                                    "color": {
+                                                        "type": "loop"
+                                                    },
+                                                    "rule": {
+                                                        "type": "other"
+                                                    },
+                                                    "touched": false
+                                                }
+                                            ]
+                                        },
+                                        "layerId": "68715ddb-b1f7-5c2f-8a87-f98ef48a924b",
+                                        "layerType": "data",
+                                        "seriesType": "bar_stacked",
+                                        "splitAccessor": "2c045c32-b0b0-58e9-bd6f-aacfc445ae0f",
+                                        "xAccessor": "ada85160-7bdd-5d38-a354-048cf9114978"
+                                    }
+                                ],
+                                "legend": {
+                                    "isVisible": true,
+                                    "legendSize": "large",
+                                    "position": "right",
+                                    "shouldTruncate": true
+                                },
+                                "preferredSeriesType": "bar_stacked",
+                                "valueLabels": "hide"
+                            }
+                        },
+                        "title": "Alerts over time",
+                        "type": "lens",
+                        "visualizationType": "lnsXY"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Alerts over time"
+                },
+                "gridData": {
+                    "h": 14,
+                    "i": "9a27e687-1c78-544e-8b3f-25705e603383",
+                    "w": 32,
+                    "x": 0,
+                    "y": 17
+                },
+                "panelIndex": "9a27e687-1c78-544e-8b3f-25705e603383",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-5edd7e0f-61d5-5b0d-9feb-665a518529b3",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "5edd7e0f-61d5-5b0d-9feb-665a518529b3": {
+                                            "columnOrder": [
+                                                "165f4528-8dd2-5b5d-a13e-b33f9bb923f5",
+                                                "2e9de595-3eca-5b21-bf21-d823280947cf"
+                                            ],
+                                            "columns": {
+                                                "165f4528-8dd2-5b5d-a13e-b33f9bb923f5": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "Alert",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "2e9de595-3eca-5b21-bf21-d823280947cf",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": true,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 8
+                                                    },
+                                                    "sourceField": "objectfirst_ootbi.event.alert.id"
+                                                },
+                                                "2e9de595-3eca-5b21-bf21-d823280947cf": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Count",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "objectfirst_ootbi.event.alert.state:active"
+                            },
+                            "visualization": {
+                                "layers": [
+                                    {
+                                        "categoryDisplay": "default",
+                                        "layerId": "5edd7e0f-61d5-5b0d-9feb-665a518529b3",
+                                        "layerType": "data",
+                                        "legendDisplay": "show",
+                                        "legendSize": "large",
+                                        "metrics": [
+                                            "2e9de595-3eca-5b21-bf21-d823280947cf"
+                                        ],
+                                        "nestedLegend": false,
+                                        "numberDisplay": "value",
+                                        "primaryGroups": [
+                                            "165f4528-8dd2-5b5d-a13e-b33f9bb923f5"
+                                        ],
+                                        "truncateLegend": true
+                                    }
+                                ],
+                                "shape": "donut"
+                            }
+                        },
+                        "title": "Alerts by type",
+                        "type": "lens",
+                        "visualizationType": "lnsPie"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Alerts by type"
+                },
+                "gridData": {
+                    "h": 14,
+                    "i": "3c95879f-8a7d-5e83-9441-29a1d69db797",
+                    "w": 16,
+                    "x": 32,
+                    "y": 17
+                },
+                "panelIndex": "3c95879f-8a7d-5e83-9441-29a1d69db797",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-e110bce1-91b2-582d-91b4-5a9393a0b356",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "e110bce1-91b2-582d-91b4-5a9393a0b356": {
+                                            "columnOrder": [
+                                                "32c5ebc2-f23b-5386-bcbf-686f108a342f",
+                                                "5125f548-9d5e-5506-b037-b9bcbf4a3006",
+                                                "48c3d63b-3aad-54a1-af27-e11aa979281e",
+                                                "44c24b23-aa95-5d34-ab39-00074a57d3fc"
+                                            ],
+                                            "columns": {
+                                                "32c5ebc2-f23b-5386-bcbf-686f108a342f": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "Alert",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "48c3d63b-3aad-54a1-af27-e11aa979281e",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 15
+                                                    },
+                                                    "sourceField": "objectfirst_ootbi.event.alert.id"
+                                                },
+                                                "44c24b23-aa95-5d34-ab39-00074a57d3fc": {
+                                                    "customLabel": true,
+                                                    "dataType": "date",
+                                                    "isBucketed": false,
+                                                    "label": "Last raised",
+                                                    "operationType": "max",
+                                                    "params": {
+                                                        "emptyAsNull": true
+                                                    },
+                                                    "sourceField": "@timestamp"
+                                                },
+                                                "48c3d63b-3aad-54a1-af27-e11aa979281e": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Raised",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                },
+                                                "5125f548-9d5e-5506-b037-b9bcbf4a3006": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "Affected node",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "48c3d63b-3aad-54a1-af27-e11aa979281e",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 5
+                                                    },
+                                                    "sourceField": "objectfirst_ootbi.event.affected_node"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "objectfirst_ootbi.event.alert.state:active"
+                            },
+                            "visualization": {
+                                "columns": [
+                                    {
+                                        "columnId": "32c5ebc2-f23b-5386-bcbf-686f108a342f",
+                                        "isMetric": false,
+                                        "isTransposed": false
+                                    },
+                                    {
+                                        "columnId": "5125f548-9d5e-5506-b037-b9bcbf4a3006",
+                                        "isMetric": false,
+                                        "isTransposed": false
+                                    },
+                                    {
+                                        "columnId": "48c3d63b-3aad-54a1-af27-e11aa979281e",
+                                        "isMetric": true,
+                                        "isTransposed": false
+                                    },
+                                    {
+                                        "columnId": "44c24b23-aa95-5d34-ab39-00074a57d3fc",
+                                        "isMetric": true,
+                                        "isTransposed": false
+                                    }
+                                ],
+                                "layerId": "e110bce1-91b2-582d-91b4-5a9393a0b356",
+                                "layerType": "data"
+                            }
+                        },
+                        "title": "Alerts by node",
+                        "type": "lens",
+                        "visualizationType": "lnsDatatable"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Alerts by node"
+                },
+                "gridData": {
+                    "h": 16,
+                    "i": "edbb2e35-a805-5d08-89bb-209266118834",
+                    "w": 28,
+                    "x": 0,
+                    "y": 31
+                },
+                "panelIndex": "edbb2e35-a805-5d08-89bb-209266118834",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "attributes": {
+                        "references": [
+                            {
+                                "id": "logs-*",
+                                "name": "indexpattern-datasource-layer-43c754a2-23b9-5156-9691-a527688a2b5e",
+                                "type": "index-pattern"
+                            }
+                        ],
+                        "state": {
+                            "adHocDataViews": {},
+                            "datasourceStates": {
+                                "formBased": {
+                                    "layers": {
+                                        "43c754a2-23b9-5156-9691-a527688a2b5e": {
+                                            "columnOrder": [
+                                                "2ed2d59d-2e8e-514a-b851-96ea1c76b034",
+                                                "db33d0cc-6b2c-5d67-9adc-ffecb3665683"
+                                            ],
+                                            "columns": {
+                                                "2ed2d59d-2e8e-514a-b851-96ea1c76b034": {
+                                                    "customLabel": true,
+                                                    "dataType": "string",
+                                                    "isBucketed": true,
+                                                    "label": "Event",
+                                                    "operationType": "terms",
+                                                    "params": {
+                                                        "missingBucket": false,
+                                                        "orderBy": {
+                                                            "columnId": "db33d0cc-6b2c-5d67-9adc-ffecb3665683",
+                                                            "type": "column"
+                                                        },
+                                                        "orderDirection": "desc",
+                                                        "otherBucket": false,
+                                                        "parentFormat": {
+                                                            "id": "terms"
+                                                        },
+                                                        "size": 10
+                                                    },
+                                                    "sourceField": "objectfirst_ootbi.event.name"
+                                                },
+                                                "db33d0cc-6b2c-5d67-9adc-ffecb3665683": {
+                                                    "customLabel": true,
+                                                    "dataType": "number",
+                                                    "isBucketed": false,
+                                                    "label": "Count",
+                                                    "operationType": "count",
+                                                    "params": {
+                                                        "emptyAsNull": false
+                                                    },
+                                                    "sourceField": "___records___"
+                                                }
+                                            },
+                                            "ignoreGlobalFilters": false,
+                                            "incompleteColumns": {},
+                                            "sampling": 1
+                                        }
+                                    }
+                                },
+                                "indexpattern": {
+                                    "layers": {}
+                                },
+                                "textBased": {
+                                    "layers": {}
+                                }
+                            },
+                            "filters": [],
+                            "internalReferences": [],
+                            "query": {
+                                "language": "kuery",
+                                "query": "log.level:(error or critical) and not event.kind:alert and not event.code:(6600 or 6601 or 6602 or 6603)"
+                            },
+                            "visualization": {
+                                "axisTitlesVisibilitySettings": {
+                                    "x": false,
+                                    "yLeft": false,
+                                    "yRight": true
+                                },
+                                "layers": [
+                                    {
+                                        "accessors": [
+                                            "db33d0cc-6b2c-5d67-9adc-ffecb3665683"
+                                        ],
+                                        "layerId": "43c754a2-23b9-5156-9691-a527688a2b5e",
+                                        "layerType": "data",
+                                        "seriesType": "bar_horizontal",
+                                        "xAccessor": "2ed2d59d-2e8e-514a-b851-96ea1c76b034"
+                                    }
+                                ],
+                                "legend": {
+                                    "isVisible": false,
+                                    "position": "right"
+                                },
+                                "preferredSeriesType": "bar_horizontal",
+                                "valueLabels": "show"
+                            }
+                        },
+                        "title": "Errors and critical events",
+                        "type": "lens",
+                        "visualizationType": "lnsXY"
+                    },
+                    "enhancements": {},
+                    "filters": [],
+                    "query": {
+                        "language": "kuery",
+                        "query": ""
+                    },
+                    "title": "Errors and critical events"
+                },
+                "gridData": {
+                    "h": 16,
+                    "i": "2018bc11-954b-5cf2-8ec8-e686243f449e",
+                    "w": 20,
+                    "x": 28,
+                    "y": 31
+                },
+                "panelIndex": "2018bc11-954b-5cf2-8ec8-e686243f449e",
+                "type": "lens"
+            },
+            {
+                "embeddableConfig": {
+                    "enhancements": {}
+                },
+                "gridData": {
+                    "h": 18,
+                    "i": "38dc52ac-c27d-5132-975f-8a420e73780d",
+                    "w": 48,
+                    "x": 0,
+                    "y": 47
+                },
+                "panelIndex": "38dc52ac-c27d-5132-975f-8a420e73780d",
+                "panelRefName": "panel_38dc52ac-c27d-5132-975f-8a420e73780d",
+                "type": "search"
+            }
+        ],
+        "timeRestore": false,
+        "title": "[Object First Ootbi] Health and Alerts",
+        "version": 3
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-03T00:00:00.000Z",
+    "id": "objectfirst_ootbi-ca4749be-6bff-5718-a121-61787ea4e648",
+    "references": [
+        {
+            "id": "logs-*",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.filter[0].meta.index",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "controlGroup_0484f9d4-58ed-5818-bb57-3398ac81916a:optionsListDataView",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "controlGroup_87e5a21c-fc1f-5638-aee4-df43f6dbe030:optionsListDataView",
+            "type": "index-pattern"
+        },
+        {
+            "id": "objectfirst_ootbi-e7517df6-e2ed-516f-bd2a-3ffcc858eaa1",
+            "name": "ca450a61-9496-51da-a601-21ae0afdb07a:link_054c6389-caa2-520b-b6e7-6e1efdf72c33_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-33511876-d650-577a-bbd7-96fe30f6ca07",
+            "name": "ca450a61-9496-51da-a601-21ae0afdb07a:link_7fadcc9b-25b2-589d-ae91-425459efc77a_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-9fbc617a-b60d-5add-b0b3-87a154e66392",
+            "name": "ca450a61-9496-51da-a601-21ae0afdb07a:link_c33f8f52-5199-5655-9193-351bbcaaafe0_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-4300f6fe-a482-53b7-8d6d-0f64458fcb61",
+            "name": "ca450a61-9496-51da-a601-21ae0afdb07a:link_e0e2b180-d4bc-5ae3-9318-157483a1e404_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "objectfirst_ootbi-ca4749be-6bff-5718-a121-61787ea4e648",
+            "name": "ca450a61-9496-51da-a601-21ae0afdb07a:link_94b64f10-d05b-5ae3-9519-d6838376a520_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "logs-*",
+            "name": "51f1aee0-5451-5534-85ac-2be6364bb8d9:indexpattern-datasource-layer-95d3e1a5-dad8-531a-8f16-da1ab59e0568",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "c4e58c6d-1abb-51fc-b073-af0a490c0bad:indexpattern-datasource-layer-76a9e381-d814-5ce3-9608-03dfcb2fb665",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "06d08811-27d2-5a97-bec7-c3cac122a3d2:indexpattern-datasource-layer-24528657-517b-5918-b822-22a5103f076a",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "e6c168ea-0535-567d-923d-4d474006d68d:indexpattern-datasource-layer-f0ff54d1-1bf2-5a2f-b40d-79c5d39bc665",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "0bd68711-1e98-5f48-b08c-3b34e15dca12:indexpattern-datasource-layer-8ade1851-3123-569b-a751-26a915dbad87",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "b785bc69-0f90-5ca6-af1c-aa82e2c613c0:indexpattern-datasource-layer-fdebcce8-e56e-593c-b4bc-07e60cc75574",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "9a27e687-1c78-544e-8b3f-25705e603383:indexpattern-datasource-layer-68715ddb-b1f7-5c2f-8a87-f98ef48a924b",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "3c95879f-8a7d-5e83-9441-29a1d69db797:indexpattern-datasource-layer-5edd7e0f-61d5-5b0d-9feb-665a518529b3",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "edbb2e35-a805-5d08-89bb-209266118834:indexpattern-datasource-layer-e110bce1-91b2-582d-91b4-5a9393a0b356",
+            "type": "index-pattern"
+        },
+        {
+            "id": "logs-*",
+            "name": "2018bc11-954b-5cf2-8ec8-e686243f449e:indexpattern-datasource-layer-43c754a2-23b9-5156-9691-a527688a2b5e",
+            "type": "index-pattern"
+        },
+        {
+            "id": "objectfirst_ootbi-5a142852-e935-5598-a975-f5a92e39b672",
+            "name": "38dc52ac-c27d-5132-975f-8a420e73780d:panel_38dc52ac-c27d-5132-975f-8a420e73780d",
+            "type": "search"
+        }
+    ],
+    "type": "dashboard",
+    "typeMigrationVersion": "10.3.0"
+}

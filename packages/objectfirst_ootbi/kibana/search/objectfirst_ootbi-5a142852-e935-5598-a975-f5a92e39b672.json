@@ -1,0 +1,45 @@
+{
+    "attributes": {
+        "columns": [
+            "observer.name",
+            "objectfirst_ootbi.event.alert.state",
+            "objectfirst_ootbi.event.alert.id",
+            "objectfirst_ootbi.event.affected_node",
+            "message"
+        ],
+        "description": "",
+        "grid": {},
+        "hideChart": true,
+        "isTextBasedQuery": false,
+        "kibanaSavedObjectMeta": {
+            "searchSourceJSON": {
+                "filter": [],
+                "indexRefName": "kibanaSavedObjectMeta.searchSourceJSON.index",
+                "query": {
+                    "language": "kuery",
+                    "query": "data_stream.dataset:\"objectfirst_ootbi.event\" and objectfirst_ootbi.event.alert.id:*"
+                }
+            }
+        },
+        "sort": [
+            [
+                "@timestamp",
+                "desc"
+            ]
+        ],
+        "timeRestore": false,
+        "title": "Ootbi health alerts"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-03T00:00:00.000Z",
+    "id": "objectfirst_ootbi-5a142852-e935-5598-a975-f5a92e39b672",
+    "references": [
+        {
+            "id": "logs-*",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.5.0"
+}

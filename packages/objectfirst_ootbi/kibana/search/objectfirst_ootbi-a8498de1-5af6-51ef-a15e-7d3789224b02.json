@@ -1,0 +1,46 @@
+{
+    "attributes": {
+        "columns": [
+            "source.ip",
+            "objectfirst_ootbi.event.s3.access_key_id",
+            "objectfirst_ootbi.event.s3.action",
+            "objectfirst_ootbi.event.s3.bucket",
+            "objectfirst_ootbi.event.name",
+            "message"
+        ],
+        "description": "",
+        "grid": {},
+        "hideChart": true,
+        "isTextBasedQuery": false,
+        "kibanaSavedObjectMeta": {
+            "searchSourceJSON": {
+                "filter": [],
+                "indexRefName": "kibanaSavedObjectMeta.searchSourceJSON.index",
+                "query": {
+                    "language": "kuery",
+                    "query": "data_stream.dataset:\"objectfirst_ootbi.event\" and event.code:(\"6600\" or \"6601\" or \"6602\" or \"6603\" or \"6604\" or \"6605\" or \"6606\" or \"6607\" or \"2010\" or \"2011\" or \"2040\" or \"2041\" or \"6202\" or \"6203\" or \"6204\" or \"6205\" or \"2250\" or \"2251\" or \"2290\" or \"2291\")"
+                }
+            }
+        },
+        "sort": [
+            [
+                "@timestamp",
+                "desc"
+            ]
+        ],
+        "timeRestore": false,
+        "title": "Ootbi S3 security events"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "created_at": "2026-12-03T00:00:00.000Z",
+    "id": "objectfirst_ootbi-a8498de1-5af6-51ef-a15e-7d3789224b02",
+    "references": [
+        {
+            "id": "logs-*",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.5.0"
+}

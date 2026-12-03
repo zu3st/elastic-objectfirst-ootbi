@@ -15,6 +15,31 @@ conditions:
     subscription: platinum
     capabilities:
       - security
+screenshots:
+  - src: /img/objectfirst_ootbi-overview.png
+    title: Overview dashboard
+    size: 1600x2058
+    type: image/png
+  - src: /img/objectfirst_ootbi-honeypot.png
+    title: Honeypot dashboard
+    size: 1600x2394
+    type: image/png
+  - src: /img/objectfirst_ootbi-access.png
+    title: Access and Configuration dashboard
+    size: 1600x2450
+    type: image/png
+  - src: /img/objectfirst_ootbi-s3.png
+    title: S3 Storage dashboard
+    size: 1600x2058
+    type: image/png
+  - src: /img/objectfirst_ootbi-health.png
+    title: Health and Alerts dashboard
+    size: 1600x2058
+    type: image/png
+  - src: /img/objectfirst_ootbi-alert-guide.png
+    title: Honeypot detection rule alert with investigation guide
+    size: 1600x1000
+    type: image/png
 policy_templates:
   - name: objectfirst_ootbi
     title: Object First Ootbi logs
