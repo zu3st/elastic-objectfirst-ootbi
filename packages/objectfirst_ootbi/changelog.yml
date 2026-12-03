@@ -1,4 +1,18 @@
 # newer versions go on top
+- version: "0.1.1"
+  changes:
+    - description: Read text that a login form or an S3 client controls so that it cannot shift the extracted client IP, user, access key or action, and recognise the S3 rate-limit suffix only in S3 authorization errors.
+      type: bugfix
+      link: https://github.com/zu3st/elastic-objectfirst-ootbi/issues/2
+    - description: Parse settings JSON with IP addresses inside strings, escaped quotes in structured data, long data parameter names and several malformed JSON data parameters correctly.
+      type: bugfix
+      link: https://github.com/zu3st/elastic-objectfirst-ootbi/issues/2
+    - description: Keep event.original in documents with a pipeline error.
+      type: bugfix
+      link: https://github.com/zu3st/elastic-objectfirst-ootbi/issues/2
+    - description: Raise one alert per bucket or access key change, and count only console changes and console logins in the dashboards.
+      type: bugfix
+      link: https://github.com/zu3st/elastic-objectfirst-ootbi/issues/2
 - version: "0.1.0"
   changes:
     - description: Initial release of the Object First Ootbi integration.

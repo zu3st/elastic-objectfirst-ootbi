@@ -57,7 +57,7 @@ Upload the built package to Kibana with the Fleet API:
 ```bash
 curl -u elastic -X POST "https://<kibana>/api/fleet/epm/packages" \
   -H "kbn-xsrf: true" -H "Content-Type: application/zip" \
-  --data-binary @build/packages/objectfirst_ootbi-0.1.0.zip
+  --data-binary @build/packages/objectfirst_ootbi-0.1.1.zip
 ```
 
 Then add the integration to an agent policy (**Management > Integrations > Object First Ootbi**) and install the detection rules from **Security > Rules > Detection rules > Add Elastic rules**. For a local `elastic-package` stack, `elastic-package install` in the package directory does the same.
