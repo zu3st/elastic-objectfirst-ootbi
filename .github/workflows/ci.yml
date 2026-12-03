@@ -70,6 +70,14 @@ jobs:
 
       - uses: ./.github/actions/setup-elastic-package
 
+      # Elasticsearch stops allocating shards above the 90% disk watermark; the runner image leaves too little free space.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+          docker image prune --all --force
+          df -h /
+
       - name: Start the Elastic stack
         env:
           STACK_VERSION: ${{ matrix.stack }}
