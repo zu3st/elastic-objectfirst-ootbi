@@ -61,8 +61,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The oldest supported version of each major (manifest conditions: ^8.19.0 || ^9.1.0) and the newest release.
-        stack: [8.19.0, 9.1.0, 9.6.0]
+        # The oldest supported version of each major (manifest conditions: ^8.19.0 || ^9.1.0) and the latest release.
+        stack: [8.19.0, 9.1.0, 9.5.7]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
