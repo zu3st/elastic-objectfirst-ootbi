@@ -662,7 +662,7 @@
                             "internalReferences": [],
                             "query": {
                                 "language": "kuery",
-                                "query": "event.category:configuration"
+                                "query": "event.category:configuration and event.type:(change or creation or deletion) and not event.outcome:failure and not event.code:(6203 or 6205 or 6605 or 6607)"
                             },
                             "visualization": {
                                 "layerId": "9da43015-50b3-5c61-ab82-1f1da205f90a",
@@ -778,7 +778,7 @@
                             "internalReferences": [],
                             "query": {
                                 "language": "kuery",
-                                "query": "event.category:authentication and not event.code:(6600 or 6601 or 6602 or 6603)"
+                                "query": "event.category:authentication and not event.kind:alert and not event.code:(6600 or 6601 or 6602 or 6603)"
                             },
                             "visualization": {
                                 "axisTitlesVisibilitySettings": {
@@ -1120,7 +1120,7 @@
                             "internalReferences": [],
                             "query": {
                                 "language": "kuery",
-                                "query": "event.category:(configuration or iam) and user.name:*"
+                                "query": "event.category:(configuration or iam) and not event.category:authentication and user.name:*"
                             },
                             "visualization": {
                                 "columns": [

@@ -581,7 +581,7 @@
                             "internalReferences": [],
                             "query": {
                                 "language": "kuery",
-                                "query": "event.code:(\"2250\" or \"2290\" or \"6203\" or \"6205\")"
+                                "query": "event.code:(\"2250\" or \"2290\")"
                             },
                             "visualization": {
                                 "layerId": "670add63-d90d-50d3-99c8-6267da82b375",
@@ -662,7 +662,7 @@
                             "internalReferences": [],
                             "query": {
                                 "language": "kuery",
-                                "query": "event.code:(\"2010\" or \"2040\" or \"6605\" or \"6607\")"
+                                "query": "event.code:(\"2010\" or \"2040\")"
                             },
                             "visualization": {
                                 "layerId": "3a2c8e16-22c9-55f5-9b6d-0252e49b4a72",

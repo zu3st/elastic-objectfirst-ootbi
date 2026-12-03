@@ -86,7 +86,20 @@ The integration ships 23 Elastic Security detection rules. Each has an investiga
 
 The rules use `event.ingested` as their timestamp. Ootbi forwards events by polling, and honeypot detections carry the start time of their aggregation window.
 
-Noisy rules use alert suppression (Platinum or higher). The honeypot rules group by `source.ip` for 30 minutes (15 minutes for credential extraction). The S3 rules group by access key and client for 1 hour. The console rules group by user or source for 15 to 30 minutes. Suppressed alerts show the number of suppressed events in the alert. Under sustained activity, the honeypot repeats a detection every few seconds, so suppression keeps one alert per attacker.
+Noisy rules use alert suppression (Platinum or higher). Suppressed alerts show the number of suppressed events in the alert.
+
+| Rules | Grouped by | Window |
+|---|---|---|
+| Honeypot detections | `source.ip` | 30 minutes (15 minutes for credential extraction) |
+| Honeypot failed or stopped | `observer.name` | 1 hour |
+| MFA failed, failed re-authentication | `user.name` | 15 minutes |
+| Account or source IP locked out | `source.ip`, `user.name` | 30 minutes |
+| Failed logins for multiple users from one source | threshold rule, per `source.ip` | 1 hour |
+| S3 invalid credentials, destructive action denied | access key, `source.ip` | 1 hour |
+| S3 bucket deleted | bucket | 10 minutes |
+| S3 access key created or deleted | access key | 10 minutes |
+
+Under sustained activity the honeypot repeats a detection every few seconds, so suppression keeps one alert per attacker. Bucket and access key changes are reported by the management console and again by the S3 service, so suppression keeps one alert per change.
 
 ![Honeypot alert with investigation guide](../img/objectfirst_ootbi-alert-guide.png)
 

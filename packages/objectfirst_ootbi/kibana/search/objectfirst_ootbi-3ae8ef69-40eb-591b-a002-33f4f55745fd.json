@@ -17,7 +17,7 @@
                 "indexRefName": "kibanaSavedObjectMeta.searchSourceJSON.index",
                 "query": {
                     "language": "kuery",
-                    "query": "data_stream.dataset:\"objectfirst_ootbi.event\" and event.category:(configuration or iam) and not event.code:(6600 or 6601 or 6602 or 6603)"
+                    "query": "data_stream.dataset:\"objectfirst_ootbi.event\" and event.category:(configuration or iam) and not event.category:authentication and not event.code:6601"
                 }
             }
         },

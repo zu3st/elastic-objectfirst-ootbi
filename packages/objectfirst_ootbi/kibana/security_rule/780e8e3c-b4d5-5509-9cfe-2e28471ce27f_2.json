@@ -25,7 +25,7 @@
         "license": "Elastic License v2",
         "max_signals": 100,
         "name": "Ootbi S3 Bucket Deleted",
-        "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Bucket Deleted\n\n2290 is raised by the management console and contains the console user in `user.name`. 6205 is raised by the S3 service when the deletion is committed.\n\n### Possible investigation steps\n\n- Confirm with the backup team that the bucket was planned for deletion.\n- Review console activity of `user.name` and other destructive events around the same time.\n\n### False positive analysis\n\n- Planned decommissioning with a change ticket is benign.\n\n### Response and remediation\n\n- If the deletion was not planned, investigate the console account and the Veeam infrastructure for compromise, and check the remaining restore points.\n",
+        "note": "## Triage and analysis\n\n### Investigating Ootbi S3 Bucket Deleted\n\n2290 is raised by the management console and contains the console user in `user.name`. 6205 is raised by the S3 service when the deletion is committed, a few seconds later. Alerts are suppressed per bucket for 10 minutes, so one deletion gives one alert; the other event is counted in the suppressed events.\n\n### Possible investigation steps\n\n- Confirm with the backup team that the bucket was planned for deletion.\n- Review console activity of `user.name` and other destructive events around the same time.\n\n### False positive analysis\n\n- Planned decommissioning with a change ticket is benign.\n\n### Response and remediation\n\n- If the deletion was not planned, investigate the console account and the Veeam infrastructure for compromise, and check the remaining restore points.\n",
         "query": "event.dataset:objectfirst_ootbi.event and event.code:(\"2290\" or \"6205\")",
         "references": [],
         "related_integrations": [
@@ -44,6 +44,11 @@
                 "name": "event.dataset",
                 "type": "keyword",
                 "ecs": true
+            },
+            {
+                "name": "objectfirst_ootbi.event.s3.bucket",
+                "type": "keyword",
+                "ecs": false
             }
         ],
         "risk_score": 47,
@@ -83,8 +88,18 @@
         ],
         "timestamp_override": "event.ingested",
         "type": "query",
-        "version": 1
+        "version": 2,
+        "alert_suppression": {
+            "group_by": [
+                "objectfirst_ootbi.event.s3.bucket"
+            ],
+            "duration": {
+                "value": 10,
+                "unit": "m"
+            },
+            "missing_fields_strategy": "suppress"
+        }
     },
-    "id": "780e8e3c-b4d5-5509-9cfe-2e28471ce27f_1",
+    "id": "780e8e3c-b4d5-5509-9cfe-2e28471ce27f_2",
     "type": "security-rule"
 }

@@ -600,7 +600,7 @@
                             "internalReferences": [],
                             "query": {
                                 "language": "kuery",
-                                "query": "event.category:configuration"
+                                "query": "event.category:configuration and event.type:(change or creation or deletion) and not event.outcome:failure and not event.code:(6203 or 6205 or 6605 or 6607)"
                             },
                             "visualization": {
                                 "layerId": "fe043a6d-83fa-5c8a-8e6d-ddea37b4e7f6",
