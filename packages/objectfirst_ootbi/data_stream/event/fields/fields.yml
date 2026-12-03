@@ -1,0 +1,245 @@
+- name: objectfirst_ootbi
+  type: group
+  description: Fields from Object First Ootbi syslog events.
+  fields:
+    - name: event
+      type: group
+      description: Ootbi event fields.
+      fields:
+        - name: affected_node
+          type: keyword
+          description: "Cluster node named in the message. Can be a partner node, not the reporting node (`observer.name`)."
+        - name: affected_node_id
+          type: keyword
+          description: "Node ID named in the message."
+        - name: alert
+          type: group
+          fields:
+            - name: id
+              type: keyword
+              description: "Ootbi alert identifier. Activation (25xx) and reset (26xx) events share it."
+            - name: state
+              type: keyword
+              description: "`active` for an alert activation, `reset` for its deactivation."
+        - name: cache_path
+          type: keyword
+          description: "S3 engine cache drive path."
+        - name: certificate_thumbprint
+          type: keyword
+          description: "Certificate thumbprint."
+        - name: cluster
+          type: group
+          fields:
+            - name: id
+              type: keyword
+              description: "Ootbi cluster ID."
+            - name: name
+              type: keyword
+              description: "Ootbi cluster name."
+        - name: count
+          type: long
+          description: "Count reported in the message (objects, fans)."
+        - name: data
+          type: group
+          fields:
+            - name: node_info
+              type: flattened
+              description: "OS and kernel versions attached to version discrepancy alerts (`nodeInfo`)."
+            - name: node_size_info
+              type: flattened
+              description: "Per node capacity attached to space imbalance alerts (`nodeSizeInfo`)."
+            - name: other
+              type: flattened
+              description: "Other `ootbi_event_data` parameters."
+            - name: raid_info
+              type: flattened
+              description: "RAID state attached to storage alerts (`raidInfo`)."
+            - name: raw
+              type: keyword
+              description: "Raw data parameter that could not be parsed."
+            - name: settings
+              type: flattened
+              description: "New settings of a configuration change (JSON `settings` parameter). Sensitive values are masked by the appliance."
+            - name: settings_raw
+              type: keyword
+              description: "Raw `settings` parameter when it is not valid JSON."
+            - name: uptime_sec
+              type: long
+              description: "System uptime in seconds (`uptimeInSec`)."
+            - name: version
+              type: keyword
+              description: "Version of the `ootbi_event_data` structured-data element."
+        - name: data_version
+          type: keyword
+          description: "Version of the event structured-data schema (`EDataVersion`)."
+        - name: days_left
+          type: long
+          description: "Days until a certificate or license expires."
+        - name: disk
+          type: group
+          fields:
+            - name: bay
+              type: keyword
+              description: "Bay in which the disk was detected."
+            - name: expected_bay
+              type: keyword
+              description: "Bay in which the disk was expected."
+            - name: name
+              type: keyword
+              description: "Disk name."
+            - name: serial
+              type: keyword
+              description: "Disk serial number."
+            - name: slot
+              type: keyword
+              description: "Disk slot."
+            - name: wwn
+              type: keyword
+              description: "Disk WWN."
+        - name: error_details
+          type: match_only_text
+          description: "Error details reported by the appliance."
+        - name: honeypot
+          type: group
+          fields:
+            - name: detail
+              type: keyword
+              description: "Honeypot detection detail."
+            - name: msgids
+              type: keyword
+              description: "Internal honeypot detection IDs behind a cumulative activity event."
+            - name: port_count
+              type: long
+              description: "Number of distinct decoy ports scanned."
+            - name: protocols
+              type: keyword
+              description: "Decoy protocols the attacker interacted with."
+        - name: kernel_version
+          type: keyword
+          description: "OS kernel version named in the message."
+        - name: license_expiration
+          type: keyword
+          description: "License expiration date, as reported."
+        - name: name
+          type: keyword
+          description: "Ootbi event name, e.g. `UserLogInFailed`."
+        - name: network_adapter
+          type: keyword
+          description: "Network adapter (interface) name."
+        - name: new_value
+          type: keyword
+          description: "New value of a changed setting (cluster name, node name, threshold)."
+        - name: node_id
+          type: keyword
+          description: "UUID of the Ootbi node that logged the event (`NodeId` structured-data parameter)."
+        - name: operation
+          type: keyword
+          description: "Requested operation, e.g. `Shutdown` or `Reboot`."
+        - name: previous_value
+          type: keyword
+          description: "Previous value of a changed setting (cluster name, node name, threshold)."
+        - name: raid
+          type: group
+          fields:
+            - name: name
+              type: keyword
+              description: "RAID array name."
+            - name: progress_percent
+              type: float
+              description: "RAID rebuild or check progress in percent."
+            - name: time_left
+              type: keyword
+              description: "Estimated time left for the RAID operation, as reported."
+        - name: reason
+          type: keyword
+          description: "Reason reported by the appliance."
+        - name: s3
+          type: group
+          fields:
+            - name: access_key_id
+              type: keyword
+              description: "S3 access key ID."
+            - name: action
+              type: keyword
+              description: "S3 API action, e.g. `s3:PutObject`."
+            - name: bucket
+              type: keyword
+              description: "S3 bucket name."
+            - name: listen_address
+              type: keyword
+              description: "S3 engine listen address."
+            - name: module
+              type: keyword
+              description: "S3 engine module name (from `[Module name=..]`)."
+            - name: module_component
+              type: keyword
+              description: "S3 engine module component (`reader` or `writer`)."
+            - name: object_id
+              type: keyword
+              description: "S3 engine object ID, as rendered (`[Object bucket=.. name=..]`)."
+            - name: object_key
+              type: keyword
+              description: "S3 object key, from the resource ARN."
+            - name: object_size
+              type: long
+              description: "Object size from an `[Object ... size=..]` block."
+            - name: resource
+              type: keyword
+              description: "S3 resource ARN."
+        - name: sensor_name
+          type: keyword
+          description: "IPMI sensor name (power supply, fan)."
+        - name: service
+          type: group
+          fields:
+            - name: name
+              type: keyword
+              description: "Name of the appliance service whose state changed."
+            - name: previous_state
+              type: keyword
+              description: "Previous state of the appliance service."
+        - name: software_version
+          type: keyword
+          description: "Ootbi software version named in the message."
+        - name: state
+          type: keyword
+          description: "New state reported in the message, e.g. `enabled`."
+        - name: status
+          type: group
+          fields:
+            - name: category
+              type: keyword
+              description: "Error status category from an S3 engine `[Status ...]` block, e.g. `generic`."
+            - name: code
+              type: long
+              description: "Error status value from an S3 engine `[Status value=.. category=.. message=..]` block (errno for the `generic` category)."
+        - name: storage_pool
+          type: group
+          fields:
+            - name: detail
+              type: keyword
+              description: "S3 engine storage pool detail (mount point)."
+            - name: name
+              type: keyword
+              description: "S3 engine storage pool."
+        - name: syslog_server
+          type: keyword
+          description: "Syslog server, as `<host>:<port> <protocol>`."
+        - name: threshold_percent
+          type: long
+          description: "Free space threshold in percent."
+        - name: throttle
+          type: group
+          fields:
+            - name: silenced_for
+              type: keyword
+              description: "Duration for which identical S3 events are silenced, as reported."
+            - name: silenced_seconds
+              type: long
+              description: "Duration for which identical S3 events are silenced, in seconds."
+        - name: uptime
+          type: keyword
+          description: "System uptime, as reported."
+        - name: username
+          type: keyword
+          description: "`Username` structured-data parameter when it names a service account rather than an actor (honeypot events: `honeypot`)."

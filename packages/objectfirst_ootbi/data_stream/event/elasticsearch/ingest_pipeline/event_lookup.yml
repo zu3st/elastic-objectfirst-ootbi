@@ -1,0 +1,669 @@
+---
+description: >-
+  Object First Ootbi per event ID enrichment: ECS categorisation and the extraction of
+  values from the message text.
+processors:
+  - script:
+      tag: script_event_lookup
+      description: ECS categorisation by Ootbi event ID.
+      lang: painless
+      params:
+        events:
+          "1010": {"name": "ServiceUp", "action": "service-up", "kind": "event", "category": ["host", "process"], "type": ["change"]}
+          "1011": {"name": "ServiceUnknown", "action": "service-unknown", "kind": "event", "category": ["host", "process"], "type": ["change"]}
+          "1012": {"name": "ServiceDown", "action": "service-down", "kind": "event", "category": ["host", "process"], "type": ["change"]}
+          "1013": {"name": "ServiceTimeout", "action": "service-timeout", "kind": "event", "category": ["host", "process"], "type": ["change"]}
+          "1030": {"name": "RebuildStarted", "action": "rebuild-started", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1031": {"name": "RebuildInProgress", "action": "rebuild-in-progress", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1032": {"name": "RebuildFinished", "action": "rebuild-finished", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1033": {"name": "ArrayDegraded", "action": "array-degraded", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1034": {"name": "ArrayNotDegraded", "action": "array-not-degraded", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1035": {"name": "ArrayInactive", "action": "array-inactive", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1036": {"name": "ArrayActive", "action": "array-active", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1039": {"name": "ArrayMissing", "action": "array-missing", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1040": {"name": "ArrayPresent", "action": "array-present", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1041": {"name": "NewArrayDetected", "action": "new-array-detected", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1042": {"name": "DeviceFailed", "action": "device-failed", "kind": "event", "category": ["host"], "type": ["change"], "outcome": "failure"}
+          "1043": {"name": "DeviceRestored", "action": "device-restored", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1044": {"name": "DeviceMissing", "action": "device-missing", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1045": {"name": "DevicePresent", "action": "device-present", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1046": {"name": "SpareActive", "action": "spare-active", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1047": {"name": "SparesMissing", "action": "spares-missing", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1048": {"name": "SparesPresent", "action": "spares-present", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1049": {"name": "CheckStarted", "action": "check-started", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1050": {"name": "CheckInProgress", "action": "check-in-progress", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1051": {"name": "CheckFinished", "action": "check-finished", "kind": "event", "category": ["host"], "type": ["change"]}
+          "1060": {"name": "ReplaceRaidBattery", "action": "replace-raid-battery", "kind": "event", "category": ["host"], "type": ["info"]}
+          "1070": {"name": "CrashDumpDetected", "action": "crash-dump-detected", "kind": "event", "category": ["host"], "type": ["info"]}
+          "2001": {"name": "UpdateIpmiSettingsSuccess", "action": "update-ipmi-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2002": {"name": "UpdateIpmiSettingsFailure", "action": "update-ipmi-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2003": {"name": "UpdateIDracSettingsSuccess", "action": "update-i-drac-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2004": {"name": "UpdateIDracSettingsFailure", "action": "update-i-drac-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2005": {"name": "UpdateProxySettingsSuccess", "action": "update-proxy-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2006": {"name": "UpdateProxySettingsFailure", "action": "update-proxy-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2007": {"name": "PatchApplyFailed", "action": "patch-apply-failed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2010": {"name": "DeleteClusterAccessKeySuccess", "action": "delete-cluster-access-key-success", "kind": "event", "category": ["iam", "configuration"], "type": ["deletion"], "outcome": "success"}
+          "2011": {"name": "DeleteClusterAccessKeyFailure", "action": "delete-cluster-access-key-failure", "kind": "event", "category": ["iam", "configuration"], "type": ["deletion"], "outcome": "failure"}
+          "2020": {"name": "AddClusterNodeSuccess", "action": "add-cluster-node-success", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "success"}
+          "2021": {"name": "AddClusterNodeFailure", "action": "add-cluster-node-failure", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "failure"}
+          "2030": {"name": "CollectNodeLogsSuccess", "action": "collect-node-logs-success", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "success"}
+          "2031": {"name": "CollectNodeLogsFailure", "action": "collect-node-logs-failure", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "2040": {"name": "AddClusterAccessKeySuccess", "action": "add-cluster-access-key-success", "kind": "event", "category": ["iam", "configuration"], "type": ["creation"], "outcome": "success"}
+          "2041": {"name": "AddClusterAccessKeyFailure", "action": "add-cluster-access-key-failure", "kind": "event", "category": ["iam", "configuration"], "type": ["creation"], "outcome": "failure"}
+          "2050": {"name": "UpdateNetworkAdapterSettingsSuccess", "action": "update-network-adapter-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2051": {"name": "UpdateNetworkAdapterSettingsFailure", "action": "update-network-adapter-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2060": {"name": "UpdateClusterNameSuccess", "action": "update-cluster-name-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2061": {"name": "UpdateClusterNameFailure", "action": "update-cluster-name-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2062": {"name": "UpdateNodeNameSuccess", "action": "update-node-name-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2063": {"name": "UpdateNodeNameFailure", "action": "update-node-name-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2064": {"name": "HostnameNotMatch", "action": "hostname-not-match", "kind": "event", "category": ["configuration"], "type": ["change"]}
+          "2070": {"name": "UpdateClusterNetworkSettingsSuccess", "action": "update-cluster-network-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2071": {"name": "UpdateClusterNetworkSettingsFailure", "action": "update-cluster-network-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2080": {"name": "UpdateClusterDateTimeSettingsSuccess", "action": "update-cluster-date-time-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2081": {"name": "UpdateClusterDateTimeSettingsFailure", "action": "update-cluster-date-time-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2090": {"name": "UpdateClusterManagementPasswordSuccess", "action": "update-cluster-management-password-success", "kind": "event", "category": ["iam"], "type": ["user", "change"], "outcome": "success"}
+          "2091": {"name": "UpdateClusterManagementPasswordFailure", "action": "update-cluster-management-password-failure", "kind": "event", "category": ["iam"], "type": ["user", "change"], "outcome": "failure"}
+          "2100": {"name": "UpdateNodeSecuritySettingsSuccess", "action": "update-node-security-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2101": {"name": "UpdateNodeSecuritySettingsFailure", "action": "update-node-security-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2110": {"name": "UpdateSmtpNotificationSettingsSuccess", "action": "update-smtp-notification-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2111": {"name": "UpdateSmtpNotificationSettingsFailure", "action": "update-smtp-notification-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2120": {"name": "TestSmtpNotificationSettingsSuccess", "action": "test-smtp-notification-settings-success", "kind": "event", "category": ["configuration"], "type": ["info"], "outcome": "success"}
+          "2121": {"name": "TestSmtpNotificationSettingsFailure", "action": "test-smtp-notification-settings-failure", "kind": "event", "category": ["configuration"], "type": ["info"], "outcome": "failure"}
+          "2130": {"name": "UpdateClusterSecuritySettingsSuccess", "action": "update-cluster-security-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2131": {"name": "UpdateClusterSecuritySettingsFailure", "action": "update-cluster-security-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2140": {"name": "UpdateClusterConfigSuccess", "action": "update-cluster-config-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2141": {"name": "UpdateClusterConfigFailure", "action": "update-cluster-config-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2150": {"name": "GetClusterStorageInfoFailure", "action": "get-cluster-storage-info-failure", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "2151": {"name": "GetNodeStorageInfoFailure", "action": "get-node-storage-info-failure", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "2152": {"name": "GetPartnerNodeStorageInfoFailure", "action": "get-partner-node-storage-info-failure", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "2160": {"name": "GetNodeNetworkFailure", "action": "get-node-network-failure", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "2170": {"name": "GetPoolsFailure", "action": "get-pools-failure", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "2180": {"name": "RemoveNodeFromClusterSuccess", "action": "remove-node-from-cluster-success", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "success"}
+          "2181": {"name": "RemoveNodeFromClusterFailure", "action": "remove-node-from-cluster-failure", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "failure"}
+          "2190": {"name": "UpdateOnNodeRemovedSuccess", "action": "update-on-node-removed-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2191": {"name": "UpdateOnNodeRemovedFailure", "action": "update-on-node-removed-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2200": {"name": "ImportCertificateSuccess", "action": "import-certificate-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2201": {"name": "ImportCertificateFailure", "action": "import-certificate-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2210": {"name": "UpdatePartnerHttpsCertificateFailure", "action": "update-partner-https-certificate-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2211": {"name": "UpdatePartnerCertificatesFailure", "action": "update-partner-certificates-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2220": {"name": "UpdateHttpsCertSuccess", "action": "update-https-cert-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2221": {"name": "UpdateHttpsCertFailure", "action": "update-https-cert-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2230": {"name": "GenerateSelfSignedHttpsCertificateSuccess", "action": "generate-self-signed-https-certificate-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2231": {"name": "GenerateSelfSignedHttpsCertificateFailure", "action": "generate-self-signed-https-certificate-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2232": {"name": "GenerateClusterCertificatesSuccess", "action": "generate-cluster-certificates-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2233": {"name": "GenerateClusterCertificatesFailure", "action": "generate-cluster-certificates-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2240": {"name": "UpdateOnNodeAddedSuccess", "action": "update-on-node-added-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2241": {"name": "UpdateOnNodeAddedFailure", "action": "update-on-node-added-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2250": {"name": "CreateS3BucketSuccess", "action": "create-s3-bucket-success", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "success"}
+          "2251": {"name": "CreateS3BucketFailure", "action": "create-s3-bucket-failure", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "failure"}
+          "2260": {"name": "NewUpdateAvailable", "action": "new-update-available", "kind": "event", "category": ["package"], "type": ["info"]}
+          "2270": {"name": "UpdateStarted", "action": "update-started", "kind": "event", "category": ["package"], "type": ["installation", "start"]}
+          "2271": {"name": "UpdateClusterSuccess", "action": "update-cluster-success", "kind": "event", "category": ["package"], "type": ["installation"], "outcome": "success"}
+          "2273": {"name": "UpdateClusterFailure", "action": "update-cluster-failure", "kind": "event", "category": ["package"], "type": ["installation"], "outcome": "failure"}
+          "2290": {"name": "DeleteS3BucketSuccess", "action": "delete-s3-bucket-success", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "success"}
+          "2291": {"name": "DeleteS3BucketFailure", "action": "delete-s3-bucket-failure", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "failure"}
+          "2300": {"name": "CapacityInfoAvailableAgain", "action": "capacity-info-available-again", "kind": "event", "category": ["host"], "type": ["info"]}
+          "2320": {"name": "HeartbeatSystemUptime", "action": "heartbeat-system-uptime", "kind": "event", "category": ["host"], "type": ["info"]}
+          "2321": {"name": "S3NotRespondingRestart", "action": "s3-not-responding-restart", "kind": "event", "category": ["configuration"], "type": ["change"]}
+          "2330": {"name": "IPBanned", "action": "ip-banned", "kind": "event", "category": ["authentication", "network"], "type": ["info", "denied"]}
+          "2331": {"name": "UserBanned", "action": "user-banned", "kind": "event", "category": ["authentication", "iam"], "type": ["info", "user"]}
+          "2332": {"name": "UserLoggedIn", "action": "user-logged-in", "kind": "event", "category": ["authentication", "session"], "type": ["start"], "outcome": "success"}
+          "2333": {"name": "UserLoggedOut", "action": "user-logged-out", "kind": "event", "category": ["authentication", "session"], "type": ["end"], "outcome": "success"}
+          "2334": {"name": "UserLogInFailed", "action": "user-log-in-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2335": {"name": "UserMfaFailed", "action": "user-mfa-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2336": {"name": "CreateUserAuthFailed", "action": "create-user-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2337": {"name": "DeleteUserAuthFailed", "action": "delete-user-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2338": {"name": "EditUserAuthFailed", "action": "edit-user-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2339": {"name": "GenerateEmergencyCodesAuthFailed", "action": "generate-emergency-codes-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2340": {"name": "ResetClusterManagementPasswordSuccess", "action": "reset-cluster-management-password-success", "kind": "event", "category": ["iam"], "type": ["user", "change"], "outcome": "success"}
+          "2341": {"name": "ResetClusterManagementPasswordOnNodeFailure", "action": "reset-cluster-management-password-on-node-failure", "kind": "event", "category": ["iam"], "type": ["user", "change"], "outcome": "failure"}
+          "2342": {"name": "ResetClusterManagementPasswordOnNodesFailure", "action": "reset-cluster-management-password-on-nodes-failure", "kind": "event", "category": ["iam"], "type": ["user", "change"], "outcome": "failure"}
+          "2343": {"name": "SetNodePowerStateAuthFailed", "action": "set-node-power-state-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2344": {"name": "SetClusterPowerStateAuthFailed", "action": "set-cluster-power-state-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2345": {"name": "SetTelemetryStatusAuthFailed", "action": "set-telemetry-status-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2346": {"name": "SetSSHStateAuthFailed", "action": "set-ssh-state-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2347": {"name": "ChangeUserPasswordAuthFailed", "action": "change-user-password-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2348": {"name": "DisableMFAAuthFailed", "action": "disable-mfa-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2349": {"name": "DisableHoneypotAuthFailed", "action": "disable-honeypot-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2350": {"name": "UserCreated", "action": "user-created", "kind": "event", "category": ["iam"], "type": ["user", "creation"], "outcome": "success"}
+          "2351": {"name": "CreateUserFailed", "action": "create-user-failed", "kind": "event", "category": ["iam"], "type": ["user", "creation"], "outcome": "failure"}
+          "2352": {"name": "UserDeleted", "action": "user-deleted", "kind": "event", "category": ["iam"], "type": ["user", "deletion"], "outcome": "success"}
+          "2353": {"name": "DeleteUserFailed", "action": "delete-user-failed", "kind": "event", "category": ["iam"], "type": ["user", "deletion"], "outcome": "failure"}
+          "2354": {"name": "StopHoneypotAuthFailed", "action": "stop-honeypot-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2355": {"name": "SetWhitelistAuthFailed", "action": "set-whitelist-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2400": {"name": "IncorrectShutdownDetected", "action": "incorrect-shutdown-detected", "kind": "event", "category": ["host"], "type": ["end"]}
+          "2401": {"name": "LowFreeSpaceSystemForTelemetry", "action": "low-free-space-system-for-telemetry", "kind": "event", "category": ["configuration"], "type": ["change"]}
+          "2410": {"name": "ClusterWhitelistSettingsChanged", "action": "cluster-whitelist-settings-changed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2411": {"name": "ClusterWhitelistSettingsChangeFailed", "action": "cluster-whitelist-settings-change-failed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2412": {"name": "ClusterWhitelistReset", "action": "cluster-whitelist-reset", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2413": {"name": "ClusterWhitelistResetFailed", "action": "cluster-whitelist-reset-failed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2421": {"name": "EmailSendingFailed", "action": "email-sending-failed", "kind": "event", "category": ["email"], "type": ["info"], "outcome": "failure"}
+          "2422": {"name": "SyslogSendingFailed", "action": "syslog-sending-failed", "kind": "event", "category": ["network"], "type": ["connection"], "outcome": "failure"}
+          "2423": {"name": "SmtpNotificationsFailed", "action": "smtp-notifications-failed", "kind": "event", "category": ["email"], "type": ["info"], "outcome": "failure"}
+          "2430": {"name": "ImportTrustedNtsCertificateSuccess", "action": "import-trusted-nts-certificate-success", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "success"}
+          "2431": {"name": "ImportTrustedNtsCertificateFailed", "action": "import-trusted-nts-certificate-failed", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "failure"}
+          "2432": {"name": "DeleteTrustedNtsCertificateSuccess", "action": "delete-trusted-nts-certificate-success", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "success"}
+          "2433": {"name": "DeleteTrustedNtsCertificateFailed", "action": "delete-trusted-nts-certificate-failed", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "failure"}
+          "2440": {"name": "NormalRebootThresholdExceeded", "action": "normal-reboot-threshold-exceeded", "kind": "event", "category": ["configuration"], "type": ["change"]}
+          "2441": {"name": "HardRebootThresholdExceeded", "action": "hard-reboot-threshold-exceeded", "kind": "event", "category": ["configuration"], "type": ["change"]}
+          "2442": {"name": "NodeRebooted", "action": "node-rebooted", "kind": "event", "category": ["host"], "type": ["start"]}
+          "2443": {"name": "NodeRebootInitiated", "action": "node-reboot-initiated", "kind": "event", "category": ["host"], "type": ["end"]}
+          "2444": {"name": "NodeShutdownInitiated", "action": "node-shutdown-initiated", "kind": "event", "category": ["host"], "type": ["end"]}
+          "2445": {"name": "TelemetryStateChanged", "action": "telemetry-state-changed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2446": {"name": "AddAccessKeyAuthFailed", "action": "add-access-key-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2447": {"name": "DeleteAccessKeyAuthFailed", "action": "delete-access-key-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2448": {"name": "SetIPMISettingsAuthFailed", "action": "set-ipmi-settings-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2449": {"name": "FreeSpaceThresholdChanged", "action": "free-space-threshold-changed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2450": {"name": "NodeEnteredMaintenanceState", "action": "node-entered-maintenance-state", "kind": "event", "category": ["host"], "type": ["change"]}
+          "2451": {"name": "NodeExitedMaintenanceState", "action": "node-exited-maintenance-state", "kind": "event", "category": ["host"], "type": ["change"]}
+          "2452": {"name": "HoneypotSettingsChanged", "action": "honeypot-settings-changed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2453": {"name": "SetIDracSettingsAuthFailed", "action": "set-i-drac-settings-auth-failed", "kind": "event", "category": ["authentication"], "type": ["start"], "outcome": "failure"}
+          "2460": {"name": "UpdateSnmpNotificationSettingsSuccess", "action": "update-snmp-notification-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2461": {"name": "UpdateSnmpNotificationSettingsFailure", "action": "update-snmp-notification-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2462": {"name": "TestSnmpNotificationSettingsSuccess", "action": "test-snmp-notification-settings-success", "kind": "event", "category": ["configuration"], "type": ["info"], "outcome": "success"}
+          "2463": {"name": "TestSnmpNotificationSettingsFailure", "action": "test-snmp-notification-settings-failure", "kind": "event", "category": ["configuration"], "type": ["info"], "outcome": "failure"}
+          "2470": {"name": "UpdateSnmpMetricsSettingsSuccess", "action": "update-snmp-metrics-settings-success", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2471": {"name": "UpdateSnmpMetricsSettingsFailure", "action": "update-snmp-metrics-settings-failure", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "failure"}
+          "2472": {"name": "SyslogNotificationSettingsChanged", "action": "syslog-notification-settings-changed", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "2501": {"name": "NodeOffline", "action": "node-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NodeOffline", "alert_state": "active"}
+          "2502": {"name": "MgmtServiceOffline", "action": "mgmt-service-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "MgmtServiceOffline", "alert_state": "active"}
+          "2503": {"name": "S3ServiceOffline", "action": "s3-service-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3ServiceOffline", "alert_state": "active"}
+          "2504": {"name": "MetricsStoreOffline", "action": "metrics-store-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "MetricsStoreOffline", "alert_state": "active"}
+          "2505": {"name": "DataBalancerOffline", "action": "data-balancer-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "DataBalancerOffline", "alert_state": "active"}
+          "2506": {"name": "TelegrafOffline", "action": "telegraf-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "TelegrafOffline", "alert_state": "active"}
+          "2507": {"name": "InfluxDBOffline", "action": "influx-db-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "InfluxDBOffline", "alert_state": "active"}
+          "2508": {"name": "StoragePoolIOFailure", "action": "storage-pool-io-failure", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "StoragePoolIOFailure", "alert_state": "active"}
+          "2509": {"name": "RaidArrayFailure", "action": "raid-array-failure", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "RaidArrayFailure", "alert_state": "active"}
+          "2510": {"name": "LowFreeSpace", "action": "low-free-space", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LowFreeSpace", "alert_state": "active"}
+          "2511": {"name": "VeryLowFreeSpace", "action": "very-low-free-space", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeryLowFreeSpace", "alert_state": "active"}
+          "2512": {"name": "NoSpareDrivesLeft", "action": "no-spare-drives-left", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NoSpareDrivesLeft", "alert_state": "active"}
+          "2513": {"name": "RaidRebuildInProgress", "action": "raid-rebuild-in-progress", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "RaidRebuildInProgress", "alert_state": "active"}
+          "2514": {"name": "DiskFailure", "action": "disk-failure", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "DiskFailure", "alert_state": "active"}
+          "2515": {"name": "DiskSmartWarn", "action": "disk-smart-warn", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "DiskSmartWarn", "alert_state": "active"}
+          "2516": {"name": "NicCableUnplugged", "action": "nic-cable-unplugged", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NicCableUnplugged", "alert_state": "active"}
+          "2517": {"name": "NicDown", "action": "nic-down", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NicDown", "alert_state": "active"}
+          "2518": {"name": "HttpsCertAlmostExpired", "action": "https-cert-almost-expired", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "HttpsCertAlmostExpired", "alert_state": "active"}
+          "2519": {"name": "KeepAlivedOffline", "action": "keep-alived-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "KeepAlivedOffline", "alert_state": "active"}
+          "2520": {"name": "CacheStatusError", "action": "cache-status-error", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheStatusError", "alert_state": "active"}
+          "2521": {"name": "CacheStatusNotReceived", "action": "cache-status-not-received", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheStatusNotReceived", "alert_state": "active"}
+          "2522": {"name": "VeeamUpdaterOffline", "action": "veeam-updater-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeeamUpdaterOffline", "alert_state": "active"}
+          "2523": {"name": "VeeamUpdaterNotResponding", "action": "veeam-updater-not-responding", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeeamUpdaterNotResponding", "alert_state": "active"}
+          "2524": {"name": "NginxOffline", "action": "nginx-offline", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NginxOffline", "alert_state": "active"}
+          "2525": {"name": "SpaceImbalance", "action": "space-imbalance", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "SpaceImbalance", "alert_state": "active"}
+          "2526": {"name": "S3Recalculation", "action": "s3-recalculation", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3Recalculation", "alert_state": "active"}
+          "2527": {"name": "S3Unavailable", "action": "s3-unavailable", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3Unavailable", "alert_state": "active"}
+          "2528": {"name": "RaidReadOnly", "action": "raid-read-only", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "RaidReadOnly", "alert_state": "active"}
+          "2529": {"name": "StoragePoolNotMounted", "action": "storage-pool-not-mounted", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "StoragePoolNotMounted", "alert_state": "active"}
+          "2530": {"name": "DiskSwapped", "action": "disk-swapped", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "DiskSwapped", "alert_state": "active"}
+          "2531": {"name": "ServiceVersionDiscrepancy", "action": "service-version-discrepancy", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "ServiceVersionDiscrepancy", "alert_state": "active"}
+          "2532": {"name": "LowFreeSpaceSystem", "action": "low-free-space-system", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LowFreeSpaceSystem", "alert_state": "active"}
+          "2533": {"name": "VeryLowFreeSpaceSystem", "action": "very-low-free-space-system", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeryLowFreeSpaceSystem", "alert_state": "active"}
+          "2534": {"name": "CacheStatusInitializing", "action": "cache-status-initializing", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheStatusInitializing", "alert_state": "active"}
+          "2535": {"name": "S3ServiceNotResponding", "action": "s3-service-not-responding", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3ServiceNotResponding", "alert_state": "active"}
+          "2536": {"name": "UpdateAvailable", "action": "update-available", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "UpdateAvailable", "alert_state": "active"}
+          "2537": {"name": "VersionOutdated", "action": "version-outdated", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VersionOutdated", "alert_state": "active"}
+          "2538": {"name": "PowerSupplyUnitDown", "action": "power-supply-unit-down", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "PowerSupplyUnitDown", "alert_state": "active"}
+          "2539": {"name": "ExpectedFansDown", "action": "expected-fans-down", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "ExpectedFansDown", "alert_state": "active"}
+          "2540": {"name": "FanDown", "action": "fan-down", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "FanDown", "alert_state": "active"}
+          "2541": {"name": "TimeNotSynced", "action": "time-not-synced", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "TimeNotSynced", "alert_state": "active"}
+          "2542": {"name": "LicenseAlmostExpired", "action": "license-almost-expired", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LicenseAlmostExpired", "alert_state": "active"}
+          "2543": {"name": "LicenseExpired", "action": "license-expired", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LicenseExpired", "alert_state": "active"}
+          "2544": {"name": "LicenseReactivationPending", "action": "license-reactivation-pending", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LicenseReactivationPending", "alert_state": "active"}
+          "2545": {"name": "LicenseInvalid", "action": "license-invalid", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LicenseInvalid", "alert_state": "active"}
+          "2546": {"name": "NoIPMISensorInformation", "action": "no-ipmi-sensor-information", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NoIPMISensorInformation", "alert_state": "active"}
+          "2547": {"name": "NoPowerSupplyInformation", "action": "no-power-supply-information", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NoPowerSupplyInformation", "alert_state": "active"}
+          "2548": {"name": "SystemRaidDegraded", "action": "system-raid-degraded", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "SystemRaidDegraded", "alert_state": "active"}
+          "2549": {"name": "LicenseAlmostExpiredLessThanDay", "action": "license-almost-expired-less-than-day", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LicenseAlmostExpiredLessThanDay", "alert_state": "active"}
+          "2550": {"name": "OSKernelVersionDiscrepancy", "action": "os-kernel-version-discrepancy", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "OSKernelVersionDiscrepancy", "alert_state": "active"}
+          "2551": {"name": "CacheMountPointMissing", "action": "cache-mount-point-missing", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheMountPointMissing", "alert_state": "active"}
+          "2601": {"name": "NodeOnline", "action": "node-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NodeOffline", "alert_state": "reset"}
+          "2602": {"name": "MgmtServiceOnline", "action": "mgmt-service-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "MgmtServiceOffline", "alert_state": "reset"}
+          "2603": {"name": "S3ServiceOnline", "action": "s3-service-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3ServiceOffline", "alert_state": "reset"}
+          "2604": {"name": "MetricsStoreOnline", "action": "metrics-store-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "MetricsStoreOffline", "alert_state": "reset"}
+          "2605": {"name": "DataBalancerOnline", "action": "data-balancer-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "DataBalancerOffline", "alert_state": "reset"}
+          "2606": {"name": "TelegrafOnline", "action": "telegraf-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "TelegrafOffline", "alert_state": "reset"}
+          "2607": {"name": "InfluxDBOnline", "action": "influx-db-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "InfluxDBOffline", "alert_state": "reset"}
+          "2608": {"name": "StoragePoolIOFailureReset", "action": "storage-pool-io-failure-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "StoragePoolIOFailure", "alert_state": "reset"}
+          "2609": {"name": "RaidArrayFailureReset", "action": "raid-array-failure-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "RaidArrayFailure", "alert_state": "reset"}
+          "2610": {"name": "LowFreeSpaceReset", "action": "low-free-space-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LowFreeSpace", "alert_state": "reset"}
+          "2611": {"name": "VeryLowFreeSpaceReset", "action": "very-low-free-space-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeryLowFreeSpace", "alert_state": "reset"}
+          "2612": {"name": "NoSpareDrivesLeftReset", "action": "no-spare-drives-left-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NoSpareDrivesLeft", "alert_state": "reset"}
+          "2613": {"name": "RaidRebuildInProgressReset", "action": "raid-rebuild-in-progress-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "RaidRebuildInProgress", "alert_state": "reset"}
+          "2616": {"name": "NicCablePlugged", "action": "nic-cable-plugged", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NicCableUnplugged", "alert_state": "reset"}
+          "2617": {"name": "NicUp", "action": "nic-up", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NicDown", "alert_state": "reset"}
+          "2619": {"name": "KeepAlivedOnline", "action": "keep-alived-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "KeepAlivedOffline", "alert_state": "reset"}
+          "2620": {"name": "CacheStatusErrorReset", "action": "cache-status-error-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheStatusError", "alert_state": "reset"}
+          "2621": {"name": "CacheStatusReceived", "action": "cache-status-received", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheStatusNotReceived", "alert_state": "reset"}
+          "2622": {"name": "VeeamUpdaterOnline", "action": "veeam-updater-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeeamUpdaterOffline", "alert_state": "reset"}
+          "2623": {"name": "VeeamUpdaterResponding", "action": "veeam-updater-responding", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeeamUpdaterNotResponding", "alert_state": "reset"}
+          "2624": {"name": "NginxOnline", "action": "nginx-online", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NginxOffline", "alert_state": "reset"}
+          "2625": {"name": "SpaceImbalanceReset", "action": "space-imbalance-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "SpaceImbalance", "alert_state": "reset"}
+          "2626": {"name": "S3RecalculationCompleted", "action": "s3-recalculation-completed", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3Recalculation", "alert_state": "reset"}
+          "2627": {"name": "S3CapacityInfoAvailable", "action": "s3-capacity-info-available", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3Unavailable", "alert_state": "reset"}
+          "2628": {"name": "RaidReadOnlyReset", "action": "raid-read-only-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "RaidReadOnly", "alert_state": "reset"}
+          "2629": {"name": "StoragePoolMounted", "action": "storage-pool-mounted", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "StoragePoolNotMounted", "alert_state": "reset"}
+          "2632": {"name": "LowFreeSpaceSystemReset", "action": "low-free-space-system-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "LowFreeSpaceSystem", "alert_state": "reset"}
+          "2633": {"name": "VeryLowFreeSpaceSystemReset", "action": "very-low-free-space-system-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "VeryLowFreeSpaceSystem", "alert_state": "reset"}
+          "2634": {"name": "CacheStatusInitializingReset", "action": "cache-status-initializing-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheStatusInitializing", "alert_state": "reset"}
+          "2635": {"name": "S3ServiceNotRespondingReset", "action": "s3-service-not-responding-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "S3ServiceNotResponding", "alert_state": "reset"}
+          "2638": {"name": "PowerSupplyUnitDownReset", "action": "power-supply-unit-down-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "PowerSupplyUnitDown", "alert_state": "reset"}
+          "2639": {"name": "ExpectedFanDownReset", "action": "expected-fan-down-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "ExpectedFansDown", "alert_state": "reset"}
+          "2641": {"name": "TimeNotSyncedReset", "action": "time-not-synced-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "TimeNotSynced", "alert_state": "reset"}
+          "2646": {"name": "NoIPMISensorInformationReset", "action": "no-ipmi-sensor-information-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NoIPMISensorInformation", "alert_state": "reset"}
+          "2647": {"name": "NoPowerSupplyInformationReset", "action": "no-power-supply-information-reset", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "NoPowerSupplyInformation", "alert_state": "reset"}
+          "2651": {"name": "CacheMountPointMounted", "action": "cache-mount-point-mounted", "kind": "event", "category": ["host"], "type": ["info"], "alert_id": "CacheMountPointMissing", "alert_state": "reset"}
+          "5000": {"name": "S3ServerStarting", "action": "s3-server-starting", "kind": "event", "category": ["process"], "type": ["start"]}
+          "5001": {"name": "S3ServerStarted", "action": "s3-server-started", "kind": "event", "category": ["process"], "type": ["start"]}
+          "5002": {"name": "S3ServerInitFailed", "action": "s3-server-init-failed", "kind": "event", "category": ["process"], "type": ["start"], "outcome": "failure"}
+          "5003": {"name": "S3ServerStopping", "action": "s3-server-stopping", "kind": "event", "category": ["process"], "type": ["end"]}
+          "5004": {"name": "S3ServerStopped", "action": "s3-server-stopped", "kind": "event", "category": ["process"], "type": ["end"]}
+          "5005": {"name": "S3ServerTermFailed", "action": "s3-server-term-failed", "kind": "event", "category": ["process"], "type": ["end"], "outcome": "failure"}
+          "5006": {"name": "S3ServerCrash", "action": "s3-server-crash", "kind": "event", "category": ["process"], "type": ["end"], "outcome": "failure"}
+          "5200": {"name": "S3ModuleInitStart", "action": "s3-module-init-start", "kind": "event", "category": ["process"], "type": ["start"]}
+          "5201": {"name": "S3ModuleInitFailed", "action": "s3-module-init-failed", "kind": "event", "category": ["process"], "type": ["start"], "outcome": "failure"}
+          "5202": {"name": "S3ModuleInitFinish", "action": "s3-module-init-finish", "kind": "event", "category": ["process"], "type": ["start"]}
+          "5203": {"name": "S3ModuleTermStart", "action": "s3-module-term-start", "kind": "event", "category": ["process"], "type": ["end"]}
+          "5204": {"name": "S3ModuleTermFailed", "action": "s3-module-term-failed", "kind": "event", "category": ["process"], "type": ["end"], "outcome": "failure"}
+          "5205": {"name": "S3ModuleTermFinish", "action": "s3-module-term-finish", "kind": "event", "category": ["process"], "type": ["end"]}
+          "5400": {"name": "StoragePoolInitialized", "action": "storage-pool-initialized", "kind": "event", "category": ["host"], "type": ["info"]}
+          "5401": {"name": "StoragePoolOperationFailed", "action": "storage-pool-operation-failed", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "5600": {"name": "CacheStorageInitialized", "action": "cache-storage-initialized", "kind": "event", "category": ["host"], "type": ["info"]}
+          "5601": {"name": "CacheStorageMarkedFailed", "action": "cache-storage-marked-failed", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "5602": {"name": "CacheStorageFailure", "action": "cache-storage-failure", "kind": "event", "category": ["host"], "type": ["info"], "outcome": "failure"}
+          "5603": {"name": "CacheFillingUp", "action": "cache-filling-up", "kind": "event", "category": ["host"], "type": ["info"]}
+          "5604": {"name": "CacheBackAtFullSpeed", "action": "cache-back-at-full-speed", "kind": "event", "category": ["host"], "type": ["info"]}
+          "5605": {"name": "CacheIndexingStarted", "action": "cache-indexing-started", "kind": "event", "category": ["host"], "type": ["info"]}
+          "5606": {"name": "CacheIndexingFinished", "action": "cache-indexing-finished", "kind": "event", "category": ["host"], "type": ["info"]}
+          "5800": {"name": "S3Listening", "action": "s3-listening", "kind": "event", "category": ["network"], "type": ["start"]}
+          "5801": {"name": "S3ListenFailed", "action": "s3-listen-failed", "kind": "event", "category": ["network"], "type": ["start"], "outcome": "failure"}
+          "5802": {"name": "S3StoppedListening", "action": "s3-stopped-listening", "kind": "event", "category": ["network"], "type": ["end"]}
+          "6000": {"name": "UploadSessionFailed", "action": "upload-session-failed", "kind": "event", "category": ["web"], "type": ["error"], "outcome": "failure"}
+          "6200": {"name": "PmSingleNode", "action": "pm-single-node", "kind": "event", "category": ["configuration"], "type": ["info"]}
+          "6201": {"name": "PmMultiNode", "action": "pm-multi-node", "kind": "event", "category": ["configuration"], "type": ["info"]}
+          "6202": {"name": "BucketCreateFailed", "action": "bucket-create-failed", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "failure"}
+          "6203": {"name": "BucketCreated", "action": "bucket-created", "kind": "event", "category": ["configuration"], "type": ["creation"], "outcome": "success"}
+          "6204": {"name": "BucketRemoveFailed", "action": "bucket-remove-failed", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "failure"}
+          "6205": {"name": "BucketRemoved", "action": "bucket-removed", "kind": "event", "category": ["configuration"], "type": ["deletion"], "outcome": "success"}
+          "6206": {"name": "UnknownVbrSePattern", "action": "unknown-vbr-se-pattern", "kind": "event", "category": ["host"], "type": ["info"]}
+          "6207": {"name": "SmartEntityUnconfirmedState", "action": "smart-entity-unconfirmed-state", "kind": "event", "category": ["host"], "type": ["info"]}
+          "6600": {"name": "S3InvalidAccessKey", "action": "s3-invalid-access-key", "kind": "event", "category": ["authentication", "web"], "type": ["start", "access"], "outcome": "failure"}
+          "6601": {"name": "S3AccessDenied", "action": "s3-access-denied", "kind": "event", "category": ["web", "iam"], "type": ["access"], "outcome": "failure"}
+          "6602": {"name": "S3SignatureMismatch", "action": "s3-signature-mismatch", "kind": "event", "category": ["authentication", "web"], "type": ["start", "access"], "outcome": "failure"}
+          "6603": {"name": "S3RequestTimeTooSkewed", "action": "s3-request-time-too-skewed", "kind": "event", "category": ["authentication", "web"], "type": ["start", "access"], "outcome": "failure"}
+          "6604": {"name": "S3AccessKeyCreateFailed", "action": "s3-access-key-create-failed", "kind": "event", "category": ["iam", "configuration"], "type": ["creation"], "outcome": "failure"}
+          "6605": {"name": "S3AccessKeyCreated", "action": "s3-access-key-created", "kind": "event", "category": ["iam", "configuration"], "type": ["creation"], "outcome": "success"}
+          "6606": {"name": "S3AccessKeyRemoveFailed", "action": "s3-access-key-remove-failed", "kind": "event", "category": ["iam", "configuration"], "type": ["deletion"], "outcome": "failure"}
+          "6607": {"name": "S3AccessKeyRemoved", "action": "s3-access-key-removed", "kind": "event", "category": ["iam", "configuration"], "type": ["deletion"], "outcome": "success"}
+          "6800": {"name": "LicenseActivated", "action": "license-activated", "kind": "event", "category": ["configuration"], "type": ["change"], "outcome": "success"}
+          "6999": {"name": "HoneypotTestEvent", "action": "honeypot-test-event", "kind": "event", "category": ["intrusion_detection"], "type": ["info"]}
+          "7001": {"name": "HoneypotServiceStarted", "action": "honeypot-service-started", "kind": "event", "category": ["intrusion_detection", "process"], "type": ["start"], "outcome": "success"}
+          "7002": {"name": "HoneypotServiceNotEnabled", "action": "honeypot-service-not-enabled", "kind": "event", "category": ["intrusion_detection", "process"], "type": ["start"], "outcome": "failure"}
+          "7004": {"name": "HoneypotServiceStopped", "action": "honeypot-service-stopped", "kind": "event", "category": ["intrusion_detection", "process"], "type": ["end"]}
+          "7006": {"name": "HoneypotStoppedUnexpectedly", "action": "honeypot-stopped-unexpectedly", "kind": "event", "category": ["intrusion_detection", "process"], "type": ["end"], "outcome": "failure"}
+          "7007": {"name": "HoneypotServiceFailed", "action": "honeypot-service-failed", "kind": "event", "category": ["intrusion_detection", "process"], "type": ["end"], "outcome": "failure"}
+          "7030": {"name": "HoneypotSynScan", "action": "honeypot-syn-scan", "kind": "alert", "category": ["intrusion_detection", "network"], "type": ["info", "connection"], "rule": "HoneypotSynScan", "threat": ["TA0007", "Discovery", "T1046", "Network Service Discovery"]}
+          "7031": {"name": "HoneypotDataReceived", "action": "honeypot-data-received", "kind": "alert", "category": ["intrusion_detection", "network"], "type": ["info", "connection"], "rule": "HoneypotDataReceived", "threat": ["TA0007", "Discovery", "T1046", "Network Service Discovery"]}
+          "7032": {"name": "HoneypotVeeamConsole", "action": "honeypot-veeam-console", "kind": "alert", "category": ["intrusion_detection", "network"], "type": ["info", "connection"], "rule": "HoneypotVeeamConsole", "threat": ["TA0008", "Lateral Movement", "T1021", "Remote Services"]}
+          "7033": {"name": "HoneypotCumulativeActivity", "action": "honeypot-cumulative-activity", "kind": "alert", "category": ["intrusion_detection"], "type": ["info"], "rule": "HoneypotCumulativeActivity"}
+          "7040": {"name": "HoneypotCredentialsExtraction", "action": "honeypot-credentials-extraction", "kind": "alert", "category": ["intrusion_detection", "database"], "type": ["info", "access"], "rule": "HoneypotCredentialsExtraction", "threat": ["TA0006", "Credential Access", "T1555", "Credentials from Password Stores"]}
+          "7041": {"name": "HoneypotAuthAttempt", "action": "honeypot-auth-attempt", "kind": "alert", "category": ["intrusion_detection", "authentication"], "type": ["info", "start"], "rule": "HoneypotAuthAttempt", "threat": ["TA0006", "Credential Access", "T1110", "Brute Force"]}
+          "7099": {"name": "HoneypotOther", "action": "honeypot-other", "kind": "alert", "category": ["intrusion_detection"], "type": ["info"], "rule": "HoneypotOther"}
+          "8010": {"name": "TelemetryServiceStarting", "action": "telemetry-service-starting", "kind": "event", "category": ["process"], "type": ["start"]}
+          "8011": {"name": "TelemetryServiceStopping", "action": "telemetry-service-stopping", "kind": "event", "category": ["process"], "type": ["end"]}
+      source: |
+        Map ensure(Map m, String k) {
+          def v = m[k];
+          if (!(v instanceof Map)) { v = new HashMap(); m[k] = v; }
+          return v;
+        }
+        String code = ctx.event?.code;
+        def e = params.events[code];
+        if (e == null) {
+          if (ctx.tags == null) { ctx.tags = new ArrayList(); }
+          if (!ctx.tags.contains('objectfirst_ootbi_unknown_event_id')) { ctx.tags.add('objectfirst_ootbi_unknown_event_id'); }
+          return;
+        }
+        Map ev = ensure(ctx, 'event');
+        ev.action = e.action;
+        ev.kind = e.kind;
+        ev.category = new ArrayList(e.category);
+        ev.type = new ArrayList(e.type);
+        if (e.outcome != null) { ev.outcome = e.outcome; }
+        Map o = ensure(ensure(ctx, 'objectfirst_ootbi'), 'event');
+        o.name = e.name;
+        if (e.alert_id != null) { o.alert = ['id': e.alert_id, 'state': e.alert_state]; }
+        if (e.rule != null) {
+          ctx.rule = ['name': e.rule, 'ruleset': 'Ootbi Honeypot', 'category': 'Honeypot'];
+        }
+        if (e.threat != null) {
+          ctx.threat = ['framework': 'MITRE ATT&CK',
+                        'tactic': ['id': [e.threat[0]], 'name': [e.threat[1]]],
+                        'technique': ['id': [e.threat[2]], 'name': [e.threat[3]]]];
+        }
+  - script:
+      tag: script_message_arguments
+      description: Extract message arguments by splitting the message on the template literals.
+      lang: painless
+      params:
+        templates:
+          "1010": {"l": ["State of the service \"", "\" has changed from \"", "\" to \"Up\"."], "f": ["objectfirst_ootbi.event.service.name", "objectfirst_ootbi.event.service.previous_state"]}
+          "1011": {"l": ["State of the service \"", "\" has changed from \"", "\" to \"Unknown\"."], "f": ["objectfirst_ootbi.event.service.name", "objectfirst_ootbi.event.service.previous_state"]}
+          "1012": {"l": ["State of the service \"", "\" has changed from \"", "\" to \"Down\"."], "f": ["objectfirst_ootbi.event.service.name", "objectfirst_ootbi.event.service.previous_state"]}
+          "1013": {"l": ["Unable to get the state of the service \"", "\"."], "f": ["objectfirst_ootbi.event.service.name"]}
+          "1030": {"l": ["The RAID array \"", "\" has started to recover. Progress: ", "%. Time left: ", "."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.raid.progress_percent", "objectfirst_ootbi.event.raid.time_left"]}
+          "1031": {"l": ["The RAID array \"", "\" is recovering. Progress: ", "%. Time left: ", "."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.raid.progress_percent", "objectfirst_ootbi.event.raid.time_left"]}
+          "1032": {"l": ["The RAID array \"", "\" has recovered."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1033": {"l": ["The RAID array \"", "\" is degraded."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1034": {"l": ["The RAID array \"", "\" is no longer degraded."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1035": {"l": ["The RAID array \"", "\" is active."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1036": {"l": ["The RAID array \"", "\" is inactive."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1039": {"l": ["The RAID array \"", "\" is missing."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1040": {"l": ["The RAID array \"", "\" is present."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1041": {"l": ["The unregistered RAID array \"", "\" has been detected."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1042": {"l": ["The drive \"", "\" in the RAID array \"", "\" has failed."], "f": ["objectfirst_ootbi.event.disk.name", "objectfirst_ootbi.event.raid.name"]}
+          "1043": {"l": ["The drive \"", "\" in the RAID array \"", "\" has restored."], "f": ["objectfirst_ootbi.event.disk.name", "objectfirst_ootbi.event.raid.name"]}
+          "1044": {"l": ["The drive \"", "\" in the RAID array \"", "\" is missing."], "f": ["objectfirst_ootbi.event.disk.name", "objectfirst_ootbi.event.raid.name"]}
+          "1045": {"l": ["The drive in the RAID array \"", "\" is present."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1046": {"l": ["The spare drive in the RAID array \"", "\" is activated and has replaced the failed drive."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1047": {"l": ["The spare drive in the RAID array \"", "\" is missing."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1048": {"l": ["The spare drive in the RAID array \"", "\" is present."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "1049": {"l": ["The RAID array \"", "\" has started an integrity check. Progress: ", "%. Time left: ", "."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.raid.progress_percent", "objectfirst_ootbi.event.raid.time_left"]}
+          "1050": {"l": ["The RAID array \"", "\" is checking integrity. Progress: ", "%. Time left: ", "."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.raid.progress_percent", "objectfirst_ootbi.event.raid.time_left"]}
+          "1051": {"l": ["The RAID array \"", "\" integrity check has stopped."], "f": ["objectfirst_ootbi.event.raid.name"]}
+          "2002": {"l": ["Unable to change the IPMI settings. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2004": {"l": ["Unable to change the iDRAC settings. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2006": {"l": ["Unable to change the proxy settings. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2010": {"l": ["S3 Access Key \"", "\" has been successfully deleted."], "f": ["objectfirst_ootbi.event.s3.access_key_id"]}
+          "2011": {"l": ["Unable to delete S3 Access Key \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.error_details"]}
+          "2020": {"l": ["The new node \"", "\" has been successfully added to the cluster."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2021": {"l": ["Unable to add the new node \"", "\" to the cluster. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2030": {"l": ["Support bundle for the node \"", "\" was successfully created."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2031": {"l": ["Unable to create support bundle for the node \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2040": {"l": ["The S3 Access Key \"", "\" has been successfully created."], "f": ["objectfirst_ootbi.event.s3.access_key_id"]}
+          "2041": {"l": ["Unable to create S3 Access Key. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2050": {"l": ["Network settings for NIC \"", "\" on the node \"", "\" have successfully changed."], "f": ["objectfirst_ootbi.event.network_adapter", "objectfirst_ootbi.event.affected_node"]}
+          "2051": {"l": ["Unable to change network settings for NIC \"", "\" on the node \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.network_adapter", "objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2060": {"l": ["The name of the cluster has successfully changed from \"", "\" to \"", "\"."], "f": ["objectfirst_ootbi.event.previous_value", "objectfirst_ootbi.event.new_value"]}
+          "2061": {"l": ["Unable to change the cluster name. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2062": {"l": ["The name of the node has successfully changed from \"", "\" to \"", "\"."], "f": ["objectfirst_ootbi.event.previous_value", "objectfirst_ootbi.event.new_value"]}
+          "2063": {"l": ["Unable to change the node name. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2064": {"l": ["The hostname \"", "\" on node \"", "\" doesn't match the hostname specified in the cluster settings."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.affected_node_id"]}
+          "2071": {"l": ["Unable to change cluster network settings. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2081": {"l": ["Unable to change Date & Time settings for the cluster. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2090": {"l": ["The password for the user \"", "\" has successfully changed."], "f": ["user.target.name"]}
+          "2091": {"l": ["Unable to change the password for the user \"", "\". Error details: \"", "\"."], "f": ["user.target.name", "objectfirst_ootbi.event.error_details"]}
+          "2100": {"l": ["Security settings for the node \"", "\" have successfully changed."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2101": {"l": ["Unable to change security settings for the node \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2110": {"l": ["SMTP notification settings for the cluster \"", "\" (", ") have been successfully changed."], "f": ["objectfirst_ootbi.event.cluster.name", "objectfirst_ootbi.event.cluster.id"]}
+          "2111": {"l": ["Unable to change SMTP notification settings for the cluster \"", "\" (", "). Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.cluster.name", "objectfirst_ootbi.event.cluster.id", "objectfirst_ootbi.event.error_details"]}
+          "2121": {"l": ["An error occurred during SMTP notification settings test. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2131": {"l": ["Unable to change cluster security settings. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2141": {"l": ["Unable to change the cluster configuration. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2150": {"l": ["Unable to retrieve cluster storage information. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2151": {"l": ["Unable to retrieve storage information for the node \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2152": {"l": ["Unable to retrieve storage information for the partner node \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2160": {"l": ["Unable to get network info for the node \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2170": {"l": ["Failed to get list of pools for cluster \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.cluster.id", "objectfirst_ootbi.event.error_details"]}
+          "2180": {"l": ["Node \"", "\" has been successfully removed from cluster \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.cluster.id"]}
+          "2181": {"l": ["Unable to remove node \"", "\" from cluster. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2190": {"l": ["Node \"", "\" has successfully updated after node \"", "\" was removed from the cluster."], "f": [null, "objectfirst_ootbi.event.affected_node"]}
+          "2191": {"l": ["Unable to update node \"", "\" after node \"", "\" was removed from the cluster. Error details: \"", "\"."], "f": [null, "objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2200": {"l": ["Certificate import on cluster \"", "\" has been successful."], "f": ["objectfirst_ootbi.event.cluster.id"]}
+          "2201": {"l": ["Certificate import on cluster \"", "\" failed. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.cluster.id", "objectfirst_ootbi.event.error_details"]}
+          "2210": {"l": ["Failed to update imported certificate on partner node. Node name: \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2211": {"l": ["Failed update CA and HTTPS certificates on partner node. Node name: \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2230": {"l": ["Self-signed https certificate for cluster \"", "\" has been generated successfully."], "f": ["objectfirst_ootbi.event.cluster.id"]}
+          "2231": {"l": ["Failed to generate self-signed https certificate for cluster \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.cluster.id", "objectfirst_ootbi.event.error_details"]}
+          "2232": {"l": ["CA and HTTPS certificates for cluster \"", "\" has been generated successfully."], "f": ["objectfirst_ootbi.event.cluster.id"]}
+          "2233": {"l": ["Failed to generate CA and HTTPS certificates for cluster \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.cluster.id", "objectfirst_ootbi.event.error_details"]}
+          "2240": {"l": ["Node \"", "\" has been updated successfully after node \"", "\" had been added to the cluster."], "f": [null, "objectfirst_ootbi.event.affected_node"]}
+          "2241": {"l": ["Failed to update node \"", "\" after node \"", "\" had been added to the cluster. Error details: \"", "\"."], "f": [null, "objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2250": {"l": ["The new S3 bucket \"", "\" has been successfully created."], "f": ["objectfirst_ootbi.event.s3.bucket"]}
+          "2251": {"l": ["Unable to create S3 bucket \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.s3.bucket", "objectfirst_ootbi.event.error_details"]}
+          "2260": {"l": ["The newer software version \"", "\" is available for download."], "f": ["objectfirst_ootbi.event.software_version"]}
+          "2270": {"l": ["The cluster has started updating to the new software version: \"", "\"."], "f": ["objectfirst_ootbi.event.software_version"]}
+          "2271": {"l": ["The cluster has been successfully updated to software version: \"", "\"."], "f": ["objectfirst_ootbi.event.software_version"]}
+          "2273": {"l": ["An error occurred during the cluster update process. The cluster was unable to update. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2290": {"l": ["S3 bucket \"", "\" has been successfully deleted."], "f": ["objectfirst_ootbi.event.s3.bucket"]}
+          "2291": {"l": ["Unable to delete S3 bucket \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.s3.bucket", "objectfirst_ootbi.event.error_details"]}
+          "2300": {"l": ["Successfully received capacity information from node \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2320": {"l": ["System uptime ", "."], "f": ["objectfirst_ootbi.event.uptime"]}
+          "2330": {"l": ["IP '", "' has been temporarily blocked due too many login attempts."], "f": ["source.address"]}
+          "2331": {"l": ["User '", "' has been temporarily blocked due too many login attempts."], "f": ["user.name"]}
+          "2332": {"l": ["User '", "' has successfully logged in."], "f": ["user.name"]}
+          "2333": {"l": ["User '", "' has logged out."], "f": ["user.name"]}
+          "2334": {"l": ["Failed login attempt for user '", "' from IP address ", "."], "f": ["user.name", "source.address"]}
+          "2335": {"l": ["User '", "' has not passed MFA challenge."], "f": ["user.name"]}
+          "2340": {"l": ["The password for the user \"", "\" was successfully reset."], "f": ["user.target.name"]}
+          "2341": {"l": ["Unable to reset the password for the user \"", "\" on node \"", "\". Error details: \"", "\"."], "f": ["user.target.name", "objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2342": {"l": ["Unable to reset the password for the user \"", "\" on some nodes: \"", "\"."], "f": ["user.target.name", "objectfirst_ootbi.event.affected_node"]}
+          "2343": {"l": ["Failed authentication attempt for the ", " Node operation."], "f": ["objectfirst_ootbi.event.operation"]}
+          "2344": {"l": ["Failed authentication attempt for the ", " Cluster operation."], "f": ["objectfirst_ootbi.event.operation"]}
+          "2347": {"l": ["Failed authentication attempt by user '", "' for the Change Password operation for user '", "'."], "f": ["user.name", "user.target.name"]}
+          "2350": {"l": ["User '", "' has been successfully created."], "f": ["user.target.name"]}
+          "2351": {"l": ["Failed to create user '", "'."], "f": ["user.target.name"]}
+          "2352": {"l": ["User '", "' has been successfully deleted."], "f": ["user.target.name"]}
+          "2353": {"l": ["Failed to delete user '", "'."], "f": ["user.target.name"]}
+          "2400": {"l": ["System did not shut down cleanly on node \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2421": {"l": ["Unable to send an email to the recipient \"", "\" on node \"", "\". Error details: \"", "\"."], "f": ["email.to.address", "objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2422": {"l": ["Unable to send a syslog message to server ", " from node \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.syslog_server", "objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.error_details"]}
+          "2423": {"l": ["SMTP notifications failed. Reason: \"", "\". Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.reason", "objectfirst_ootbi.event.error_details"]}
+          "2430": {"l": ["NTS certificate \"", "\" has been imported successfully."], "f": ["objectfirst_ootbi.event.certificate_thumbprint"]}
+          "2431": {"l": ["Failed to import NTS certificate. Error: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2432": {"l": ["NTS certificate \"", "\" has been removed successfully."], "f": ["objectfirst_ootbi.event.certificate_thumbprint"]}
+          "2433": {"l": ["Failed to remove NTS certificate. Error: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2442": {"l": ["Node '", "' has been rebooted."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2443": {"l": ["Node '", "' restart initiated by ", "."], "f": ["objectfirst_ootbi.event.affected_node", "user.name"]}
+          "2444": {"l": ["Node '", "' shutdown initiated by ", "."], "f": ["objectfirst_ootbi.event.affected_node", "user.name"]}
+          "2445": {"l": ["Telemetry Service has been ", " on the cluster."], "f": ["objectfirst_ootbi.event.state"]}
+          "2449": {"l": ["The free space alert threshold has been changed from ", " to ", "."], "f": ["objectfirst_ootbi.event.previous_value", "objectfirst_ootbi.event.new_value"]}
+          "2450": {"l": ["Node '", "' has entered maintenance mode."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2451": {"l": ["Node '", "' has exited maintenance mode."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2461": {"l": ["Unable to change SNMP notification settings. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2463": {"l": ["An error occurred during sending SNMP test message. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2471": {"l": ["Unable to change SNMP metrics settings. Error details: \"", "\"."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2501": {"l": ["Cluster node \"", "\" is offline or inaccessible. All data residing on this node is temporarily unavailable."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2502": {"l": ["Management Service on cluster node \"", "\" is down. Monitoring capabilities for this node are temporarily unavailable. Please connect to \"", "\" via SSH and collect support logs."], "f": ["objectfirst_ootbi.event.affected_node", null]}
+          "2503": {"l": ["S3 Service on cluster node \"", "\" is down. The data residing on this node is temporarily unavailable."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2504": {"l": ["Metrics Store Service on cluster node \"", "\" is down. Some of the monitoring capabilities for this node are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2505": {"l": ["Data Balancer Service on cluster node \"", "\" is down. Data balancing capabilities for this node are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2506": {"l": ["Metrics Collector Service on cluster node \"", "\" is down. Some of the monitoring capabilities for this node are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2507": {"l": ["Metrics DB Service on cluster node \"", "\" is down. Some of the monitoring capabilities for this node are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2508": {"l": ["The storage pool on cluster node \"", "\" is now in a degraded state and will attempt to self-repair."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2509": {"l": ["The RAID array \"", "\" on cluster node \"", "\" has failed."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.affected_node"]}
+          "2510": {"l": ["Cluster node \"", "\" has less than ", "% of free space. Consider adding more storage."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.threshold_percent"]}
+          "2511": {"l": ["Cluster node \"", "\" has less than 5% of free space. Please add more storage."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2512": {"l": ["Cluster node \"", "\" has no spare drive. Please replace failed drive(s) to restore redundancy."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2513": {"l": ["The RAID array \"", "\" on cluster node \"", "\" is recovering. Avoid shutting down the cluster node until the recovery process is finished."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.affected_node"]}
+          "2514": {"l": ["The drive \"", "\" in slot \"", "\" on cluster node \"", "\" has failed. Please contact Object First Support."], "f": ["objectfirst_ootbi.event.disk.name", "objectfirst_ootbi.event.disk.slot", "objectfirst_ootbi.event.affected_node"]}
+          "2515": {"l": ["S.M.A.R.T. warning triggered by disk \"", "\" on cluster node \"", "\". Please consider replacing the disk to avoid potential issues."], "f": ["objectfirst_ootbi.event.disk.serial", "objectfirst_ootbi.event.affected_node"]}
+          "2516": {"l": ["The network cable is unplugged on cluster node \"", "\", adapter \"", "\". Please check the physical network connection."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.network_adapter"]}
+          "2517": {"l": ["The network adapter \"", "\" on cluster node \"", "\" is down. Please bring the adapter back online."], "f": ["objectfirst_ootbi.event.network_adapter", "objectfirst_ootbi.event.affected_node"]}
+          "2518": {"l": ["The installed SSL certificate will expire in ", " day", ". Navigate to \"Settings\" -> \"Security\" and generate a new SSL certificate."], "f": ["objectfirst_ootbi.event.days_left", null]}
+          "2519": {"l": ["HAIP Service on cluster node \"", "\" is down. Cluster IP address management capabilities are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2522": {"l": ["Update Manager Service on cluster node \"", "\" is down. Product update capabilities for this node are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2523": {"l": ["Update Manager Service on cluster node \"", "\" is not responding. Product update capabilities for this node are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2524": {"l": ["Web Server on cluster node \"", "\" is down. Product update capabilities for this node are temporarily unavailable. Please navigate to the \"Settings->Maintenance\" page, collect the log bundle and share it with Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2527": {"l": ["Unable to receive capacity information from node \"", "\". Current capacity information may be outdated."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2528": {"l": ["The RAID array \"", "\" on cluster node \"", "\" is in a read-only state."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.affected_node"]}
+          "2529": {"l": ["The storage pool on cluster node \"", "\" is not mounted."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2530": {"l": ["Disk \"", "\" has been detected in bay \"", "\". The expected bay is ", ". Please download the support bundle and contact Object First Support."], "f": ["objectfirst_ootbi.event.disk.wwn", "objectfirst_ootbi.event.disk.bay", "objectfirst_ootbi.event.disk.expected_bay"]}
+          "2531": {"l": ["Version discrepancy among cluster nodes detected. Version \"", "\" on cluster node \"", "\" is obsolete. Please update the cluster."], "f": ["objectfirst_ootbi.event.software_version", "objectfirst_ootbi.event.affected_node"]}
+          "2532": {"l": ["Cluster node \"", "\" has less than 20% of free space on system partition. Please contact Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2533": {"l": ["Cluster node \"", "\" has less than 5% of free space on system partition. Please contact Object First Support."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2535": {"l": ["S3 service on cluster node \"", "\" is not responding. The data residing on this node is temporarily unavailable."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2538": {"l": ["Power supply \"", "\" failure on node \"", "\" has been detected."], "f": ["objectfirst_ootbi.event.sensor_name", "objectfirst_ootbi.event.affected_node"]}
+          "2539": {"l": ["Unable to get information about ", " fan(s) from node \"", "\"."], "f": ["objectfirst_ootbi.event.count", "objectfirst_ootbi.event.affected_node"]}
+          "2540": {"l": ["Fan \"", "\" failure on node \"", "\" has been detected."], "f": ["objectfirst_ootbi.event.sensor_name", "objectfirst_ootbi.event.affected_node"]}
+          "2541": {"l": ["System clock on node \"", "\" not synchronized."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2542": {"l": ["Your license will expire in ", " day", " (", "). Renew your license or contact Object First Support."], "f": ["objectfirst_ootbi.event.days_left", null, "objectfirst_ootbi.event.license_expiration"]}
+          "2544": {"l": ["License reactivation pending. Make sure the Ootbi server has Internet access. License activation expires on ", "."], "f": ["objectfirst_ootbi.event.license_expiration"]}
+          "2545": {"l": ["Your license is invalid. ", "."], "f": ["objectfirst_ootbi.event.error_details"]}
+          "2547": {"l": ["Unable to get information for power supply \"", "\" on node \"", "\"."], "f": ["objectfirst_ootbi.event.sensor_name", "objectfirst_ootbi.event.affected_node"]}
+          "2548": {"l": ["System RAID (", ") on cluster node \"", "\" is now in a degraded state. Please contact support and replace the failed drive."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.affected_node"]}
+          "2549": {"l": ["Your license will expire in less than 1 day (", "). Renew your license or contact Object First Support."], "f": ["objectfirst_ootbi.event.license_expiration"]}
+          "2550": {"l": ["Node \"", "\" is running an older kernel version \"", "\". Please contact Object First Support."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.kernel_version"]}
+          "2551": {"l": ["The write cache disk on cluster node \"", "\" is not mounted."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2601": {"l": ["Cluster node \"", "\" is online."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2602": {"l": ["Management Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2603": {"l": ["S3 Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2604": {"l": ["Metrics Store Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2605": {"l": ["Data Balancer Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2606": {"l": ["Metrics Collector Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2607": {"l": ["Metrics DB Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2608": {"l": ["Storage pool repair on cluster node \"", "\" has been completed."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2609": {"l": ["The RAID array \"", "\" on cluster node \"", "\" has restored."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.affected_node"]}
+          "2610": {"l": ["Cluster node \"", "\" has more than ", "% of free space."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.threshold_percent"]}
+          "2611": {"l": ["Cluster node \"", "\" has more than 5% of free space."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2612": {"l": ["Cluster node \"", "\" has a spare drive."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2613": {"l": ["Recovery has been completed for RAID array \"", "\" on cluster node \"", "\"."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.affected_node"]}
+          "2616": {"l": ["The network cable is plugged in on cluster node \"", "\", adapter \"", "\"."], "f": ["objectfirst_ootbi.event.affected_node", "objectfirst_ootbi.event.network_adapter"]}
+          "2617": {"l": ["The network adapter \"", "\" on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.network_adapter", "objectfirst_ootbi.event.affected_node"]}
+          "2619": {"l": ["HAIP Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2622": {"l": ["Update Manager Service on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2623": {"l": ["Update Manager Service on cluster node \"", "\" is responding."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2624": {"l": ["Web Server on cluster node \"", "\" is up."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2628": {"l": ["The RAID array \"", "\" on cluster node \"", "\" is out of read-only state."], "f": ["objectfirst_ootbi.event.raid.name", "objectfirst_ootbi.event.affected_node"]}
+          "2629": {"l": ["Storage pool on cluster node \"", "\" has been mounted."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2632": {"l": ["Cluster node \"", "\" has more than 20% of free space on system partition."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2633": {"l": ["Cluster node \"", "\" has more than 5% of free space on system partition."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2635": {"l": ["The following alert is deactivated: \"S3 service on cluster node \"", "\" is not responding. The data residing on this node is temporarily unavailable.\"."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2638": {"l": ["Power supply \"", "\" is now up on node \"", "\"."], "f": ["objectfirst_ootbi.event.sensor_name", "objectfirst_ootbi.event.affected_node"]}
+          "2639": {"l": ["All ", " fans are now up on node \"", "\"."], "f": ["objectfirst_ootbi.event.count", "objectfirst_ootbi.event.affected_node"]}
+          "2641": {"l": ["System clock on node \"", "\" synchronized."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "2647": {"l": ["Information for power supply \"", "\" on node \"", "\" is now obtained."], "f": ["objectfirst_ootbi.event.sensor_name", "objectfirst_ootbi.event.affected_node"]}
+          "2651": {"l": ["The write cache disk on cluster node \"", "\" has been mounted."], "f": ["objectfirst_ootbi.event.affected_node"]}
+          "5002": {"l": ["initialization failed ", ""], "f": ["objectfirst_ootbi.event.error_details"]}
+          "5005": {"l": ["Server deinitialization failed ", ""], "f": ["objectfirst_ootbi.event.error_details"]}
+          "5200": {"l": ["Module initialization started ", ""], "f": ["objectfirst_ootbi.event.s3.module"]}
+          "5201": {"l": ["Module initialization failed ", "", ""], "f": ["objectfirst_ootbi.event.s3.module", "objectfirst_ootbi.event.error_details"]}
+          "5202": {"l": ["Module initialization finished ", ""], "f": ["objectfirst_ootbi.event.s3.module"]}
+          "5203": {"l": ["Module is terminating ", ""], "f": ["objectfirst_ootbi.event.s3.module"]}
+          "5204": {"l": ["Module termination failed ", "", ""], "f": ["objectfirst_ootbi.event.s3.module", "objectfirst_ootbi.event.error_details"]}
+          "5205": {"l": ["Module terminated ", ""], "f": ["objectfirst_ootbi.event.s3.module"]}
+          "5400": {"l": ["Storage pool initialized: ", ", ", ""], "f": ["objectfirst_ootbi.event.storage_pool.name", "objectfirst_ootbi.event.storage_pool.detail"]}
+          "5401": {"l": ["Storage pool operation: ", ""], "f": ["objectfirst_ootbi.event.error_details"]}
+          "5602": {"l": ["Cache storage failure '", "'"], "f": ["objectfirst_ootbi.event.cache_path"]}
+          "5606": {"l": ["Cache storage indexing finished - ", " objects processed"], "f": ["objectfirst_ootbi.event.count"]}
+          "5800": {"l": ["Listening on ", ""], "f": ["objectfirst_ootbi.event.s3.listen_address"]}
+          "5801": {"l": ["Cannot start listening on ", "", ""], "f": ["objectfirst_ootbi.event.s3.listen_address", "objectfirst_ootbi.event.error_details"]}
+          "5802": {"l": ["Stopped listening on ", ""], "f": ["objectfirst_ootbi.event.s3.listen_address"]}
+          "6000": {"l": ["Upload session failed '", "'", ""], "f": ["objectfirst_ootbi.event.s3.object_id", "objectfirst_ootbi.event.error_details"]}
+          "6202": {"l": ["Creating '", "' bucket failed ", ""], "f": ["objectfirst_ootbi.event.s3.bucket", "objectfirst_ootbi.event.error_details"]}
+          "6203": {"l": ["Bucket '", "' created"], "f": ["objectfirst_ootbi.event.s3.bucket"]}
+          "6204": {"l": ["Removing '", "' bucket failed ", ""], "f": ["objectfirst_ootbi.event.s3.bucket", "objectfirst_ootbi.event.error_details"]}
+          "6205": {"l": ["Bucket '", "' removed"], "f": ["objectfirst_ootbi.event.s3.bucket"]}
+          "6600": {"l": ["Authorization error - invalid access key '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
+          "6601": {"l": ["Access denied. Key: '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
+          "6602": {"l": ["Authorization error - signature does not match (possibly invalid secret key for '", "'). Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
+          "6603": {"l": ["Authorization error - request time is too skewed '", "'. Action: '", "'. Client: '", "'. Resource: '", "'"], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.s3.action", "source.address", "objectfirst_ootbi.event.s3.resource"]}
+          "6604": {"l": ["Creating '", "' access key failed ", ""], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.error_details"]}
+          "6605": {"l": ["Access key '", "' created"], "f": ["objectfirst_ootbi.event.s3.access_key_id"]}
+          "6606": {"l": ["Removing '", "' access key failed ", ""], "f": ["objectfirst_ootbi.event.s3.access_key_id", "objectfirst_ootbi.event.error_details"]}
+          "6607": {"l": ["Access key '", "' removed"], "f": ["objectfirst_ootbi.event.s3.access_key_id"]}
+          "7002": {"l": ["Cannot enable Honeypot: ", ""], "f": ["objectfirst_ootbi.event.reason"]}
+          "7006": {"l": ["Honeypot stopped unexpectedly: ", ""], "f": ["objectfirst_ootbi.event.error_details"]}
+          "7007": {"l": ["Honeypot service failed! ", ""], "f": ["objectfirst_ootbi.event.error_details"]}
+          "7030": {"l": ["Honeypot: ", " port scans from ", " IP"], "f": ["objectfirst_ootbi.event.honeypot.port_count", "source.address"]}
+          "7031": {"l": ["Honeypot: Several requests with data received on protocols: ", " from ", " IP"], "f": ["objectfirst_ootbi.event.honeypot.protocols", "source.address"]}
+          "7032": {"l": ["Honeypot: Several Veeam Console connections from ", " IP"], "f": ["source.address"]}
+          "7033": {"l": ["Honeypot: Cumulative suspicious activity from from ", " IP: ", ""], "f": ["source.address", "objectfirst_ootbi.event.honeypot.msgids"]}
+          "7040": {"l": ["Honeypot: Credentials extraction attempt from ", " IP: ", ""], "f": ["source.address", "objectfirst_ootbi.event.honeypot.detail"]}
+          "7041": {"l": ["Honeypot: Several authorization attempts on protocols: ", " from ", " IP"], "f": ["objectfirst_ootbi.event.honeypot.protocols", "source.address"]}
+      source: |
+        void setPath(Map root, String path, def value) {
+          String[] parts = path.splitOnToken('.');
+          Map m = root;
+          for (int i = 0; i < parts.length - 1; i++) {
+            def nx = m[parts[i]];
+            if (!(nx instanceof Map)) { nx = new HashMap(); m[parts[i]] = nx; }
+            m = nx;
+          }
+          m[parts[parts.length - 1]] = value;
+        }
+        void addTag(Map ctx, String tag) {
+          if (ctx.tags == null) { ctx.tags = new ArrayList(); }
+          if (!ctx.tags.contains(tag)) { ctx.tags.add(tag); }
+        }
+        String msg = ctx.message;
+        String code = ctx.event?.code;
+        if (msg == null || code == null) { return; }
+
+        // S3 IAM events (66xx) are rate limited; the Nth event carries a suffix.
+        String marker = ' Too many identical events, event will be silenced for ';
+        int mi = msg.lastIndexOf(marker);
+        if (mi >= 0) {
+          String d = msg.substring(mi + marker.length()).trim();
+          if (d.endsWith('.')) { d = d.substring(0, d.length() - 1); }
+          msg = msg.substring(0, mi);
+          Map th = new HashMap();
+          th.silenced_for = d;
+          try {
+            if (d.endsWith('min')) { th.silenced_seconds = Long.parseLong(d.substring(0, d.length() - 3).trim()) * 60; }
+            else if (d.endsWith('s')) { th.silenced_seconds = Long.parseLong(d.substring(0, d.length() - 1).trim()); }
+          } catch (NumberFormatException ex) {}
+          setPath(ctx, 'objectfirst_ootbi.event.throttle', th);
+        }
+
+        def t = params.templates[code];
+        if (t == null) { return; }
+        List lit = t.l;
+        List f = t.f;
+        String first = lit[0];
+        if (!msg.startsWith(first)) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+        int pos = first.length();
+        int n = f.size();
+        List vals = new ArrayList();
+        for (int i = 0; i < n; i++) {
+          String next = lit[i + 1];
+          int end;
+          if (i == n - 1) {
+            if (!msg.endsWith(next) || msg.length() - next.length() < pos) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+            end = msg.length() - next.length();
+          } else if (next.isEmpty()) {
+            // Adjacent placeholders ("{module}{error}", "{addr}{error}"): the first one is either a bracket
+            // block ([Module ...]) or a token that ends at the next '[' / whitespace.
+            if (pos < msg.length() && msg.charAt(pos) == (char)'[') {
+              end = msg.indexOf(']', pos);
+              end = end < 0 ? msg.length() : end + 1;
+            } else {
+              end = pos;
+              while (end < msg.length() && msg.charAt(end) != (char)'[' && !Character.isWhitespace(msg.charAt(end))) { end++; }
+            }
+          } else {
+            end = msg.indexOf(next, pos);
+            if (end < 0) { addTag(ctx, 'objectfirst_ootbi_message_mismatch'); return; }
+          }
+          vals.add(msg.substring(pos, end));
+          pos = end + next.length();
+        }
+        for (int i = 0; i < n; i++) {
+          String field = f[i];
+          if (field == null) { continue; }
+          String v = vals[i].trim();
+          if (field.endsWith('error_details')) {
+            while (v.length() > 0 && ' -:;,'.indexOf(v.substring(0, 1)) >= 0) { v = v.substring(1); }
+          }
+          if (v.isEmpty() || v == 'null') { continue; }
+          if (field == 'email.to.address') {
+            setPath(ctx, field, [v]);
+          } else {
+            setPath(ctx, field, v);
+          }
+        }
+on_failure:
+  - append:
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{_ingest.pipeline}}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      field: event.kind
+      tag: set_pipeline_error_to_event_kind
+      value: pipeline_error
+  - append:
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

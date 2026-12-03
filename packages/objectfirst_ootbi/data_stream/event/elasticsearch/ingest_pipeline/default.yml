@@ -1,0 +1,733 @@
+---
+description: Pipeline for processing Object First Ootbi syslog events (RFC 5424).
+# The Ootbi syslog client does not escape SD-PARAM values ('"', '\' and ']' are sent raw,
+# the `settings` data parameter is a JSON document). Strict RFC 5424 parsers, including the
+# Beats `syslog` processor, therefore fail on configuration change events. This pipeline parses
+# the frame with a tolerant scanner instead. Event specific enrichment (ECS categorisation,
+# message argument extraction) is in `event_lookup.yml`.
+processors:
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: '9.5.0'
+  - rename:
+      tag: rename_message_to_event_original
+      field: message
+      target_field: event.original
+      ignore_missing: true
+      if: ctx.event?.original == null
+  - remove:
+      tag: remove_message
+      field: message
+      ignore_missing: true
+      if: ctx.event?.original != null
+  - fail:
+      tag: fail_missing_event_original
+      message: The event.original field is missing; nothing to parse.
+      if: ctx.event?.original == null
+
+  # ---------------------------------------------------------------------------
+  # RFC 5424 frame: HEADER SP STRUCTURED-DATA [SP BOM MSG]
+  # ---------------------------------------------------------------------------
+  - script:
+      tag: script_parse_rfc5424
+      description: Tolerant RFC 5424 parser for unescaped Ootbi structured data.
+      lang: painless
+      source: |
+        boolean isNameChar(char c) {
+          return c > (char)32 && c < (char)127 && c != (char)'=' && c != (char)']' && c != (char)'"';
+        }
+        boolean isParamStart(String s, int idx) {
+          int j = idx;
+          int n = s.length();
+          while (j < n && j - idx <= 32 && isNameChar(s.charAt(j))) { j++; }
+          return j > idx && j + 1 < n && s.charAt(j) == (char)'=' && s.charAt(j + 1) == (char)'"';
+        }
+        String token(String s, int[] p) {
+          int st = p[0];
+          int e = s.indexOf(' ', st);
+          if (e < 0) { p[0] = s.length(); return s.substring(st); }
+          p[0] = e + 1;
+          return s.substring(st, e);
+        }
+
+        String s = ctx.event.original;
+        int n = s.length();
+        while (n > 0 && (s.charAt(n - 1) == (char)10 || s.charAt(n - 1) == (char)13 || s.charAt(n - 1) == (char)0)) { n--; }
+        s = s.substring(0, n);
+        int i = 0;
+        while (i < n && (s.charAt(i) == (char)0xFEFF || Character.isWhitespace(s.charAt(i)))) { i++; }
+        // Octet-counting framing (RFC 6587): "<len> <PRI>..."
+        int d = i;
+        while (d < n && Character.isDigit(s.charAt(d))) { d++; }
+        if (d > i && d + 1 < n && s.charAt(d) == (char)' ' && s.charAt(d + 1) == (char)'<') { i = d + 1; }
+        int gt = i < n && s.charAt(i) == (char)'<' ? s.indexOf('>', i) : -1;
+        boolean rfc = gt > i + 1 && gt - i <= 4 && gt + 2 < n && s.charAt(gt + 1) == (char)'1' && s.charAt(gt + 2) == (char)' ';
+        for (int x = i + 1; rfc && x < gt; x++) { if (!Character.isDigit(s.charAt(x))) { rfc = false; } }
+        if (!rfc) {
+          // Not RFC 5424 (for example a relay that rewrote the frame): keep the line as message.
+          ctx._temp = ['msg': s.trim()];
+          if (ctx.tags == null) { ctx.tags = new ArrayList(); }
+          ctx.tags.add('objectfirst_ootbi_not_rfc5424');
+          return;
+        }
+        int pri = Integer.parseInt(s.substring(i + 1, gt));
+        int[] p = new int[] {gt + 1};
+        Map h = new HashMap();
+        h.priority = pri;
+        h.version = token(s, p);
+        h.timestamp = token(s, p);
+        h.hostname = token(s, p);
+        h.appname = token(s, p);
+        h.procid = token(s, p);
+        h.msgid = token(s, p);
+
+        // STRUCTURED-DATA: NILVALUE or one or more [SD-ID *(SP PARAM="VALUE")].
+        // A value ends at '"' followed by ']' (+ '[', SP or end of frame) or by SP + PARAM-NAME="
+        Map sd = new HashMap();
+        int k = p[0];
+        if (k < n && s.charAt(k) == (char)'-') {
+          k++;
+        } else {
+          while (k < n && s.charAt(k) == (char)'[') {
+            int idEnd = k + 1;
+            while (idEnd < n && s.charAt(idEnd) != (char)' ' && s.charAt(idEnd) != (char)']') { idEnd++; }
+            String sdId = s.substring(k + 1, idEnd);
+            Map sdp = new HashMap();
+            k = idEnd;
+            boolean closed = false;
+            while (k < n) {
+              char c = s.charAt(k);
+              if (c == (char)']') { k++; closed = true; break; }
+              if (c == (char)' ') { k++; continue; }
+              int eq = s.indexOf('="', k);
+              if (eq < 0) { break; }
+              String name = s.substring(k, eq);
+              int vs = eq + 2;
+              int q = vs;
+              int ve = -1;
+              while (q < n) {
+                q = s.indexOf('"', q);
+                if (q < 0) { break; }
+                if (q + 1 >= n) { ve = q; break; }
+                char nx = s.charAt(q + 1);
+                if (nx == (char)']' && (q + 2 >= n || s.charAt(q + 2) == (char)' ' || s.charAt(q + 2) == (char)'[')) { ve = q; break; }
+                if (nx == (char)' ' && isParamStart(s, q + 2)) { ve = q; break; }
+                q++;
+              }
+              if (ve < 0) { break; }
+              sdp.put(name, s.substring(vs, ve));
+              k = ve + 1;
+            }
+            sd.put(sdId, sdp);
+            if (!closed) {
+              throw new IllegalArgumentException('unterminated structured data element [' + sdId + ']');
+            }
+          }
+        }
+        if (k < n && s.charAt(k) == (char)' ') { k++; }
+        String msg = k < n ? s.substring(k) : '';
+        while (msg.length() > 0 && msg.charAt(0) == (char)0xFEFF) { msg = msg.substring(1); }
+
+        Map t = new HashMap();
+        t.header = h;
+        t.ev = sd.remove('ootbi_event@61062');
+        t.data = sd.remove('ootbi_event_data@61062');
+        if (!sd.isEmpty()) { t.other_sd = sd; }
+        t.msg = msg.trim();
+        ctx._temp = t;
+
+  # ---------------------------------------------------------------------------
+  # log.syslog.*
+  # ---------------------------------------------------------------------------
+  - script:
+      tag: script_log_syslog
+      description: Map RFC 5424 header to log.syslog.
+      lang: painless
+      if: ctx._temp?.header != null
+      params:
+        facilities: [kern, user, mail, daemon, auth, syslog, lpr, news, uucp, cron, authpriv, ftp, ntp, security, console, solaris-cron, local0, local1, local2, local3, local4, local5, local6, local7]
+        severities: [emerg, alert, crit, err, warning, notice, info, debug]
+      source: |
+        Map h = ctx._temp.header;
+        int pri = h.priority;
+        int fac = pri / 8;
+        int sev = pri % 8;
+        Map ls = new HashMap();
+        ls.priority = pri;
+        ls.version = h.version;
+        ls.facility = ['code': fac];
+        if (fac < params.facilities.size()) { ls.facility.name = params.facilities[fac]; }
+        ls.severity = ['code': sev, 'name': params.severities[sev]];
+        for (String f : ['hostname', 'appname', 'procid', 'msgid']) {
+          String v = h[f];
+          if (v != null && v != '' && v != '-') { ls[f] = v; }
+        }
+        if (ctx._temp.other_sd != null) { ls.structured_data = ctx._temp.other_sd; }
+        if (ctx.log == null) { ctx.log = new HashMap(); }
+        ctx.log.syslog = ls;
+        String[] levels = new String[] {'emergency', 'alert', 'critical', 'error', 'warning', 'notice', 'info', 'debug'};
+        ctx.log.level = levels[sev];
+  - date:
+      tag: date_header_timestamp
+      field: _temp.header.timestamp
+      target_field: event.created
+      formats:
+        - ISO8601
+      if: ctx._temp?.header?.timestamp != null && ctx._temp.header.timestamp != '-'
+      on_failure:
+        - append:
+            tag: append_date_header_timestamp_on_failure
+            field: error.message
+            value: "Processor '{{{_ingest.on_failure_processor_type}}}' with tag '{{{_ingest.on_failure_processor_tag}}}' in pipeline '{{{_ingest.on_failure_pipeline}}}' failed with message '{{{_ingest.on_failure_message}}}'"
+  - set:
+      tag: set_observer_hostname
+      field: observer.hostname
+      copy_from: log.syslog.hostname
+      ignore_empty_value: true
+  - set:
+      tag: set_observer_vendor
+      field: observer.vendor
+      value: Object First
+  - set:
+      tag: set_observer_product
+      field: observer.product
+      value: Ootbi
+  - set:
+      tag: set_observer_type
+      field: observer.type
+      value: storage
+
+  # ---------------------------------------------------------------------------
+  # [ootbi_event@61062 Node NodeId DateTime Source EventId ProductVersion EDataVersion Username]
+  # ---------------------------------------------------------------------------
+  - date:
+      tag: date_sd_datetime
+      field: _temp.ev.DateTime
+      target_field: '@timestamp'
+      formats:
+        - "dd/MM/yyyy HH:mm:ss 'UTC'"
+        - "dd/MM/yyyy H:mm:ss 'UTC'"
+      timezone: UTC
+      if: ctx._temp?.ev?.DateTime != null
+      on_failure:
+        - append:
+            tag: append_date_sd_datetime_on_failure
+            field: error.message
+            value: "Processor '{{{_ingest.on_failure_processor_type}}}' with tag '{{{_ingest.on_failure_processor_tag}}}' in pipeline '{{{_ingest.on_failure_pipeline}}}' failed with message '{{{_ingest.on_failure_message}}}'"
+  - set:
+      tag: set_timestamp_from_event_created
+      description: Events without structured data (the console "Test" message) only have the header (send) timestamp.
+      field: '@timestamp'
+      copy_from: event.created
+      if: ctx._temp?.ev?.DateTime == null && ctx.event?.created != null
+  - rename:
+      tag: rename_sd_node
+      field: _temp.ev.Node
+      target_field: observer.name
+      ignore_missing: true
+  - rename:
+      tag: rename_sd_node_id
+      field: _temp.ev.NodeId
+      target_field: objectfirst_ootbi.event.node_id
+      ignore_missing: true
+  - rename:
+      tag: rename_sd_source
+      field: _temp.ev.Source
+      target_field: event.provider
+      ignore_missing: true
+  - rename:
+      tag: rename_sd_event_id
+      field: _temp.ev.EventId
+      target_field: event.code
+      ignore_missing: true
+  - rename:
+      tag: rename_sd_product_version
+      field: _temp.ev.ProductVersion
+      target_field: observer.version
+      ignore_missing: true
+  - rename:
+      tag: rename_sd_edata_version
+      field: _temp.ev.EDataVersion
+      target_field: objectfirst_ootbi.event.data_version
+      ignore_missing: true
+  - rename:
+      tag: rename_sd_username
+      field: _temp.ev.Username
+      target_field: user.name
+      ignore_missing: true
+  - rename:
+      tag: rename_honeypot_service_user
+      description: Honeypot events carry the service account "honeypot", not the attacker; keep it out of user.name.
+      field: user.name
+      target_field: objectfirst_ootbi.event.username
+      ignore_missing: true
+      if: ctx.event?.code != null && (ctx.event.code.startsWith('69') || ctx.event.code.startsWith('70'))
+  - set:
+      tag: set_message
+      field: message
+      copy_from: _temp.msg
+      ignore_empty_value: true
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: event
+  - set:
+      tag: set_test_message_action
+      field: event.action
+      value: test-message
+      if: ctx._temp?.ev == null && ctx.message instanceof String && ctx.message.startsWith('THIS IS A TEST MESSAGE')
+
+  # ---------------------------------------------------------------------------
+  # [ootbi_event_data@61062 ... version="1.0"]
+  # ---------------------------------------------------------------------------
+  - rename:
+      tag: rename_data_version
+      field: _temp.data.version
+      target_field: objectfirst_ootbi.event.data.version
+      ignore_missing: true
+  - rename:
+      tag: rename_data_settings_raw
+      field: _temp.data.settings
+      target_field: _temp.settings_raw
+      ignore_missing: true
+  - set:
+      tag: set_settings_fixed
+      field: _temp.settings_fixed
+      copy_from: _temp.settings_raw
+      if: ctx._temp?.settings_raw != null
+  - gsub:
+      tag: gsub_settings_bare_ip
+      description: Some events (for example 2070) serialise IP addresses as unquoted JSON values.
+      field: _temp.settings_fixed
+      pattern: '(?<=[:\[,])(\d{1,3}(?:\.\d{1,3}){3})(?=[,}\]])'
+      replacement: '"$1"'
+      ignore_missing: true
+  - json:
+      tag: json_settings
+      field: _temp.settings_fixed
+      target_field: objectfirst_ootbi.event.data.settings
+      if: ctx._temp?.settings_fixed != null && ctx._temp.settings_fixed.startsWith('{')
+      on_failure:
+        - set:
+            tag: set_settings_raw_on_failure
+            field: objectfirst_ootbi.event.data.settings_raw
+            copy_from: _temp.settings_raw
+  - set:
+      tag: set_settings_raw_non_object
+      field: objectfirst_ootbi.event.data.settings_raw
+      copy_from: _temp.settings_raw
+      if: ctx._temp?.settings_raw != null && ctx.objectfirst_ootbi?.event?.data?.settings == null
+      override: false
+  - json:
+      tag: json_raid_info
+      field: _temp.data.raidInfo
+      target_field: objectfirst_ootbi.event.data.raid_info
+      if: ctx._temp?.data?.raidInfo != null
+      on_failure:
+        - rename:
+            tag: rename_json_raid_info_on_failure
+            field: _temp.data.raidInfo
+            target_field: objectfirst_ootbi.event.data.raw
+            ignore_missing: true
+  - json:
+      tag: json_node_size_info
+      field: _temp.data.nodeSizeInfo
+      target_field: objectfirst_ootbi.event.data.node_size_info
+      if: ctx._temp?.data?.nodeSizeInfo != null
+      on_failure:
+        - rename:
+            tag: rename_json_node_size_info_on_failure
+            field: _temp.data.nodeSizeInfo
+            target_field: objectfirst_ootbi.event.data.raw
+            ignore_missing: true
+  - json:
+      tag: json_node_info
+      field: _temp.data.nodeInfo
+      target_field: objectfirst_ootbi.event.data.node_info
+      if: ctx._temp?.data?.nodeInfo != null
+      on_failure:
+        - rename:
+            tag: rename_json_node_info_on_failure
+            field: _temp.data.nodeInfo
+            target_field: objectfirst_ootbi.event.data.raw
+            ignore_missing: true
+  - convert:
+      tag: convert_uptime_sec
+      field: _temp.data.uptimeInSec
+      target_field: objectfirst_ootbi.event.data.uptime_sec
+      type: long
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_convert_uptime_sec_on_failure
+            field: error.message
+            value: "Processor '{{{_ingest.on_failure_processor_type}}}' with tag '{{{_ingest.on_failure_processor_tag}}}' in pipeline '{{{_ingest.on_failure_pipeline}}}' failed with message '{{{_ingest.on_failure_message}}}'"
+  - grok:
+      tag: grok_data_source
+      description: Honeypot 7040 "<ip>:<port>" of the attacker.
+      field: _temp.data.source
+      patterns:
+        - '^%{IPV4:source.ip}:%{POSINT:source.port:long}$'
+        - '^\[%{IPV6:source.ip}\]:%{POSINT:source.port:long}$'
+        - '^%{IP:source.ip}$'
+      if: ctx._temp?.data?.source != null
+      on_failure:
+        - rename:
+            tag: rename_grok_data_source_on_failure
+            field: _temp.data.source
+            target_field: source.address
+            ignore_missing: true
+  - grok:
+      tag: grok_data_destination
+      description: Honeypot 7040 "<ip>:<port>" of the decoy service.
+      field: _temp.data.destination
+      patterns:
+        - '^%{IPV4:destination.ip}:%{POSINT:destination.port:long}$'
+        - '^\[%{IPV6:destination.ip}\]:%{POSINT:destination.port:long}$'
+        - '^%{IP:destination.ip}$'
+      if: ctx._temp?.data?.destination != null
+      on_failure:
+        - rename:
+            tag: rename_grok_data_destination_on_failure
+            field: _temp.data.destination
+            target_field: destination.address
+            ignore_missing: true
+  - script:
+      tag: script_data_other
+      description: Keep unknown ootbi_event_data parameters (newer Ootbi versions) in a flattened field.
+      lang: painless
+      if: ctx._temp?.data instanceof Map
+      source: |
+        Map other = new HashMap();
+        for (def e : ctx._temp.data.entrySet()) {
+          if (!['settings', 'raidInfo', 'nodeSizeInfo', 'nodeInfo', 'uptimeInSec', 'source', 'destination'].contains(e.getKey())) {
+            other.put(e.getKey(), e.getValue());
+          }
+        }
+        if (!other.isEmpty()) {
+          if (ctx.objectfirst_ootbi == null) { ctx.objectfirst_ootbi = new HashMap(); }
+          if (ctx.objectfirst_ootbi.event == null) { ctx.objectfirst_ootbi.event = new HashMap(); }
+          if (ctx.objectfirst_ootbi.event.data == null) { ctx.objectfirst_ootbi.event.data = new HashMap(); }
+          ctx.objectfirst_ootbi.event.data.other = other;
+        }
+
+  # ---------------------------------------------------------------------------
+  # Per event ID enrichment.
+  # ---------------------------------------------------------------------------
+  - pipeline:
+      tag: pipeline_event_lookup
+      name: '{{ IngestPipeline "event_lookup" }}'
+      if: ctx.event?.code != null
+
+  # ---------------------------------------------------------------------------
+  # Post-processing of extracted message arguments.
+  # ---------------------------------------------------------------------------
+  - grok:
+      tag: grok_source_address
+      field: source.address
+      patterns:
+        - '^%{IP:_temp.source_ip}$'
+        - '^%{IPV4:_temp.source_ip}:%{POSINT:_temp.source_port}$'
+        - '^\[%{IPV6:_temp.source_ip}\]:%{POSINT:_temp.source_port}$'
+      if: ctx.source?.address != null && ctx.source?.ip == null
+      ignore_failure: true
+  - convert:
+      tag: convert_source_ip
+      field: _temp.source_ip
+      target_field: source.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: remove_convert_source_ip_on_failure
+            field: _temp.source_ip
+            ignore_missing: true
+  - convert:
+      tag: convert_source_port
+      field: _temp.source_port
+      target_field: source.port
+      type: long
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: remove_convert_source_port_on_failure
+            field: _temp.source_port
+            ignore_missing: true
+  - geoip:
+      tag: geoip_source_ip
+      field: source.ip
+      target_field: source.geo
+      ignore_missing: true
+  - geoip:
+      tag: geoip_source_asn
+      database_file: GeoLite2-ASN.mmdb
+      field: source.ip
+      target_field: source.as
+      properties:
+        - asn
+        - organization_name
+      ignore_missing: true
+  - rename:
+      tag: rename_source_as_asn
+      field: source.as.asn
+      target_field: source.as.number
+      ignore_missing: true
+  - rename:
+      tag: rename_source_as_organization_name
+      field: source.as.organization_name
+      target_field: source.as.organization.name
+      ignore_missing: true
+  - grok:
+      tag: grok_s3_status_block
+      description: S3 engine errors render as [Status value="N" category="C" message="M"].
+      field: objectfirst_ootbi.event.error_details
+      patterns:
+        - '^\[Status value="%{DATA:_temp.status.code}" category="%{DATA:objectfirst_ootbi.event.status.category}" message="%{DATA:_temp.status.message}"\]$'
+      if: ctx.objectfirst_ootbi?.event?.error_details instanceof String && ctx.objectfirst_ootbi.event.error_details.startsWith('[Status ')
+      ignore_failure: true
+  - rename:
+      tag: rename_s3_status_message
+      field: _temp.status.message
+      target_field: objectfirst_ootbi.event.error_details
+      override: true
+      ignore_missing: true
+  - convert:
+      tag: convert_s3_status_code
+      field: _temp.status.code
+      target_field: objectfirst_ootbi.event.status.code
+      type: long
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: remove_convert_s3_status_code_on_failure
+            field: _temp.status.code
+            ignore_missing: true
+  - grok:
+      tag: grok_s3_module_block
+      description: S3 engine modules render as [Module name="N"( component="C")].
+      field: objectfirst_ootbi.event.s3.module
+      patterns:
+        - '^\[Module name="%{DATA:_temp.module_name}"(?: component="%{DATA:objectfirst_ootbi.event.s3.module_component}")?\]$'
+      if: ctx.objectfirst_ootbi?.event?.s3?.module instanceof String && ctx.objectfirst_ootbi.event.s3.module.startsWith('[Module ')
+      ignore_failure: true
+  - rename:
+      tag: rename_s3_module_name
+      field: _temp.module_name
+      target_field: objectfirst_ootbi.event.s3.module
+      override: true
+      ignore_missing: true
+  - grok:
+      tag: grok_s3_object_block
+      description: S3 engine object IDs render as [Object bucket="B" name="K"( size="S")].
+      field: objectfirst_ootbi.event.s3.object_id
+      patterns:
+        - '^\[Object bucket="%{DATA:objectfirst_ootbi.event.s3.bucket}" name="%{DATA:objectfirst_ootbi.event.s3.object_key}"(?: size="%{NUMBER:objectfirst_ootbi.event.s3.object_size:long}")?\]$'
+      if: ctx.objectfirst_ootbi?.event?.s3?.object_id instanceof String && ctx.objectfirst_ootbi.event.s3.object_id.startsWith('[Object ')
+      ignore_failure: true
+  - grok:
+      tag: grok_s3_resource
+      description: Split an S3 resource ARN into bucket and object key.
+      field: objectfirst_ootbi.event.s3.resource
+      patterns:
+        - '^arn:aws:s3:::%{DATA:objectfirst_ootbi.event.s3.bucket}(?:/%{GREEDYDATA:objectfirst_ootbi.event.s3.object_key})?$'
+      ignore_missing: true
+      ignore_failure: true
+  - split:
+      tag: split_honeypot_protocols
+      field: objectfirst_ootbi.event.honeypot.protocols
+      separator: '\s*,\s*'
+      ignore_missing: true
+  - split:
+      tag: split_honeypot_msgids
+      field: objectfirst_ootbi.event.honeypot.msgids
+      separator: '\s*,\s*'
+      ignore_missing: true
+  - split:
+      tag: split_affected_nodes
+      field: objectfirst_ootbi.event.affected_node
+      separator: '\s*,\s*'
+      ignore_missing: true
+      if: ctx.objectfirst_ootbi?.event?.affected_node instanceof String && ctx.objectfirst_ootbi.event.affected_node.contains(',')
+  - foreach:
+      tag: foreach_honeypot_protocols_lowercase
+      field: objectfirst_ootbi.event.honeypot.protocols
+      ignore_missing: true
+      processor:
+        lowercase:
+          field: _ingest._value
+  - script:
+      tag: script_network_protocol
+      description: Single honeypot protocol -> network.protocol.
+      lang: painless
+      if: ctx.objectfirst_ootbi?.event?.honeypot?.protocols instanceof List && ctx.objectfirst_ootbi.event.honeypot.protocols.size() == 1
+      source: |
+        if (ctx.network == null) { ctx.network = new HashMap(); }
+        ctx.network.protocol = ctx.objectfirst_ootbi.event.honeypot.protocols[0];
+  - script:
+      tag: script_convert_numeric_args
+      description: Convert numeric message arguments; keep the text when it is not numeric.
+      lang: painless
+      if: ctx.objectfirst_ootbi?.event != null
+      params:
+        long_fields:
+          - [honeypot, port_count]
+          - [count]
+          - [threshold_percent]
+          - [days_left]
+        double_fields:
+          - [raid, progress_percent]
+      source: |
+        Map root = ctx.objectfirst_ootbi.event;
+        for (int pass = 0; pass < 2; pass++) {
+          List fields = pass == 0 ? params.long_fields : params.double_fields;
+          for (List path : fields) {
+            Map m = root;
+            for (int i = 0; i < path.size() - 1 && m != null; i++) {
+              def nx = m[path[i]];
+              m = nx instanceof Map ? nx : null;
+            }
+            if (m == null) { continue; }
+            String leaf = path[path.size() - 1];
+            def v = m[leaf];
+            if (!(v instanceof String)) { continue; }
+            try {
+              if (pass == 0) {
+                m[leaf] = Long.parseLong(v.trim());
+              } else {
+                m[leaf] = Double.parseDouble(v.trim().replace(',', '.'));
+              }
+            } catch (NumberFormatException e) {
+              m.remove(leaf);
+            }
+          }
+        }
+
+  # ---------------------------------------------------------------------------
+  # event.severity (numeric, aligned with the Elastic Security "External Alerts"
+  # rule severity mapping: 21 low, 47 medium, 73 high, 99 critical)
+  # ---------------------------------------------------------------------------
+  - script:
+      tag: script_event_severity
+      lang: painless
+      if: ctx.log?.syslog?.severity?.code != null
+      source: |
+        int sev = ctx.log.syslog.severity.code;
+        ctx.event.severity = sev <= 2 ? 99 : (sev == 3 ? 73 : (sev == 4 ? 47 : 21));
+
+  # ---------------------------------------------------------------------------
+  # related.*
+  # ---------------------------------------------------------------------------
+  - append:
+      tag: append_related_ip_source
+      field: related.ip
+      value: '{{{source.ip}}}'
+      allow_duplicates: false
+      if: ctx.source?.ip != null
+  - append:
+      tag: append_related_ip_destination
+      field: related.ip
+      value: '{{{destination.ip}}}'
+      allow_duplicates: false
+      if: ctx.destination?.ip != null
+  - append:
+      tag: append_related_user_name
+      field: related.user
+      value: '{{{user.name}}}'
+      allow_duplicates: false
+      if: ctx.user?.name != null
+  - append:
+      tag: append_related_user_target_name
+      field: related.user
+      value: '{{{user.target.name}}}'
+      allow_duplicates: false
+      if: ctx.user?.target?.name != null
+  - append:
+      tag: append_related_hosts_observer_hostname
+      field: related.hosts
+      value: '{{{observer.hostname}}}'
+      allow_duplicates: false
+      if: ctx.observer?.hostname != null
+  - append:
+      tag: append_related_hosts_observer_name
+      field: related.hosts
+      value: '{{{observer.name}}}'
+      allow_duplicates: false
+      if: ctx.observer?.name != null
+  - foreach:
+      tag: foreach_related_hosts_affected_node
+      field: objectfirst_ootbi.event.affected_node
+      ignore_missing: true
+      if: ctx.objectfirst_ootbi?.event?.affected_node instanceof List
+      processor:
+        append:
+          field: related.hosts
+          value: '{{{_ingest._value}}}'
+          allow_duplicates: false
+  - append:
+      tag: append_related_hosts_affected_node
+      field: related.hosts
+      value: '{{{objectfirst_ootbi.event.affected_node}}}'
+      allow_duplicates: false
+      if: ctx.objectfirst_ootbi?.event?.affected_node instanceof String
+
+  # ---------------------------------------------------------------------------
+  # Cleanup
+  # ---------------------------------------------------------------------------
+  - remove:
+      tag: remove_temp
+      field: _temp
+      ignore_missing: true
+  - remove:
+      tag: remove_event_original
+      field: event.original
+      ignore_missing: true
+      if: ctx.tags == null || !(ctx.tags.contains('preserve_original_event'))
+  - script:
+      tag: script_drop_null_empty_values
+      description: Drops null/empty values recursively (keeps flattened JSON payloads untouched).
+      lang: painless
+      source: |
+        boolean dropEmptyFields(Object object) {
+          if (object == null || object == '') {
+            return true;
+          } else if (object instanceof Map) {
+            ((Map) object).values().removeIf(value -> dropEmptyFields(value));
+            return (((Map) object).size() == 0);
+          } else if (object instanceof List) {
+            ((List) object).removeIf(value -> dropEmptyFields(value));
+            return (((List) object).length == 0);
+          }
+          return false;
+        }
+        for (def k : ctx.keySet().toArray()) {
+          if (k == 'objectfirst_ootbi') { continue; }
+          if (dropEmptyFields(ctx[k])) { ctx.remove(k); }
+        }
+  - set:
+      tag: set_pipeline_error_event_kind
+      field: event.kind
+      value: pipeline_error
+      if: ctx.error?.message != null
+  - append:
+      tag: append_preserve_original_event_on_error
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
+      if: ctx.error?.message != null
+on_failure:
+  - append:
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{_ingest.pipeline}}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      field: event.kind
+      tag: set_pipeline_error_to_event_kind
+      value: pipeline_error
+  - append:
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

@@ -1,0 +1,1589 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-30T08:00:10.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "service-up",
+                "category": [
+                    "host",
+                    "process"
+                ],
+                "code": "1010",
+                "created": "2026-11-30T08:00:12.314Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T08:00:12.314600+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 08:00:10 UTC\" Source=\"Management Service\" EventId=\"1010\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿State of the service \"S3 Service\" has changed from \"Down\" to \"Up\".",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "State of the service \"S3 Service\" has changed from \"Down\" to \"Up\".",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ServiceUp",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "service": {
+                        "name": "S3 Service",
+                        "previous_state": "Down"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:07:19.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "service-unknown",
+                "category": [
+                    "host",
+                    "process"
+                ],
+                "code": "1011",
+                "created": "2026-11-30T08:07:20.967Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T08:07:20.967240+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 08:07:19 UTC\" Source=\"Management Service\" EventId=\"1011\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿State of the service \"Data Balancer Service\" has changed from \"Up\" to \"Unknown\".",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "State of the service \"Data Balancer Service\" has changed from \"Up\" to \"Unknown\".",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ServiceUnknown",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "service": {
+                        "name": "Data Balancer Service",
+                        "previous_state": "Up"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:14:24.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "service-down",
+                "category": [
+                    "host",
+                    "process"
+                ],
+                "code": "1012",
+                "created": "2026-11-30T08:14:25.521Z",
+                "kind": "event",
+                "original": "<10>1 2026-11-30T08:14:25.521749+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 08:14:24 UTC\" Source=\"Management Service\" EventId=\"1012\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿State of the service \"S3 Service\" has changed from \"Up\" to \"Down\".",
+                "provider": "Management Service",
+                "severity": 99,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "critical",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 10,
+                    "severity": {
+                        "code": 2,
+                        "name": "crit"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "State of the service \"S3 Service\" has changed from \"Up\" to \"Down\".",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ServiceDown",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "service": {
+                        "name": "S3 Service",
+                        "previous_state": "Up"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:21:35.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "service-timeout",
+                "category": [
+                    "host",
+                    "process"
+                ],
+                "code": "1013",
+                "created": "2026-11-30T08:21:36.529Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T08:21:36.529943+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 08:21:35 UTC\" Source=\"Management Service\" EventId=\"1013\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Unable to get the state of the service \"objectfirst-balancer.service\".",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Unable to get the state of the service \"objectfirst-balancer.service\".",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ServiceTimeout",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "service": {
+                        "name": "objectfirst-balancer.service"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:28:48.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "rebuild-started",
+                "category": [
+                    "host"
+                ],
+                "code": "1030",
+                "created": "2026-11-30T08:28:53.288Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T08:28:53.288986+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 08:28:48 UTC\" Source=\"Hardware\" EventId=\"1030\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" has started to recover. Progress: 0.4%. Time left: 9 hours 12 minutes 31 seconds.",
+                "provider": "Hardware",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" has started to recover. Progress: 0.4%. Time left: 9 hours 12 minutes 31 seconds.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "RebuildStarted",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "raid": {
+                        "name": "md127",
+                        "progress_percent": 0.4,
+                        "time_left": "9 hours 12 minutes 31 seconds"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:35:09.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "rebuild-in-progress",
+                "category": [
+                    "host"
+                ],
+                "code": "1031",
+                "created": "2026-11-30T08:35:14.012Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T08:35:14.012463+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 08:35:09 UTC\" Source=\"Hardware\" EventId=\"1031\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is recovering. Progress: 40.37%. Time left: 5 hours 31 minutes 4 seconds.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is recovering. Progress: 40.37%. Time left: 5 hours 31 minutes 4 seconds.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "RebuildInProgress",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "raid": {
+                        "name": "md127",
+                        "progress_percent": 40.37,
+                        "time_left": "5 hours 31 minutes 4 seconds"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:42:30.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "rebuild-finished",
+                "category": [
+                    "host"
+                ],
+                "code": "1032",
+                "created": "2026-11-30T08:42:32.967Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T08:42:32.967206+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 08:42:30 UTC\" Source=\"Hardware\" EventId=\"1032\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" has recovered.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" has recovered.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "RebuildFinished",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:49:38.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "array-degraded",
+                "category": [
+                    "host"
+                ],
+                "code": "1033",
+                "created": "2026-11-30T08:49:40.097Z",
+                "kind": "event",
+                "original": "<10>1 2026-11-30T08:49:40.097763+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 08:49:38 UTC\" Source=\"Hardware\" EventId=\"1033\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is degraded.",
+                "provider": "Hardware",
+                "severity": 99,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "critical",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 10,
+                    "severity": {
+                        "code": 2,
+                        "name": "crit"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is degraded.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ArrayDegraded",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T08:56:19.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "array-not-degraded",
+                "category": [
+                    "host"
+                ],
+                "code": "1034",
+                "created": "2026-11-30T08:56:24.701Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T08:56:24.701749+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 08:56:19 UTC\" Source=\"Hardware\" EventId=\"1034\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is no longer degraded.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is no longer degraded.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ArrayNotDegraded",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:03:56.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "array-inactive",
+                "category": [
+                    "host"
+                ],
+                "code": "1035",
+                "created": "2026-11-30T09:03:57.234Z",
+                "kind": "event",
+                "original": "<10>1 2026-11-30T09:03:57.234891+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 09:03:56 UTC\" Source=\"Hardware\" EventId=\"1035\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is active.",
+                "provider": "Hardware",
+                "severity": 99,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "critical",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 10,
+                    "severity": {
+                        "code": 2,
+                        "name": "crit"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is active.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ArrayInactive",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:10:10.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "array-active",
+                "category": [
+                    "host"
+                ],
+                "code": "1036",
+                "created": "2026-11-30T09:10:14.198Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T09:10:14.198617+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 09:10:10 UTC\" Source=\"Hardware\" EventId=\"1036\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is inactive.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is inactive.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ArrayActive",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:17:26.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "array-missing",
+                "category": [
+                    "host"
+                ],
+                "code": "1039",
+                "created": "2026-11-30T09:17:29.406Z",
+                "kind": "event",
+                "original": "<10>1 2026-11-30T09:17:29.406657+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 09:17:26 UTC\" Source=\"Hardware\" EventId=\"1039\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is missing.",
+                "provider": "Hardware",
+                "severity": 99,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "critical",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 10,
+                    "severity": {
+                        "code": 2,
+                        "name": "crit"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is missing.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ArrayMissing",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:24:01.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "array-present",
+                "category": [
+                    "host"
+                ],
+                "code": "1040",
+                "created": "2026-11-30T09:24:03.766Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T09:24:03.766416+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 09:24:01 UTC\" Source=\"Hardware\" EventId=\"1040\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is present.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is present.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ArrayPresent",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:31:40.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "new-array-detected",
+                "category": [
+                    "host"
+                ],
+                "code": "1041",
+                "created": "2026-11-30T09:31:41.914Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T09:31:41.914885+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 09:31:40 UTC\" Source=\"Hardware\" EventId=\"1041\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The unregistered RAID array \"md126\" has been detected.",
+                "provider": "Hardware",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The unregistered RAID array \"md126\" has been detected.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "NewArrayDetected",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "raid": {
+                        "name": "md126"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:38:26.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "device-failed",
+                "category": [
+                    "host"
+                ],
+                "code": "1042",
+                "created": "2026-11-30T09:38:28.200Z",
+                "kind": "event",
+                "original": "<10>1 2026-11-30T09:38:28.200995+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 09:38:26 UTC\" Source=\"Hardware\" EventId=\"1042\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The drive \"sdc1\" in the RAID array \"md127\" has failed.",
+                "outcome": "failure",
+                "provider": "Hardware",
+                "severity": 99,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "critical",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 10,
+                    "severity": {
+                        "code": 2,
+                        "name": "crit"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The drive \"sdc1\" in the RAID array \"md127\" has failed.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "disk": {
+                        "name": "sdc1"
+                    },
+                    "name": "DeviceFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:45:46.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "device-restored",
+                "category": [
+                    "host"
+                ],
+                "code": "1043",
+                "created": "2026-11-30T09:45:49.073Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T09:45:49.073664+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 09:45:46 UTC\" Source=\"Hardware\" EventId=\"1043\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The drive \"sdc1\" in the RAID array \"md127\" has restored.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The drive \"sdc1\" in the RAID array \"md127\" has restored.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "disk": {
+                        "name": "sdc1"
+                    },
+                    "name": "DeviceRestored",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:52:58.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "device-missing",
+                "category": [
+                    "host"
+                ],
+                "code": "1044",
+                "created": "2026-11-30T09:53:00.020Z",
+                "kind": "event",
+                "original": "<10>1 2026-11-30T09:53:00.020928+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 09:52:58 UTC\" Source=\"Hardware\" EventId=\"1044\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The drive \"sdd1\" in the RAID array \"md127\" is missing.",
+                "provider": "Hardware",
+                "severity": 99,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "critical",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 10,
+                    "severity": {
+                        "code": 2,
+                        "name": "crit"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The drive \"sdd1\" in the RAID array \"md127\" is missing.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "disk": {
+                        "name": "sdd1"
+                    },
+                    "name": "DeviceMissing",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T09:59:05.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "device-present",
+                "category": [
+                    "host"
+                ],
+                "code": "1045",
+                "created": "2026-11-30T09:59:06.904Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T09:59:06.904900+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 09:59:05 UTC\" Source=\"Hardware\" EventId=\"1045\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The drive in the RAID array \"md127\" is present.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The drive in the RAID array \"md127\" is present.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "DevicePresent",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T10:06:03.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "spare-active",
+                "category": [
+                    "host"
+                ],
+                "code": "1046",
+                "created": "2026-11-30T10:06:06.538Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T10:06:06.538799+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 10:06:03 UTC\" Source=\"Hardware\" EventId=\"1046\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The spare drive in the RAID array \"md127\" is activated and has replaced the failed drive.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The spare drive in the RAID array \"md127\" is activated and has replaced the failed drive.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SpareActive",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T10:13:54.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "spares-missing",
+                "category": [
+                    "host"
+                ],
+                "code": "1047",
+                "created": "2026-11-30T10:13:55.640Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T10:13:55.640263+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 10:13:54 UTC\" Source=\"Hardware\" EventId=\"1047\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The spare drive in the RAID array \"md127\" is missing.",
+                "provider": "Hardware",
+                "severity": 47,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The spare drive in the RAID array \"md127\" is missing.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SparesMissing",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T10:20:16.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "spares-present",
+                "category": [
+                    "host"
+                ],
+                "code": "1048",
+                "created": "2026-11-30T10:20:19.885Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T10:20:19.885805+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 10:20:16 UTC\" Source=\"Hardware\" EventId=\"1048\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The spare drive in the RAID array \"md127\" is present.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The spare drive in the RAID array \"md127\" is present.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SparesPresent",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T10:27:54.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "check-started",
+                "category": [
+                    "host"
+                ],
+                "code": "1049",
+                "created": "2026-11-30T10:27:57.659Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T10:27:57.659630+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 10:27:54 UTC\" Source=\"Hardware\" EventId=\"1049\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" has started an integrity check. Progress: 0.1%. Time left: 14 hours 3 minutes 55 seconds.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" has started an integrity check. Progress: 0.1%. Time left: 14 hours 3 minutes 55 seconds.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CheckStarted",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "raid": {
+                        "name": "md127",
+                        "progress_percent": 0.1,
+                        "time_left": "14 hours 3 minutes 55 seconds"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T10:34:49.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "check-in-progress",
+                "category": [
+                    "host"
+                ],
+                "code": "1050",
+                "created": "2026-11-30T10:34:50.985Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T10:34:50.985964+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 10:34:49 UTC\" Source=\"Hardware\" EventId=\"1050\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" is checking integrity. Progress: 60.02%. Time left: 5 hours 37 minutes 12 seconds.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" is checking integrity. Progress: 60.02%. Time left: 5 hours 37 minutes 12 seconds.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CheckInProgress",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "raid": {
+                        "name": "md127",
+                        "progress_percent": 60.02,
+                        "time_left": "5 hours 37 minutes 12 seconds"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T10:41:56.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "check-finished",
+                "category": [
+                    "host"
+                ],
+                "code": "1051",
+                "created": "2026-11-30T10:41:59.392Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T10:41:59.392733+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 10:41:56 UTC\" Source=\"Hardware\" EventId=\"1051\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿The RAID array \"md127\" integrity check has stopped.",
+                "provider": "Hardware",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The RAID array \"md127\" integrity check has stopped.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CheckFinished",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "raid": {
+                        "name": "md127"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

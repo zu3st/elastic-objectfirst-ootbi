@@ -1,0 +1,63 @@
+# Object First Ootbi Integration
+
+The Object First Ootbi integration collects the syslog events of [Object First Ootbi](https://objectfirst.com/) backup storage appliances, including the decoy detections of the built-in honeypot, and maps them to the Elastic Common Schema (ECS).
+
+## Data streams
+
+The `event` data stream receives the RFC 5424 syslog messages that every Ootbi node sends for its own event log. The integration covers:
+
+- **Management and configuration:** settings changes with the new settings, cluster membership, certificates, updates, S3 buckets and access keys.
+- **Authentication and user management:** console logins and lockouts, failed MFA, and failed re-authentication for sensitive operations.
+- **Health alerts:** activation (25xx) and reset (26xx) of node, RAID, disk, NIC, power supply, license and certificate alerts.
+- **Metrics store:** service state and RAID/disk state.
+- **S3 engine:** service lifecycle, cache, bucket and access key changes, and S3 authorization errors (invalid key, bad signature, clock skew, access denied).
+- **Honeypot:** service state and decoy detections, such as port scans, authentication attempts and credential extraction attempts.
+
+## Requirements
+
+Elastic Agent must be installed. For more details, check the Elastic Agent [installation instructions](docs-content://reference/fleet/install-elastic-agents.md).
+
+The integration supports Ootbi 1.7.
+
+## Setup
+
+1. Add the integration to an Elastic Agent policy and choose the TCP/TLS or UDP input. The default listen ports are 9620 (TCP) and 9621 (UDP).
+2. In the Ootbi web console open **Settings > Notifications > Syslog** and add a syslog server with the Elastic Agent host, port and protocol.
+3. Select the severities to forward. Events with severity *Verbose* are never sent. Do not exclude event IDs that you need for detection, for example `7030-7041` (honeypot) or `2330-2355` (authentication).
+
+Every node in an Ootbi cluster sends only its own events from its own address. Allow all node addresses on the agent host firewall.
+
+### TLS
+
+For the TLS transport, configure a server certificate and key in the **SSL Configuration** of the TCP input. Ootbi checks the server certificate against its trust store. When **allow untrusted** is enabled in the console, it pins the certificate fingerprint instead. Ootbi presents its HTTPS certificate as a TLS client certificate, which can be required with `client_authentication: required`.
+
+### Message size
+
+Configuration change events carry the complete new settings as JSON, and event 2140 carries the whole cluster configuration. The UDP input default `max_message_size` is therefore raised to 64KiB. Prefer TCP or TLS for complete delivery.
+
+### Delivery behaviour
+
+Ootbi polls its event log every 5 seconds and forwards new events. Keep the following in mind:
+
+- **Use a single syslog target where possible.** When one of several targets fails, a healthy target advances the shared position, and the failed target permanently misses those events. With a single target, unsent events are sent again on the next poll, so duplicates are possible.
+- **A poll forwards at most the 1000 newest events.** After a longer outage or an event storm, older events are never forwarded.
+- **The appliance rate-limits S3 authorization errors.** It sends at most 3 events per access key per hour; 6600/6602/6603 share one counter and 6601 has its own. The third event carries a "silenced" suffix.
+- **Honeypot detections are aggregated** per attacker IP and event in a 10 second window. Under sustained activity they repeat every few seconds. Their `@timestamp` is the oldest activity in the window.
+- **Some events are suppressed or dropped.** S3 engine events are dropped while a node is updating, and maintenance mode suppresses many other events.
+- **The header and structured data are ASCII.** Non-ASCII characters in node names, user names or settings arrive as `?`. Only the message text is UTF-8.
+
+## Parsing notes
+
+- Ootbi does not escape structured-data values (`"`, `\`, `]`). The `settings` parameter contains raw JSON. The ingest pipeline therefore parses RFC 5424 with a tolerant parser instead of the Elastic Agent `syslog` processor.
+- `@timestamp` is the event time from the `DateTime` structured-data parameter. `event.created` is the syslog header timestamp, which is the time the event was sent. Events are sent by polling every 5 seconds.
+- `observer.name` is the node that logged the event. `objectfirst_ootbi.event.affected_node` is the node named in the message, which can be a partner node.
+- Values that exist only in the message text are extracted per event ID. Examples are the attacker IP of honeypot detections, the user and client IP of failed logins, and the access key, action, client and resource of S3 authorization errors. Messages that do not match the known template are tagged `objectfirst_ootbi_message_mismatch`. Unknown event IDs are tagged `objectfirst_ootbi_unknown_event_id`.
+- Honeypot detections (7030-7041) are `event.kind: alert` with `rule.*` and MITRE ATT&CK `threat.*` fields. The Elastic Security *External Alerts* rule turns them into detections. `event.severity` follows that rule's severity mapping (21 low, 47 medium, 73 high, 99 critical). Product health alerts stay `event.kind: event`.
+- The S3 rate-limit suffix `Too many identical events, event will be silenced for N` is parsed into `objectfirst_ootbi.event.throttle.*`.
+- S3 engine errors are rendered as `[Status value=".." category=".." message=".."]`. They are parsed into `objectfirst_ootbi.event.status.*` and `objectfirst_ootbi.event.error_details`. `[Module ..]` and `[Object ..]` blocks are parsed into `objectfirst_ootbi.event.s3.*`.
+
+## Logs reference
+
+### Event
+
+{{fields "event"}}

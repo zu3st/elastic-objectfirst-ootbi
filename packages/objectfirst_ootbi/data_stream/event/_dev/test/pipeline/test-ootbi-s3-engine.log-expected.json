@@ -1,0 +1,2755 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-12-01T12:21:48.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-server-starting",
+                "category": [
+                    "process"
+                ],
+                "code": "5000",
+                "created": "2026-12-01T12:21:50.926Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T12:21:50.926277+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 12:21:48 UTC\" Source=\"Server\" EventId=\"5000\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Starting server",
+                "provider": "Server",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Starting server",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ServerStarting",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T12:28:27.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-server-started",
+                "category": [
+                    "process"
+                ],
+                "code": "5001",
+                "created": "2026-12-01T12:28:28.712Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T12:28:28.712659+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 12:28:27 UTC\" Source=\"Server\" EventId=\"5001\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Server started",
+                "provider": "Server",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Server started",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ServerStarted",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T12:35:03.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-server-init-failed",
+                "category": [
+                    "process"
+                ],
+                "code": "5002",
+                "created": "2026-12-01T12:35:08.443Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T12:35:08.443801+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 12:35:03 UTC\" Source=\"Server\" EventId=\"5002\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿initialization failed [Status value=\"2\" category=\"generic\" message=\"No such file or directory\"]",
+                "outcome": "failure",
+                "provider": "Server",
+                "severity": 73,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "initialization failed [Status value=\"2\" category=\"generic\" message=\"No such file or directory\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "No such file or directory",
+                    "name": "S3ServerInitFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "status": {
+                        "category": "generic",
+                        "code": 2
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T12:42:36.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-server-stopping",
+                "category": [
+                    "process"
+                ],
+                "code": "5003",
+                "created": "2026-12-01T12:42:38.647Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T12:42:38.647963+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 12:42:36 UTC\" Source=\"Server\" EventId=\"5003\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Stopping server",
+                "provider": "Server",
+                "severity": 21,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Stopping server",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ServerStopping",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T12:49:41.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-server-stopped",
+                "category": [
+                    "process"
+                ],
+                "code": "5004",
+                "created": "2026-12-01T12:49:42.330Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T12:49:42.330035+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 12:49:41 UTC\" Source=\"Server\" EventId=\"5004\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Server stopped",
+                "provider": "Server",
+                "severity": 21,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Server stopped",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ServerStopped",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T12:56:41.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-server-term-failed",
+                "category": [
+                    "process"
+                ],
+                "code": "5005",
+                "created": "2026-12-01T12:56:46.920Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T12:56:46.920369+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 12:56:41 UTC\" Source=\"Server\" EventId=\"5005\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Server deinitialization failed [Status value=\"16\" category=\"generic\" message=\"Device or resource busy\"]",
+                "outcome": "failure",
+                "provider": "Server",
+                "severity": 73,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Server deinitialization failed [Status value=\"16\" category=\"generic\" message=\"Device or resource busy\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Device or resource busy",
+                    "name": "S3ServerTermFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "status": {
+                        "category": "generic",
+                        "code": 16
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:03:57.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-server-crash",
+                "category": [
+                    "process"
+                ],
+                "code": "5006",
+                "created": "2026-12-01T13:04:00.698Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T13:04:00.698123+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 13:03:57 UTC\" Source=\"Server\" EventId=\"5006\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Server crash",
+                "outcome": "failure",
+                "provider": "Server",
+                "severity": 73,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Server crash",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ServerCrash",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:10:45.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-module-init-start",
+                "category": [
+                    "process"
+                ],
+                "code": "5200",
+                "created": "2026-12-01T13:10:50.309Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T13:10:50.309613+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 13:10:45 UTC\" Source=\"Legba_Cache\" EventId=\"5200\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Module initialization started [Module name=\"Legba_Cache\" component=\"reader\"]",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Module initialization started [Module name=\"Legba_Cache\" component=\"reader\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ModuleInitStart",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "module": "Legba_Cache",
+                        "module_component": "reader"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:17:33.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-module-init-failed",
+                "category": [
+                    "process"
+                ],
+                "code": "5201",
+                "created": "2026-12-01T13:17:38.455Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T13:17:38.455256+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 13:17:33 UTC\" Source=\"Legba_Cache\" EventId=\"5201\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Module initialization failed [Module name=\"Legba_HTTP\"][Status value=\"98\" category=\"generic\" message=\"Address already in use\"]",
+                "outcome": "failure",
+                "provider": "Legba_Cache",
+                "severity": 73,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Module initialization failed [Module name=\"Legba_HTTP\"][Status value=\"98\" category=\"generic\" message=\"Address already in use\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Address already in use",
+                    "name": "S3ModuleInitFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "s3": {
+                        "module": "Legba_HTTP"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 98
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:24:27.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-module-init-finish",
+                "category": [
+                    "process"
+                ],
+                "code": "5202",
+                "created": "2026-12-01T13:24:28.206Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T13:24:28.206630+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 13:24:27 UTC\" Source=\"Legba_Cache\" EventId=\"5202\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Module initialization finished [Module name=\"Legba_Cache\" component=\"reader\"]",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Module initialization finished [Module name=\"Legba_Cache\" component=\"reader\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ModuleInitFinish",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "module": "Legba_Cache",
+                        "module_component": "reader"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:31:35.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-module-term-start",
+                "category": [
+                    "process"
+                ],
+                "code": "5203",
+                "created": "2026-12-01T13:31:40.583Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T13:31:40.583456+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 13:31:35 UTC\" Source=\"Legba_Cache\" EventId=\"5203\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Module is terminating [Module name=\"Legba_HTTP\"]",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Module is terminating [Module name=\"Legba_HTTP\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ModuleTermStart",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "module": "Legba_HTTP"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:38:17.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-module-term-failed",
+                "category": [
+                    "process"
+                ],
+                "code": "5204",
+                "created": "2026-12-01T13:38:21.648Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T13:38:21.648940+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 13:38:17 UTC\" Source=\"Legba_Cache\" EventId=\"5204\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Module termination failed [Module name=\"Legba_Cache\" component=\"writer\"][Status value=\"16\" category=\"generic\" message=\"Device or resource busy\"]",
+                "outcome": "failure",
+                "provider": "Legba_Cache",
+                "severity": 73,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Module termination failed [Module name=\"Legba_Cache\" component=\"writer\"][Status value=\"16\" category=\"generic\" message=\"Device or resource busy\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Device or resource busy",
+                    "name": "S3ModuleTermFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "s3": {
+                        "module": "Legba_Cache",
+                        "module_component": "writer"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 16
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:45:02.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-module-term-finish",
+                "category": [
+                    "process"
+                ],
+                "code": "5205",
+                "created": "2026-12-01T13:45:05.304Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T13:45:05.304322+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 13:45:02 UTC\" Source=\"Legba_Cache\" EventId=\"5205\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Module terminated [Module name=\"Legba_HTTP\"]",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Module terminated [Module name=\"Legba_HTTP\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3ModuleTermFinish",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "module": "Legba_HTTP"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:52:03.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "storage-pool-initialized",
+                "category": [
+                    "host"
+                ],
+                "code": "5400",
+                "created": "2026-12-01T13:52:04.571Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T13:52:04.571320+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 13:52:03 UTC\" Source=\"Legba_Storage\" EventId=\"5400\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Storage pool initialized: pool-1, /var/lib/objectfirst/pool-1 ",
+                "provider": "Legba_Storage",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Storage pool initialized: pool-1, /var/lib/objectfirst/pool-1",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "StoragePoolInitialized",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "storage_pool": {
+                        "detail": "/var/lib/objectfirst/pool-1",
+                        "name": "pool-1"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T13:59:35.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "storage-pool-operation-failed",
+                "category": [
+                    "host"
+                ],
+                "code": "5401",
+                "created": "2026-12-01T13:59:36.317Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T13:59:36.317763+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 13:59:35 UTC\" Source=\"Legba_Storage\" EventId=\"5401\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Storage pool operation: [Status value=\"5\" category=\"generic\" message=\"Input/output error\"] ",
+                "outcome": "failure",
+                "provider": "Legba_Storage",
+                "severity": 73,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Storage pool operation: [Status value=\"5\" category=\"generic\" message=\"Input/output error\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Input/output error",
+                    "name": "StoragePoolOperationFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "status": {
+                        "category": "generic",
+                        "code": 5
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:06:42.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "cache-storage-initialized",
+                "category": [
+                    "host"
+                ],
+                "code": "5600",
+                "created": "2026-12-01T14:06:44.702Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T14:06:44.702172+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 14:06:42 UTC\" Source=\"Legba_Cache\" EventId=\"5600\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cache storage initialized",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cache storage initialized",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CacheStorageInitialized",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:13:00.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "cache-storage-marked-failed",
+                "category": [
+                    "host"
+                ],
+                "code": "5601",
+                "created": "2026-12-01T14:13:01.830Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T14:13:01.830939+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 14:13:00 UTC\" Source=\"Legba_Cache\" EventId=\"5601\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cache storage is marked failed, cache disabled",
+                "outcome": "failure",
+                "provider": "Legba_Cache",
+                "severity": 73,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cache storage is marked failed, cache disabled",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CacheStorageMarkedFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:20:38.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "cache-storage-failure",
+                "category": [
+                    "host"
+                ],
+                "code": "5602",
+                "created": "2026-12-01T14:20:41.105Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T14:20:41.105231+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 14:20:38 UTC\" Source=\"Legba_Cache\" EventId=\"5602\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cache storage failure '/var/lib/objectfirst/cache0'",
+                "outcome": "failure",
+                "provider": "Legba_Cache",
+                "severity": 73,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cache storage failure '/var/lib/objectfirst/cache0'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "cache_path": "/var/lib/objectfirst/cache0",
+                    "data_version": "1",
+                    "name": "CacheStorageFailure",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:27:53.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "cache-filling-up",
+                "category": [
+                    "host"
+                ],
+                "code": "5603",
+                "created": "2026-12-01T14:27:57.869Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T14:27:57.869236+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 14:27:53 UTC\" Source=\"Legba_Cache\" EventId=\"5603\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cache is filling-up",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cache is filling-up",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CacheFillingUp",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:34:59.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "cache-back-at-full-speed",
+                "category": [
+                    "host"
+                ],
+                "code": "5604",
+                "created": "2026-12-01T14:35:04.121Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T14:35:04.121251+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 14:34:59 UTC\" Source=\"Legba_Cache\" EventId=\"5604\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cache is back at full-speed",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cache is back at full-speed",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CacheBackAtFullSpeed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:41:12.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "cache-indexing-started",
+                "category": [
+                    "host"
+                ],
+                "code": "5605",
+                "created": "2026-12-01T14:41:13.016Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T14:41:13.016346+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 14:41:12 UTC\" Source=\"Legba_Cache\" EventId=\"5605\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cache storage indexing started",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cache storage indexing started",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CacheIndexingStarted",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:48:36.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "cache-indexing-finished",
+                "category": [
+                    "host"
+                ],
+                "code": "5606",
+                "created": "2026-12-01T14:48:40.141Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T14:48:40.141388+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 14:48:36 UTC\" Source=\"Legba_Cache\" EventId=\"5606\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cache storage indexing finished - 182734 objects processed",
+                "provider": "Legba_Cache",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cache storage indexing finished - 182734 objects processed",
+            "objectfirst_ootbi": {
+                "event": {
+                    "count": 182734,
+                    "data_version": "1",
+                    "name": "CacheIndexingFinished",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T14:55:31.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-listening",
+                "category": [
+                    "network"
+                ],
+                "code": "5800",
+                "created": "2026-12-01T14:55:34.980Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T14:55:34.980294+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 14:55:31 UTC\" Source=\"Legba_HTTP\" EventId=\"5800\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Listening on 0.0.0.0:443",
+                "provider": "Legba_HTTP",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Listening on 0.0.0.0:443",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3Listening",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "listen_address": "0.0.0.0:443"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:02:11.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-listen-failed",
+                "category": [
+                    "network"
+                ],
+                "code": "5801",
+                "created": "2026-12-01T15:02:12.297Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T15:02:12.297896+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 15:02:11 UTC\" Source=\"Legba_HTTP\" EventId=\"5801\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Cannot start listening on 0.0.0.0:443[Status value=\"98\" category=\"generic\" message=\"Address already in use\"]",
+                "outcome": "failure",
+                "provider": "Legba_HTTP",
+                "severity": 73,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cannot start listening on 0.0.0.0:443[Status value=\"98\" category=\"generic\" message=\"Address already in use\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Address already in use",
+                    "name": "S3ListenFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "s3": {
+                        "listen_address": "0.0.0.0:443"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 98
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:09:02.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-stopped-listening",
+                "category": [
+                    "network"
+                ],
+                "code": "5802",
+                "created": "2026-12-01T15:09:03.282Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T15:09:03.282941+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 15:09:02 UTC\" Source=\"Legba_HTTP\" EventId=\"5802\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Stopped listening on 0.0.0.0:443",
+                "provider": "Legba_HTTP",
+                "severity": 21,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Stopped listening on 0.0.0.0:443",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3StoppedListening",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "listen_address": "0.0.0.0:443"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:16:31.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "upload-session-failed",
+                "category": [
+                    "web"
+                ],
+                "code": "6000",
+                "created": "2026-12-01T15:16:33.356Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T15:16:33.356269+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 15:16:31 UTC\" Source=\"Legba_Cache\" EventId=\"6000\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Upload session failed '[Object bucket=\"veeam-immutable-01\" name=\"Veeam/Backup/job1/blocks/7f/7f3a.blk\"]'[Status value=\"28\" category=\"generic\" message=\"No space left on device\"]",
+                "outcome": "failure",
+                "provider": "Legba_Cache",
+                "severity": 73,
+                "type": [
+                    "error"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Upload session failed '[Object bucket=\"veeam-immutable-01\" name=\"Veeam/Backup/job1/blocks/7f/7f3a.blk\"]'[Status value=\"28\" category=\"generic\" message=\"No space left on device\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "No space left on device",
+                    "name": "UploadSessionFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "bucket": "veeam-immutable-01",
+                        "object_id": "[Object bucket=\"veeam-immutable-01\" name=\"Veeam/Backup/job1/blocks/7f/7f3a.blk\"]",
+                        "object_key": "Veeam/Backup/job1/blocks/7f/7f3a.blk"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 28
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:23:13.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "pm-single-node",
+                "category": [
+                    "configuration"
+                ],
+                "code": "6200",
+                "created": "2026-12-01T15:23:17.200Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T15:23:17.200195+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 15:23:13 UTC\" Source=\"Legba_Mapper\" EventId=\"6200\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Service is going to work in single-node mode",
+                "provider": "Legba_Mapper",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Service is going to work in single-node mode",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "PmSingleNode",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:30:21.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "pm-multi-node",
+                "category": [
+                    "configuration"
+                ],
+                "code": "6201",
+                "created": "2026-12-01T15:30:26.418Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T15:30:26.418028+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 15:30:21 UTC\" Source=\"Legba_Mapper\" EventId=\"6201\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Service is going to work in multi-node mode",
+                "provider": "Legba_Mapper",
+                "severity": 21,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Service is going to work in multi-node mode",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "PmMultiNode",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:37:05.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "bucket-create-failed",
+                "category": [
+                    "configuration"
+                ],
+                "code": "6202",
+                "created": "2026-12-01T15:37:06.677Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T15:37:06.677607+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 15:37:05 UTC\" Source=\"Legba_Mapper\" EventId=\"6202\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Creating 'veeam-immutable-02' bucket failed [Status value=\"17\" category=\"generic\" message=\"File exists\"]",
+                "outcome": "failure",
+                "provider": "Legba_Mapper",
+                "severity": 73,
+                "type": [
+                    "creation"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Creating 'veeam-immutable-02' bucket failed [Status value=\"17\" category=\"generic\" message=\"File exists\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "File exists",
+                    "name": "BucketCreateFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "bucket": "veeam-immutable-02"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 17
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:44:45.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "bucket-created",
+                "category": [
+                    "configuration"
+                ],
+                "code": "6203",
+                "created": "2026-12-01T15:44:49.124Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T15:44:49.124297+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 15:44:45 UTC\" Source=\"Legba_Mapper\" EventId=\"6203\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Bucket 'veeam-immutable-02' created",
+                "outcome": "success",
+                "provider": "Legba_Mapper",
+                "severity": 21,
+                "type": [
+                    "creation"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Bucket 'veeam-immutable-02' created",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "BucketCreated",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "s3": {
+                        "bucket": "veeam-immutable-02"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:51:13.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "bucket-remove-failed",
+                "category": [
+                    "configuration"
+                ],
+                "code": "6204",
+                "created": "2026-12-01T15:51:18.207Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T15:51:18.207808+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 15:51:13 UTC\" Source=\"Legba_Mapper\" EventId=\"6204\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Removing 'veeam-immutable-01' bucket failed [Status value=\"39\" category=\"generic\" message=\"Directory not empty\"]",
+                "outcome": "failure",
+                "provider": "Legba_Mapper",
+                "severity": 73,
+                "type": [
+                    "deletion"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Removing 'veeam-immutable-01' bucket failed [Status value=\"39\" category=\"generic\" message=\"Directory not empty\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Directory not empty",
+                    "name": "BucketRemoveFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "bucket": "veeam-immutable-01"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 39
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T15:58:14.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "bucket-removed",
+                "category": [
+                    "configuration"
+                ],
+                "code": "6205",
+                "created": "2026-12-01T15:58:18.772Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T15:58:18.772662+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 15:58:14 UTC\" Source=\"Legba_Mapper\" EventId=\"6205\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Bucket 'veeam-immutable-01' removed",
+                "outcome": "success",
+                "provider": "Legba_Mapper",
+                "severity": 21,
+                "type": [
+                    "deletion"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Bucket 'veeam-immutable-01' removed",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "BucketRemoved",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "bucket": "veeam-immutable-01"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T16:19:49.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-invalid-access-key",
+                "category": [
+                    "authentication",
+                    "web"
+                ],
+                "code": "6600",
+                "created": "2026-12-01T16:19:52.077Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T16:19:52.077125+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 16:19:49 UTC\" Source=\"Legba_HTTP\" EventId=\"6600\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Authorization error - invalid access key 'AKIAOOTBI7EXAMPLE001'. Action: 's3:PutObject'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk'",
+                "outcome": "failure",
+                "provider": "Legba_HTTP",
+                "severity": 73,
+                "type": [
+                    "start",
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Authorization error - invalid access key 'AKIAOOTBI7EXAMPLE001'. Action: 's3:PutObject'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3InvalidAccessKey",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE001",
+                        "action": "s3:PutObject",
+                        "bucket": "veeam-immutable-01",
+                        "object_key": "Veeam/Backup/job1/blocks/7f/7f3a.blk",
+                        "resource": "arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "ip": [
+                    "10.20.30.21"
+                ]
+            },
+            "source": {
+                "address": "10.20.30.21",
+                "ip": "10.20.30.21"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T16:26:19.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-access-denied",
+                "category": [
+                    "web",
+                    "iam"
+                ],
+                "code": "6601",
+                "created": "2026-12-01T16:26:23.537Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T16:26:23.537705+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 16:26:19 UTC\" Source=\"IAM_Authorization\" EventId=\"6601\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Access denied. Key: 'AKIAOOTBI7EXAMPLE001'. Action: 's3:DeleteObject'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk'",
+                "outcome": "failure",
+                "provider": "IAM_Authorization",
+                "severity": 21,
+                "type": [
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Access denied. Key: 'AKIAOOTBI7EXAMPLE001'. Action: 's3:DeleteObject'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3AccessDenied",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE001",
+                        "action": "s3:DeleteObject",
+                        "bucket": "veeam-immutable-01",
+                        "object_key": "Veeam/Backup/job1/blocks/7f/7f3a.blk",
+                        "resource": "arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "ip": [
+                    "10.20.30.21"
+                ]
+            },
+            "source": {
+                "address": "10.20.30.21",
+                "ip": "10.20.30.21"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T16:33:19.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-signature-mismatch",
+                "category": [
+                    "authentication",
+                    "web"
+                ],
+                "code": "6602",
+                "created": "2026-12-01T16:33:21.104Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T16:33:21.104251+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 16:33:19 UTC\" Source=\"Legba_HTTP\" EventId=\"6602\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Authorization error - signature does not match (possibly invalid secret key for 'AKIAOOTBI7EXAMPLE001'). Action: 's3:ListBucket'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01'",
+                "outcome": "failure",
+                "provider": "Legba_HTTP",
+                "severity": 73,
+                "type": [
+                    "start",
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Authorization error - signature does not match (possibly invalid secret key for 'AKIAOOTBI7EXAMPLE001'). Action: 's3:ListBucket'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3SignatureMismatch",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE001",
+                        "action": "s3:ListBucket",
+                        "bucket": "veeam-immutable-01",
+                        "resource": "arn:aws:s3:::veeam-immutable-01"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "ip": [
+                    "10.20.30.21"
+                ]
+            },
+            "source": {
+                "address": "10.20.30.21",
+                "ip": "10.20.30.21"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T16:40:09.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-request-time-too-skewed",
+                "category": [
+                    "authentication",
+                    "web"
+                ],
+                "code": "6603",
+                "created": "2026-12-01T16:40:13.472Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T16:40:13.472282+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 16:40:09 UTC\" Source=\"Legba_HTTP\" EventId=\"6603\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Authorization error - request time is too skewed 'AKIAOOTBI7EXAMPLE001'. Action: 's3:PutObject'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk'",
+                "outcome": "failure",
+                "provider": "Legba_HTTP",
+                "severity": 73,
+                "type": [
+                    "start",
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Authorization error - request time is too skewed 'AKIAOOTBI7EXAMPLE001'. Action: 's3:PutObject'. Client: '10.20.30.21'. Resource: 'arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk'",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3RequestTimeTooSkewed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE001",
+                        "action": "s3:PutObject",
+                        "bucket": "veeam-immutable-01",
+                        "object_key": "Veeam/Backup/job1/blocks/7f/7f3a.blk",
+                        "resource": "arn:aws:s3:::veeam-immutable-01/Veeam/Backup/job1/blocks/7f/7f3a.blk"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "ip": [
+                    "10.20.30.21"
+                ]
+            },
+            "source": {
+                "address": "10.20.30.21",
+                "ip": "10.20.30.21"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T16:47:40.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-access-key-create-failed",
+                "category": [
+                    "iam",
+                    "configuration"
+                ],
+                "code": "6604",
+                "created": "2026-12-01T16:47:44.389Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T16:47:44.389841+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 16:47:40 UTC\" Source=\"IAM\" EventId=\"6604\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Creating 'AKIAOOTBI7EXAMPLE002' access key failed [Status value=\"17\" category=\"generic\" message=\"File exists\"]",
+                "outcome": "failure",
+                "provider": "IAM",
+                "severity": 73,
+                "type": [
+                    "creation"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Creating 'AKIAOOTBI7EXAMPLE002' access key failed [Status value=\"17\" category=\"generic\" message=\"File exists\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "File exists",
+                    "name": "S3AccessKeyCreateFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE002"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 17
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T16:54:30.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-access-key-created",
+                "category": [
+                    "iam",
+                    "configuration"
+                ],
+                "code": "6605",
+                "created": "2026-12-01T16:54:32.501Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T16:54:32.501719+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 16:54:30 UTC\" Source=\"IAM\" EventId=\"6605\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Access key 'AKIAOOTBI7EXAMPLE002' created",
+                "outcome": "success",
+                "provider": "IAM",
+                "severity": 21,
+                "type": [
+                    "creation"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Access key 'AKIAOOTBI7EXAMPLE002' created",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3AccessKeyCreated",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE002"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:01:58.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-access-key-remove-failed",
+                "category": [
+                    "iam",
+                    "configuration"
+                ],
+                "code": "6606",
+                "created": "2026-12-01T17:02:01.003Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T17:02:01.003339+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 17:01:58 UTC\" Source=\"IAM\" EventId=\"6606\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Removing 'AKIAOOTBI7EXAMPLE001' access key failed [Status value=\"2\" category=\"generic\" message=\"No such file or directory\"]",
+                "outcome": "failure",
+                "provider": "IAM",
+                "severity": 73,
+                "type": [
+                    "deletion"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Removing 'AKIAOOTBI7EXAMPLE001' access key failed [Status value=\"2\" category=\"generic\" message=\"No such file or directory\"]",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "No such file or directory",
+                    "name": "S3AccessKeyRemoveFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE001"
+                    },
+                    "status": {
+                        "category": "generic",
+                        "code": 2
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:08:40.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "s3-access-key-removed",
+                "category": [
+                    "iam",
+                    "configuration"
+                ],
+                "code": "6607",
+                "created": "2026-12-01T17:08:42.514Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T17:08:42.514311+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 17:08:40 UTC\" Source=\"IAM\" EventId=\"6607\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Access key 'AKIAOOTBI7EXAMPLE001' removed",
+                "outcome": "success",
+                "provider": "IAM",
+                "severity": 21,
+                "type": [
+                    "deletion"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Access key 'AKIAOOTBI7EXAMPLE001' removed",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "S3AccessKeyRemoved",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "s3": {
+                        "access_key_id": "AKIAOOTBI7EXAMPLE001"
+                    }
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:15:09.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "license-activated",
+                "category": [
+                    "configuration"
+                ],
+                "code": "6800",
+                "created": "2026-12-01T17:15:11.072Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T17:15:11.072121+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 17:15:09 UTC\" Source=\"Legba_Storage\" EventId=\"6800\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿License successfully activated",
+                "outcome": "success",
+                "provider": "Legba_Storage",
+                "severity": 21,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "License successfully activated",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "LicenseActivated",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,984 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-12-01T17:22:23.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-test-event",
+                "category": [
+                    "intrusion_detection"
+                ],
+                "code": "6999",
+                "created": "2026-12-01T17:22:26.955Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-01T17:22:26.955805+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 17:22:23 UTC\" Source=\"Honeypot Service\" EventId=\"6999\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Test Message",
+                "provider": "Honeypot Service",
+                "severity": 47,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Test Message",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "HoneypotTestEvent",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:29:53.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-service-started",
+                "category": [
+                    "intrusion_detection",
+                    "process"
+                ],
+                "code": "7001",
+                "created": "2026-12-01T17:29:54.794Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T17:29:54.794600+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 17:29:53 UTC\" Source=\"Honeypot Service\" EventId=\"7001\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot service started",
+                "outcome": "success",
+                "provider": "Honeypot Service",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot service started",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "HoneypotServiceStarted",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:36:33.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-service-not-enabled",
+                "category": [
+                    "intrusion_detection",
+                    "process"
+                ],
+                "code": "7002",
+                "created": "2026-12-01T17:36:36.533Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T17:36:36.533809+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 17:36:33 UTC\" Source=\"Honeypot Service\" EventId=\"7002\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Cannot enable Honeypot: VM is unreachable",
+                "outcome": "failure",
+                "provider": "Honeypot Service",
+                "severity": 73,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Cannot enable Honeypot: VM is unreachable",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "HoneypotServiceNotEnabled",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "reason": "VM is unreachable",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:43:03.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-service-stopped",
+                "category": [
+                    "intrusion_detection",
+                    "process"
+                ],
+                "code": "7004",
+                "created": "2026-12-01T17:43:07.506Z",
+                "kind": "event",
+                "original": "<14>1 2026-12-01T17:43:07.506376+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 17:43:03 UTC\" Source=\"Honeypot Service\" EventId=\"7004\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot service stopped",
+                "provider": "Honeypot Service",
+                "severity": 21,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot service stopped",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "HoneypotServiceStopped",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:50:31.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-stopped-unexpectedly",
+                "category": [
+                    "intrusion_detection",
+                    "process"
+                ],
+                "code": "7006",
+                "created": "2026-12-01T17:50:32.845Z",
+                "kind": "event",
+                "original": "<12>1 2026-12-01T17:50:32.845514+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 17:50:31 UTC\" Source=\"Honeypot Service\" EventId=\"7006\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot stopped unexpectedly: Unhealthy decoys: ssh-honeypot.service=failed(failed); syn-scanner.service=inactive(dead)",
+                "outcome": "failure",
+                "provider": "Honeypot Service",
+                "severity": 47,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot stopped unexpectedly: Unhealthy decoys: ssh-honeypot.service=failed(failed); syn-scanner.service=inactive(dead)",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Unhealthy decoys: ssh-honeypot.service=failed(failed); syn-scanner.service=inactive(dead)",
+                    "name": "HoneypotStoppedUnexpectedly",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T17:57:28.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-service-failed",
+                "category": [
+                    "intrusion_detection",
+                    "process"
+                ],
+                "code": "7007",
+                "created": "2026-12-01T17:57:29.812Z",
+                "kind": "event",
+                "original": "<11>1 2026-12-01T17:57:29.812218+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 17:57:28 UTC\" Source=\"Honeypot Service\" EventId=\"7007\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot service failed! Cannot enable Honeypot due to environment problems",
+                "outcome": "failure",
+                "provider": "Honeypot Service",
+                "severity": 73,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot service failed! Cannot enable Honeypot due to environment problems",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "error_details": "Cannot enable Honeypot due to environment problems",
+                    "name": "HoneypotServiceFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T18:04:29.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-syn-scan",
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "code": "7030",
+                "created": "2026-12-01T18:04:31.176Z",
+                "kind": "alert",
+                "original": "<12>1 2026-12-01T18:04:31.176027+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 18:04:29 UTC\" Source=\"HoneypotService\" EventId=\"7030\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot: 37 port scans from 10.20.30.66 IP",
+                "provider": "HoneypotService",
+                "severity": 47,
+                "type": [
+                    "info",
+                    "connection"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot: 37 port scans from 10.20.30.66 IP",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "honeypot": {
+                        "port_count": 37
+                    },
+                    "name": "HoneypotSynScan",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "ip": [
+                    "10.20.30.66"
+                ]
+            },
+            "rule": {
+                "category": "Honeypot",
+                "name": "HoneypotSynScan",
+                "ruleset": "Ootbi Honeypot"
+            },
+            "source": {
+                "address": "10.20.30.66",
+                "ip": "10.20.30.66"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "threat": {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": [
+                        "TA0007"
+                    ],
+                    "name": [
+                        "Discovery"
+                    ]
+                },
+                "technique": {
+                    "id": [
+                        "T1046"
+                    ],
+                    "name": [
+                        "Network Service Discovery"
+                    ]
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-01T18:11:41.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-data-received",
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "code": "7031",
+                "created": "2026-12-01T18:11:42.859Z",
+                "kind": "alert",
+                "original": "<12>1 2026-12-01T18:11:42.859267+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 18:11:41 UTC\" Source=\"HoneypotService\" EventId=\"7031\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot: Several requests with data received on protocols: sqlserver, veeam from 10.20.30.66 IP",
+                "provider": "HoneypotService",
+                "severity": 47,
+                "type": [
+                    "info",
+                    "connection"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot: Several requests with data received on protocols: sqlserver, veeam from 10.20.30.66 IP",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "honeypot": {
+                        "protocols": [
+                            "sqlserver",
+                            "veeam"
+                        ]
+                    },
+                    "name": "HoneypotDataReceived",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "ip": [
+                    "10.20.30.66"
+                ]
+            },
+            "rule": {
+                "category": "Honeypot",
+                "name": "HoneypotDataReceived",
+                "ruleset": "Ootbi Honeypot"
+            },
+            "source": {
+                "address": "10.20.30.66",
+                "ip": "10.20.30.66"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "threat": {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": [
+                        "TA0007"
+                    ],
+                    "name": [
+                        "Discovery"
+                    ]
+                },
+                "technique": {
+                    "id": [
+                        "T1046"
+                    ],
+                    "name": [
+                        "Network Service Discovery"
+                    ]
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-01T18:18:34.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-veeam-console",
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "code": "7032",
+                "created": "2026-12-01T18:18:35.790Z",
+                "kind": "alert",
+                "original": "<12>1 2026-12-01T18:18:35.790442+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 18:18:34 UTC\" Source=\"HoneypotService\" EventId=\"7032\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot: Several Veeam Console connections from 10.20.30.66 IP",
+                "provider": "HoneypotService",
+                "severity": 47,
+                "type": [
+                    "info",
+                    "connection"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot: Several Veeam Console connections from 10.20.30.66 IP",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "HoneypotVeeamConsole",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "ip": [
+                    "10.20.30.66"
+                ]
+            },
+            "rule": {
+                "category": "Honeypot",
+                "name": "HoneypotVeeamConsole",
+                "ruleset": "Ootbi Honeypot"
+            },
+            "source": {
+                "address": "10.20.30.66",
+                "ip": "10.20.30.66"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "threat": {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": [
+                        "TA0008"
+                    ],
+                    "name": [
+                        "Lateral Movement"
+                    ]
+                },
+                "technique": {
+                    "id": [
+                        "T1021"
+                    ],
+                    "name": [
+                        "Remote Services"
+                    ]
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-01T18:25:20.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-cumulative-activity",
+                "category": [
+                    "intrusion_detection"
+                ],
+                "code": "7033",
+                "created": "2026-12-01T18:25:22.634Z",
+                "kind": "alert",
+                "original": "<12>1 2026-12-01T18:25:22.634350+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"01/12/2026 18:25:20 UTC\" Source=\"HoneypotService\" EventId=\"7033\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot: Cumulative suspicious activity from from 10.20.30.66 IP: DATA_RECEIVED, SYN_SCAN",
+                "provider": "HoneypotService",
+                "severity": 47,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot: Cumulative suspicious activity from from 10.20.30.66 IP: DATA_RECEIVED, SYN_SCAN",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "honeypot": {
+                        "msgids": [
+                            "DATA_RECEIVED",
+                            "SYN_SCAN"
+                        ]
+                    },
+                    "name": "HoneypotCumulativeActivity",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "ip": [
+                    "10.20.30.66"
+                ]
+            },
+            "rule": {
+                "category": "Honeypot",
+                "name": "HoneypotCumulativeActivity",
+                "ruleset": "Ootbi Honeypot"
+            },
+            "source": {
+                "address": "10.20.30.66",
+                "ip": "10.20.30.66"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-01T18:32:33.000Z",
+            "destination": {
+                "ip": "10.20.30.250",
+                "port": 1433
+            },
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-credentials-extraction",
+                "category": [
+                    "intrusion_detection",
+                    "database"
+                ],
+                "code": "7040",
+                "created": "2026-12-01T18:32:35.448Z",
+                "kind": "alert",
+                "original": "<10>1 2026-12-01T18:32:35.448505+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"01/12/2026 18:32:33 UTC\" Source=\"HoneypotService\" EventId=\"7040\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"][ootbi_event_data@61062 source=\"10.20.30.66:51544\" destination=\"10.20.30.250:1433\" version=\"1.0\"] ﻿Honeypot: Credentials extraction attempt from 10.20.30.66 IP:  Attempt to read from 'credentials' SQLServer table",
+                "provider": "HoneypotService",
+                "severity": 99,
+                "type": [
+                    "info",
+                    "access"
+                ]
+            },
+            "log": {
+                "level": "critical",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 10,
+                    "severity": {
+                        "code": 2,
+                        "name": "crit"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot: Credentials extraction attempt from 10.20.30.66 IP:  Attempt to read from 'credentials' SQLServer table",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data": {
+                        "version": "1.0"
+                    },
+                    "data_version": "1",
+                    "honeypot": {
+                        "detail": "Attempt to read from 'credentials' SQLServer table"
+                    },
+                    "name": "HoneypotCredentialsExtraction",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "ip": [
+                    "10.20.30.66",
+                    "10.20.30.250"
+                ]
+            },
+            "rule": {
+                "category": "Honeypot",
+                "name": "HoneypotCredentialsExtraction",
+                "ruleset": "Ootbi Honeypot"
+            },
+            "source": {
+                "address": "10.20.30.66",
+                "ip": "10.20.30.66",
+                "port": 51544
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "threat": {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": [
+                        "TA0006"
+                    ],
+                    "name": [
+                        "Credential Access"
+                    ]
+                },
+                "technique": {
+                    "id": [
+                        "T1555"
+                    ],
+                    "name": [
+                        "Credentials from Password Stores"
+                    ]
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-01T18:39:27.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "honeypot-auth-attempt",
+                "category": [
+                    "intrusion_detection",
+                    "authentication"
+                ],
+                "code": "7041",
+                "created": "2026-12-01T18:39:32.484Z",
+                "kind": "alert",
+                "original": "<12>1 2026-12-01T18:39:32.484323+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"01/12/2026 18:39:27 UTC\" Source=\"HoneypotService\" EventId=\"7041\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"honeypot\"] ﻿Honeypot: Several authorization attempts on protocols: ssh from 10.20.30.66 IP",
+                "provider": "HoneypotService",
+                "severity": 47,
+                "type": [
+                    "info",
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Honeypot: Several authorization attempts on protocols: ssh from 10.20.30.66 IP",
+            "network": {
+                "protocol": "ssh"
+            },
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "honeypot": {
+                        "protocols": [
+                            "ssh"
+                        ]
+                    },
+                    "name": "HoneypotAuthAttempt",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90",
+                    "username": "honeypot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "ip": [
+                    "10.20.30.66"
+                ]
+            },
+            "rule": {
+                "category": "Honeypot",
+                "name": "HoneypotAuthAttempt",
+                "ruleset": "Ootbi Honeypot"
+            },
+            "source": {
+                "address": "10.20.30.66",
+                "ip": "10.20.30.66"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "threat": {
+                "framework": "MITRE ATT&CK",
+                "tactic": {
+                    "id": [
+                        "TA0006"
+                    ],
+                    "name": [
+                        "Credential Access"
+                    ]
+                },
+                "technique": {
+                    "id": [
+                        "T1110"
+                    ],
+                    "name": [
+                        "Brute Force"
+                    ]
+                }
+            }
+        }
+    ]
+}

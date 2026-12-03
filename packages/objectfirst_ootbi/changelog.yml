@@ -1,0 +1,6 @@
+# newer versions go on top
+- version: "0.1.0"
+  changes:
+    - description: Initial release of the Object First Ootbi integration.
+      type: enhancement
+      link: https://github.com/zu3st/elastic-objectfirst-ootbi/issues/1

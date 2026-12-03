@@ -1,0 +1,1857 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-30T19:12:09.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "ip-banned",
+                "category": [
+                    "authentication",
+                    "network"
+                ],
+                "code": "2330",
+                "created": "2026-11-30T19:12:11.141Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T19:12:11.141781+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 19:12:09 UTC\" Source=\"Management Service\" EventId=\"2330\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿IP '10.20.30.45' has been temporarily blocked due too many login attempts.",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "info",
+                    "denied"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "IP '10.20.30.45' has been temporarily blocked due too many login attempts.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "IPBanned",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "ip": [
+                    "10.20.30.45"
+                ]
+            },
+            "source": {
+                "address": "10.20.30.45",
+                "ip": "10.20.30.45"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-30T19:19:25.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-banned",
+                "category": [
+                    "authentication",
+                    "iam"
+                ],
+                "code": "2331",
+                "created": "2026-11-30T19:19:26.966Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T19:19:26.966770+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 19:19:25 UTC\" Source=\"Management Service\" EventId=\"2331\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿User 'admin' has been temporarily blocked due too many login attempts.",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "info",
+                    "user"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'admin' has been temporarily blocked due too many login attempts.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserBanned",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T19:26:01.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-logged-in",
+                "category": [
+                    "authentication",
+                    "session"
+                ],
+                "code": "2332",
+                "created": "2026-11-30T19:26:02.396Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T19:26:02.396456+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 19:26:01 UTC\" Source=\"Management Service\" EventId=\"2332\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿User 'admin' has successfully logged in.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'admin' has successfully logged in.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLoggedIn",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T19:33:14.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-logged-out",
+                "category": [
+                    "authentication",
+                    "session"
+                ],
+                "code": "2333",
+                "created": "2026-11-30T19:33:19.857Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T19:33:19.857797+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 19:33:14 UTC\" Source=\"Management Service\" EventId=\"2333\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿User 'admin' has logged out.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "end"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'admin' has logged out.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLoggedOut",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T19:40:13.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-log-in-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2334",
+                "created": "2026-11-30T19:40:18.829Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T19:40:18.829435+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 19:40:13 UTC\" Source=\"Management Service\" EventId=\"2334\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿Failed login attempt for user 'administrator' from IP address 10.20.30.45.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed login attempt for user 'administrator' from IP address 10.20.30.45.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserLogInFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "ip": [
+                    "10.20.30.45"
+                ],
+                "user": [
+                    "administrator"
+                ]
+            },
+            "source": {
+                "address": "10.20.30.45",
+                "ip": "10.20.30.45"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "administrator"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T19:47:01.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-mfa-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2335",
+                "created": "2026-11-30T19:47:06.316Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T19:47:06.316001+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 19:47:01 UTC\" Source=\"Management Service\" EventId=\"2335\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\"] ﻿User 'admin' has not passed MFA challenge.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'admin' has not passed MFA challenge.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserMfaFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T19:54:26.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "create-user-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2336",
+                "created": "2026-11-30T19:54:30.330Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T19:54:30.330292+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 19:54:26 UTC\" Source=\"Management Service\" EventId=\"2336\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Create New User operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Create New User operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CreateUserAuthFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:01:22.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "delete-user-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2337",
+                "created": "2026-11-30T20:01:27.060Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T20:01:27.060739+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 20:01:22 UTC\" Source=\"Management Service\" EventId=\"2337\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Delete User operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Delete User operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "DeleteUserAuthFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:08:49.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "edit-user-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2338",
+                "created": "2026-11-30T20:08:54.597Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T20:08:54.597578+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 20:08:49 UTC\" Source=\"Management Service\" EventId=\"2338\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Edit User operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Edit User operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "EditUserAuthFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:15:07.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "generate-emergency-codes-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2339",
+                "created": "2026-11-30T20:15:08.782Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T20:15:08.782898+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 20:15:07 UTC\" Source=\"Management Service\" EventId=\"2339\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Regenerate Recovery Codes operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Regenerate Recovery Codes operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "GenerateEmergencyCodesAuthFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:22:51.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "reset-cluster-management-password-success",
+                "category": [
+                    "iam"
+                ],
+                "code": "2340",
+                "created": "2026-11-30T20:22:53.643Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T20:22:53.643684+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 20:22:51 UTC\" Source=\"Management Service\" EventId=\"2340\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿The password for the user \"admin\" was successfully reset.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "user",
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "The password for the user \"admin\" was successfully reset.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ResetClusterManagementPasswordSuccess",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin",
+                "target": {
+                    "name": "admin"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:29:11.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "reset-cluster-management-password-on-node-failure",
+                "category": [
+                    "iam"
+                ],
+                "code": "2341",
+                "created": "2026-11-30T20:29:13.746Z",
+                "kind": "event",
+                "original": "<11>1 2026-11-30T20:29:13.746075+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 20:29:11 UTC\" Source=\"Management Service\" EventId=\"2341\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Unable to reset the password for the user \"admin\" on node \"ootbi-node-02\". Error details: \"Unable to connect to the remote server\".",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 73,
+                "type": [
+                    "user",
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Unable to reset the password for the user \"admin\" on node \"ootbi-node-02\". Error details: \"Unable to connect to the remote server\".",
+            "objectfirst_ootbi": {
+                "event": {
+                    "affected_node": "ootbi-node-02",
+                    "data_version": "1",
+                    "error_details": "Unable to connect to the remote server",
+                    "name": "ResetClusterManagementPasswordOnNodeFailure",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03",
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin",
+                "target": {
+                    "name": "admin"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:36:03.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "reset-cluster-management-password-on-nodes-failure",
+                "category": [
+                    "iam"
+                ],
+                "code": "2342",
+                "created": "2026-11-30T20:36:07.171Z",
+                "kind": "event",
+                "original": "<11>1 2026-11-30T20:36:07.171531+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 20:36:03 UTC\" Source=\"Management Service\" EventId=\"2342\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Unable to reset the password for the user \"admin\" on some nodes: \"ootbi-node-02, ootbi-node-03\".",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 73,
+                "type": [
+                    "user",
+                    "change"
+                ]
+            },
+            "log": {
+                "level": "error",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 11,
+                    "severity": {
+                        "code": 3,
+                        "name": "err"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Unable to reset the password for the user \"admin\" on some nodes: \"ootbi-node-02, ootbi-node-03\".",
+            "objectfirst_ootbi": {
+                "event": {
+                    "affected_node": [
+                        "ootbi-node-02",
+                        "ootbi-node-03"
+                    ],
+                    "data_version": "1",
+                    "name": "ResetClusterManagementPasswordOnNodesFailure",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01",
+                    "ootbi-node-02",
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin",
+                "target": {
+                    "name": "admin"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:43:41.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "set-node-power-state-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2343",
+                "created": "2026-11-30T20:43:42.363Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T20:43:42.363846+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 20:43:41 UTC\" Source=\"Management Service\" EventId=\"2343\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Reboot Node operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Reboot Node operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SetNodePowerStateAuthFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14",
+                    "operation": "Reboot"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:50:54.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "set-cluster-power-state-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2344",
+                "created": "2026-11-30T20:50:58.951Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T20:50:58.951494+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 20:50:54 UTC\" Source=\"Management Service\" EventId=\"2344\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Shutdown Cluster operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Shutdown Cluster operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SetClusterPowerStateAuthFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62",
+                    "operation": "Shutdown"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T20:57:31.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "set-telemetry-status-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2345",
+                "created": "2026-11-30T20:57:33.925Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T20:57:33.925124+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 20:57:31 UTC\" Source=\"Management Service\" EventId=\"2345\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Change Telemetry State operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Change Telemetry State operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SetTelemetryStatusAuthFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:04:38.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "set-ssh-state-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2346",
+                "created": "2026-11-30T21:04:42.886Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T21:04:42.886095+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 21:04:38 UTC\" Source=\"Management Service\" EventId=\"2346\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for the Change SSH State operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for the Change SSH State operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SetSSHStateAuthFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:11:42.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "change-user-password-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2347",
+                "created": "2026-11-30T21:11:47.297Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T21:11:47.297872+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 21:11:42 UTC\" Source=\"Management Service\" EventId=\"2347\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"operator1\"] ﻿Failed authentication attempt by user 'operator1' for the Change Password operation for user 'admin'.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt by user 'operator1' for the Change Password operation for user 'admin'.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "ChangeUserPasswordAuthFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "operator1",
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "operator1",
+                "target": {
+                    "name": "admin"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:18:35.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "disable-mfa-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2348",
+                "created": "2026-11-30T21:18:38.601Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T21:18:38.601923+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 21:18:35 UTC\" Source=\"Management Service\" EventId=\"2348\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for Disable 2FA operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for Disable 2FA operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "DisableMFAAuthFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:25:52.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "disable-honeypot-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2349",
+                "created": "2026-11-30T21:25:54.955Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T21:25:54.955385+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 21:25:52 UTC\" Source=\"Management Service\" EventId=\"2349\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for Disable Honeypot operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for Disable Honeypot operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "DisableHoneypotAuthFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:32:19.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-created",
+                "category": [
+                    "iam"
+                ],
+                "code": "2350",
+                "created": "2026-11-30T21:32:21.560Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T21:32:21.560491+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 21:32:19 UTC\" Source=\"Management Service\" EventId=\"2350\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿User 'operator1' has been successfully created.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "user",
+                    "creation"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'operator1' has been successfully created.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserCreated",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "admin",
+                    "operator1"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin",
+                "target": {
+                    "name": "operator1"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:39:27.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "create-user-failed",
+                "category": [
+                    "iam"
+                ],
+                "code": "2351",
+                "created": "2026-11-30T21:39:30.486Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T21:39:30.486355+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 21:39:27 UTC\" Source=\"Management Service\" EventId=\"2351\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed to create user 'operator1'.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "user",
+                    "creation"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed to create user 'operator1'.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "CreateUserFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin",
+                    "operator1"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin",
+                "target": {
+                    "name": "operator1"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:46:13.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "user-deleted",
+                "category": [
+                    "iam"
+                ],
+                "code": "2352",
+                "created": "2026-11-30T21:46:14.861Z",
+                "kind": "event",
+                "original": "<14>1 2026-11-30T21:46:14.861377+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 21:46:13 UTC\" Source=\"Management Service\" EventId=\"2352\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿User 'operator1' has been successfully deleted.",
+                "outcome": "success",
+                "provider": "Management Service",
+                "severity": 21,
+                "type": [
+                    "user",
+                    "deletion"
+                ]
+            },
+            "log": {
+                "level": "info",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 14,
+                    "severity": {
+                        "code": 6,
+                        "name": "info"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "User 'operator1' has been successfully deleted.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "UserDeleted",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin",
+                    "operator1"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin",
+                "target": {
+                    "name": "operator1"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T21:53:54.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "delete-user-failed",
+                "category": [
+                    "iam"
+                ],
+                "code": "2353",
+                "created": "2026-11-30T21:53:59.656Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T21:53:59.656646+00:00 ootbi-node-03 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-03\" NodeId=\"f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62\" DateTime=\"30/11/2026 21:53:54 UTC\" Source=\"Management Service\" EventId=\"2353\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed to delete user 'operator1'.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "user",
+                    "deletion"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-03",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed to delete user 'operator1'.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "DeleteUserFailed",
+                    "node_id": "f04b2d8e-9a61-4c37-8e2b-5d7a1c3f9e62"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-03",
+                "name": "ootbi-node-03",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-03"
+                ],
+                "user": [
+                    "admin",
+                    "operator1"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin",
+                "target": {
+                    "name": "operator1"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T22:00:09.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "stop-honeypot-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2354",
+                "created": "2026-11-30T22:00:12.540Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T22:00:12.540944+00:00 ootbi-node-01 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-01\" NodeId=\"8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90\" DateTime=\"30/11/2026 22:00:09 UTC\" Source=\"Management Service\" EventId=\"2354\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for Stop Honeypot operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-01",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for Stop Honeypot operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "StopHoneypotAuthFailed",
+                    "node_id": "8d2f6a1c-3b7e-4f0a-9c5d-2e1b7a6f4c90"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-01",
+                "name": "ootbi-node-01",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-01"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2026-11-30T22:07:50.000Z",
+            "ecs": {
+                "version": "9.5.0"
+            },
+            "event": {
+                "action": "set-whitelist-auth-failed",
+                "category": [
+                    "authentication"
+                ],
+                "code": "2355",
+                "created": "2026-11-30T22:07:52.640Z",
+                "kind": "event",
+                "original": "<12>1 2026-11-30T22:07:52.640672+00:00 ootbi-node-02 OOTBI - - [ootbi_event@61062 Node=\"ootbi-node-02\" NodeId=\"1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14\" DateTime=\"30/11/2026 22:07:50 UTC\" Source=\"Management Service\" EventId=\"2355\" ProductVersion=\"1.7.82.12645\" EDataVersion=\"1\" Username=\"admin\"] ﻿Failed authentication attempt for Set Whitelist operation.",
+                "outcome": "failure",
+                "provider": "Management Service",
+                "severity": 47,
+                "type": [
+                    "start"
+                ]
+            },
+            "log": {
+                "level": "warning",
+                "syslog": {
+                    "appname": "OOTBI",
+                    "facility": {
+                        "code": 1,
+                        "name": "user"
+                    },
+                    "hostname": "ootbi-node-02",
+                    "priority": 12,
+                    "severity": {
+                        "code": 4,
+                        "name": "warning"
+                    },
+                    "version": "1"
+                }
+            },
+            "message": "Failed authentication attempt for Set Whitelist operation.",
+            "objectfirst_ootbi": {
+                "event": {
+                    "data_version": "1",
+                    "name": "SetWhitelistAuthFailed",
+                    "node_id": "1a9e4c7b-6d2f-4e83-b0a5-7c3d9f2e8b14"
+                }
+            },
+            "observer": {
+                "hostname": "ootbi-node-02",
+                "name": "ootbi-node-02",
+                "product": "Ootbi",
+                "type": "storage",
+                "vendor": "Object First",
+                "version": "1.7.82.12645"
+            },
+            "related": {
+                "hosts": [
+                    "ootbi-node-02"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        }
+    ]
+}
