@@ -1,0 +1,103 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PACKAGE_DIR: packages/objectfirst_ootbi
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Match tag to package version
+        run: |
+          version=$(yq '.version' "$PACKAGE_DIR/manifest.yml")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match manifest.yml version $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Extract changelog entry
+        run: |
+          mkdir notes
+          yq -r '.[] | select(.version == strenv(VERSION)) | .changes[] | "- " + .description + " (" + .link + ")"' \
+            "$PACKAGE_DIR/changelog.yml" > notes/NOTES.md
+          if ! grep -q '[^[:space:]]' notes/NOTES.md; then
+            echo "::error::changelog.yml has no entry for $VERSION"
+            exit 1
+          fi
+          cat >> notes/NOTES.md <<'NOTES'
+
+          Upload `objectfirst_ootbi-<version>.zip` to Kibana with the Fleet API (`POST /api/fleet/epm/packages`, `Content-Type: application/zip`), as described in the README.
+          NOTES
+
+      - uses: ./.github/actions/setup-elastic-package
+
+      - name: Format, lint and build
+        run: elastic-package check -v -C "$PACKAGE_DIR"
+
+      - name: Collect release files
+        run: |
+          mkdir release
+          cp "build/packages/objectfirst_ootbi-$VERSION.zip" release/
+          (cd release && sha256sum -- * > SHA256SUMS)
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: notes
+          path: notes/
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release
+          path: release
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: notes
+          path: notes
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: release/SHA256SUMS
+
+      - name: Create draft release
+        run: gh release create "$TAG" release/* --draft --verify-tag --title "Object First Ootbi integration ${TAG#v}" --notes-file notes/NOTES.md

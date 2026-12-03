@@ -1,5 +1,7 @@
 # Object First Ootbi integration for Elastic
 
+[![CI](https://github.com/zu3st/elastic-objectfirst-ootbi/actions/workflows/ci.yml/badge.svg)](https://github.com/zu3st/elastic-objectfirst-ootbi/actions/workflows/ci.yml)
+
 This repository contains the source of the Elastic integration package for [Object First Ootbi](https://objectfirst.com/) backup storage appliances. The package collects the syslog events of every Ootbi node with Elastic Agent, including the detections of the built-in honeypot, and maps them to the Elastic Common Schema (ECS).
 
 The package contains:
@@ -50,14 +52,30 @@ cd packages/objectfirst_ootbi
 elastic-package test pipeline
 ```
 
+## Continuous integration
+
+Every push and pull request runs the [CI workflow](.github/workflows/ci.yml):
+
+- `elastic-package check` lints and builds the package and fails if the generated `docs/README.md` is not committed. The built package is attached to the run as the `package` artifact.
+- `elastic-package test` runs the asset, static and pipeline tests on an Elastic stack of the oldest supported 8.x and 9.x versions and on the latest release.
+
+Pushing a tag `v<version>` that matches the version in `manifest.yml` runs the [release workflow](.github/workflows/release.yml). It builds the package, creates a build provenance attestation and drafts a GitHub release with the package zip, `SHA256SUMS` and the changelog entry as release notes.
+
 ## Install
 
-Upload the built package to Kibana with the Fleet API:
+Download `objectfirst_ootbi-<version>.zip` and `SHA256SUMS` from the [latest release](https://github.com/zu3st/elastic-objectfirst-ootbi/releases/latest), or build the package yourself. Verify the download:
+
+```bash
+sha256sum -c SHA256SUMS
+gh attestation verify objectfirst_ootbi-0.1.1.zip --repo zu3st/elastic-objectfirst-ootbi
+```
+
+Upload the package to Kibana with the Fleet API:
 
 ```bash
 curl -u elastic -X POST "https://<kibana>/api/fleet/epm/packages" \
   -H "kbn-xsrf: true" -H "Content-Type: application/zip" \
-  --data-binary @build/packages/objectfirst_ootbi-0.1.1.zip
+  --data-binary @objectfirst_ootbi-0.1.1.zip
 ```
 
 Then add the integration to an agent policy (**Management > Integrations > Object First Ootbi**) and install the detection rules from **Security > Rules > Detection rules > Add Elastic rules**. For a local `elastic-package` stack, `elastic-package install` in the package directory does the same.

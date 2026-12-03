@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PACKAGE_DIR: packages/objectfirst_ootbi
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-elastic-package
+
+      - name: Format, lint and build
+        run: elastic-package check -v -C "$PACKAGE_DIR"
+
+      - name: Fail on uncommitted generated files
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::elastic-package check changed files (for example docs/README.md). Run it locally and commit the result."
+            exit 1
+          fi
+
+      - name: Collect package
+        run: |
+          mkdir dist
+          cp build/packages/objectfirst_ootbi-*.zip dist/
+          (cd dist && sha256sum -- * > SHA256SUMS)
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: package
+          path: dist/
+          if-no-files-found: error
+
+  test:
+    name: Test on ${{ matrix.stack }}
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported version of each major (manifest conditions: ^8.19.0 || ^9.1.0) and the newest release.
+        stack: [8.19.0, 9.1.0, 9.6.0]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-elastic-package
+
+      - name: Start the Elastic stack
+        env:
+          STACK_VERSION: ${{ matrix.stack }}
+        run: |
+          elastic-package stack up -d -v --version "$STACK_VERSION"
+          elastic-package stack status
+
+      - name: Install the package
+        run: elastic-package install -v -C "$PACKAGE_DIR"
+
+      - name: Run the test suites
+        run: elastic-package test -v -C "$PACKAGE_DIR" --report-format xUnit --report-output file
+
+      - name: Dump the stack
+        if: ${{ failure() }}
+        run: elastic-package stack dump -v --output build/elastic-stack-dump
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results-${{ matrix.stack }}
+          path: |
+            build/test-results/
+            build/elastic-stack-dump/
+          if-no-files-found: ignore
+
+      - name: Stop the Elastic stack
+        if: ${{ always() }}
+        run: elastic-package stack down -v

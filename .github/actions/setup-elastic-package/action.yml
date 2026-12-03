@@ -1,0 +1,17 @@
+name: Set up elastic-package
+description: Install a pinned and checksum-verified elastic-package binary.
+runs:
+  using: composite
+  steps:
+    - name: Install elastic-package
+      shell: bash
+      env:
+        ELASTIC_PACKAGE_VERSION: 0.128.0
+        ELASTIC_PACKAGE_SHA256: 163cf7558e53920377fdcd43e435de4ecdb68eca2debea917b7c0848ef22bbb0
+      run: |
+        curl -fsSL -o "$RUNNER_TEMP/elastic-package.tar.gz" "https://github.com/elastic/elastic-package/releases/download/v$ELASTIC_PACKAGE_VERSION/elastic-package_${ELASTIC_PACKAGE_VERSION}_linux_amd64.tar.gz"
+        echo "$ELASTIC_PACKAGE_SHA256  $RUNNER_TEMP/elastic-package.tar.gz" | sha256sum -c -
+        mkdir -p "$RUNNER_TEMP/bin"
+        tar -xzf "$RUNNER_TEMP/elastic-package.tar.gz" -C "$RUNNER_TEMP/bin" elastic-package
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+        "$RUNNER_TEMP/bin/elastic-package" version
